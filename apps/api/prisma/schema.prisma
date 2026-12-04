@@ -1,0 +1,77 @@
+// Prisma Schema - Database untuk myQuran-app
+generator client {
+  provider = "prisma-client-js"
+}
+
+datasource db {
+  provider = "postgresql"
+  url      = env("DATABASE_URL")
+}
+
+model User {
+  id        String   @id @default(uuid())
+  email     String   @unique
+  password  String?
+  name      String?
+  createdAt DateTime @default(now())
+  updatedAt DateTime @updatedAt
+
+  lastRead   LastRead[]
+  favorites  Favorite[]
+  notes      Note[]
+}
+
+model Surah {
+  id        Int      @id @default(1)
+  nomor     Int      @unique
+  namaLatin String
+  namaArab  String
+  jumlahAyat Int
+  jenisWahyu String
+
+  ayats     Ayah[]
+  lastReads LastRead[]
+}
+
+model Ayah {
+  id        Int   @id @default(1)
+  nomorAyat Int
+  arab      String
+  latin     String?
+  terjemahan String
+  surahId   Int
+
+  surah     Surah @relation(fields: [surahId], references: [id])
+  notes     Note[]
+}
+
+model LastRead {
+  id        String   @id @default(uuid())
+  surahId   Int
+  ayahId    Int
+  userId    String?
+  updatedAt DateTime @default(now())
+
+  surah     Surah @relation(fields: [surahId], references: [id])
+  ayah      Ayah  @relation(fields: [ayahId], references: [id])
+  user      User? @relation(fields: [userId], references: [id])
+}
+
+model Favorite {
+  id        String   @id @default(uuid())
+  surahId   Int
+  userId    String?
+
+  surah     Surah @relation(fields: [surahId], references: [id])
+  user      User? @relation(fields: [userId], references: [id])
+}
+
+model Note {
+  id        String   @id @default(uuid())
+  content   String
+  ayahId    Int
+  userId    String?
+
+  ayah      Ayah @relation(fields: [ayahId], references: [id])
+  user      User? @relation(fields: [userId], references: [id])
+}

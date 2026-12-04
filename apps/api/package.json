@@ -1,0 +1,25 @@
+{
+  "name": "@myquran/api",
+  "version": "0.0.0",
+  "private": true,
+  "scripts": {
+    "dev": "nest dev",
+    "build": "tsc -b",
+    "start": "node dist",
+    "lint": "eslint src --ext .ts,.tsx --max-warnings 0",
+    "check-types": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@nestjs/core": "^10.3.1",
+    "@nestjs/common": "^10.3.1",
+    "@nestjs/platform-express": "^10.3.1",
+    "@prisma/client": "^5.9.0",
+    "prisma": "^5.9.0"
+  },
+  "devDependencies": {
+    "@nestjs/cli": "^10.4.2",
+    "@types/node": "20.17.0",
+    "@types/express": "4.17.21",
+    "typescript": "5.6.3"
+  }
+}

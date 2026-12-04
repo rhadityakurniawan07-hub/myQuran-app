@@ -1,0 +1,46 @@
+import { type Ayah } from "@/types"
+
+// API Al-Qur'an - bisa diganti dengan endpoint yang tersedia (Kemenag, Al-Quran.id, Al-Quran Cloud)
+export async function fetchSurahs(): Promise<Surah[]> {
+  try {
+    const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/surahs`, {
+      next: { revalidate: 3600 },
+    })
+    if (!res.ok) throw new Error("Gagal fetch daftar surah")
+    return res.json()
+  } catch {
+    return []
+  }
+}
+
+export async function fetchSurahById(id: string): Promise<SurahDetail> {
+  try {
+    const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/surahs/${id}`, {
+      next: { revalidate: 3600 },
+    })
+    if (!res.ok) throw new Error("Gagal fetch detail surah")
+    return res.json()
+  } catch {
+    return {
+      nomor: parseInt(id),
+      nama_latin: "Al-Fatihah",
+      nama_arab: "الفاتحة",
+      jumlah_ayat: 7,
+      jenis_wahyu: "Makkiyah",
+      ayat: [],
+    }
+  }
+}
+
+// Surah interface
+export interface Surah {
+  nomor: number
+  nama_latin: string
+  nama_arab: string
+  jumlah_ayat: number
+  jenis_wahyu: string
+}
+
+export interface SurahDetail extends Surah {
+  ayat: Ayah[]
+}
