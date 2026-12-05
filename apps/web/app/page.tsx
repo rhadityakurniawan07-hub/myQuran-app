@@ -1,11 +1,11 @@
 import { Suspense } from "react"
-import Link from "next/link"
+import Dashboard from "./dashboard/page"
 
 export default function Page() {
   return (
     <main className="min-h-screen bg-gray-900 text-white">
       <Suspense fallback={<div>Loading...</div>}>
-        <Route path="/" element={<Dashboard />} />
+        <Dashboard />
       </Suspense>
     </main>
   )

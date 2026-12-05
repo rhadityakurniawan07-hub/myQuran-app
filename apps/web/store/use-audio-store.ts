@@ -1,4 +1,4 @@
-import create from "zustand"
+import { create } from "zustand"
 
 // State global audio player
 export type AudioState = {
@@ -7,7 +7,8 @@ export type AudioState = {
   currentAyah: number | null
   qori: string
   audioElement: HTMLAudioElement | null
-  play: (surahNumber: number, ayatNumber: number) => void
+  currentAudioUrl: string | null
+  play: (surahNumber: number, ayatNumber: number, audioUrl: string) => void
   pause: () => void
   next: () => void
   prev: () => void
@@ -30,43 +31,49 @@ export const useStore = create<AppStore>((set) => ({
   currentAyah: null,
   qori: "Misyari Rasyid",
   audioElement: null,
+  currentAudioUrl: null,
 
-  play: (surahNumber: number, ayatNumber: number) =>
-    set((state) => {
-      const audio = new Audio(
-        `/audio/surah${surahNumber}.mp3` // atau dari API external
-      )
-      audio.play()
-      return {
-        isPlaying: true,
-        currentSurah: surahNumber,
-        currentAyah: ayatNumber,
-        audioElement: audio,
-      }
-    }),
+  play: (surahNumber: number, ayatNumber: number, audioUrl: string) => {
+    const audio = new Audio(audioUrl)
+    audio.play()
+    set(() => ({
+      isPlaying: true,
+      currentSurah: surahNumber,
+      currentAyah: ayatNumber,
+      audioElement: audio,
+      currentAudioUrl: audioUrl,
+    }))
+  },
 
   pause: () =>
     set((state) => {
       state.audioElement?.pause()
-      return { isPlaying: false, currentSurah: null, currentAyah: null, audioElement: null }
+      return {
+        isPlaying: false,
+        audioElement: null,
+      }
     }),
 
-  next: () => set({ currentAyah: (currentAyah ?? 1) + 1 }),
+  next: () => set((state) => ({ currentAyah: (state.currentAyah ?? 1) + 1 })),
 
-  prev: () => set({ currentAyah: (currentAyah ?? 1) - 1 }),
+  prev: () => set((state) => ({ currentAyah: (state.currentAyah ?? 1) - 1 })),
 
-  lastSurah: parseInt(localStorage.getItem("lastSurah") || "1"),
-  lastAyah: parseInt(localStorage.getItem("lastAyah") || "1"),
+  lastSurah: typeof window !== "undefined" ? parseInt(localStorage.getItem("lastSurah") || "1") : 1,
+  lastAyah: typeof window !== "undefined" ? parseInt(localStorage.getItem("lastAyah") || "1") : 1,
 
   setLastRead: (surah: number, ayat: number) => {
-    localStorage.setItem("lastSurah", surah.toString())
-    localStorage.setItem("lastAyah", ayat.toString())
+    if (typeof window !== "undefined") {
+      localStorage.setItem("lastSurah", surah.toString())
+      localStorage.setItem("lastAyah", ayat.toString())
+    }
     set({ lastSurah: surah, lastAyah: ayat })
   },
 
   clearLastRead: () => {
-    localStorage.removeItem("lastSurah")
-    localStorage.removeItem("lastAyah")
+    if (typeof window !== "undefined") {
+      localStorage.removeItem("lastSurah")
+      localStorage.removeItem("lastAyah")
+    }
     set({ lastSurah: 1, lastAyah: 1 })
   },
 }))

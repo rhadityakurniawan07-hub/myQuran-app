@@ -1,11 +1,17 @@
-import { Suspense } from "react"
+"use client"
+
+import { useEffect, useState } from "react"
 import Link from "next/link"
+import { useRouter, usePathname } from "next/navigation"
+import { useStore } from "@/store/use-audio-store"
+import { Play, Pause, SkipForward, SkipBack, Eye, EyeOff, Plus, Minus } from "lucide-react"
 
 interface Ayah {
   nomor: string
-  latin: string
   arab: string
+  latin: string
   terjemahan: string
+  audio: any
 }
 
 interface Surah {
@@ -14,142 +20,208 @@ interface Surah {
   nama_arab: string
   jumlah_ayat: number
   jenis_wahyu: string
+  arti: string
+  audio_full: any
+  ayat: Ayah[]
 }
 
-export default function SurahDetail() {
-  // Ambil parameter ID dari URL
-  const { searchParams } = useSearchParams()
-  const id = searchParams.get("id") || "1"
-  const judul = searchParams.get("judul") || "Al-Fatihah"
+const QARI_MISYARI = "05" // index untuk Misyari Rasyid di audio_full equran.id
 
-  // Data dummy untuk surah (akan digantikan dengan API fetch)
-  const surahData: Surah = {
-    nomor: parseInt(id),
-    nama_latin: "Al-Fatihah",
-    nama_arab: "الفاتحة",
-    jumlah_ayat: 7,
-    jenis_wahyu: "Makkiyah",
+export default function SurahDetail() {
+  const router = useRouter()
+  const pathname = usePathname()
+  const { setLastRead, play, pause, isPlaying, currentSurah, currentAyah } = useStore()
+
+  const id = pathname.split("/").pop() || "1"
+
+  const [surah, setSurah] = useState<Surah | null>(null)
+  const [loading, setLoading] = useState(true)
+  const [fontSize, setFontSize] = useState(1) // 1 = normal
+  const [showLatin, setShowLatin] = useState(true)
+  const [showTerjemahan, setShowTerjemahan] = useState(true)
+  const [focusMode, setFocusMode] = useState(false)
+  const [ayatPlaying, setAyatPlaying] = useState<string | null>(null)
+
+  useEffect(() => {
+    const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:3001"
+    fetch(`${API_URL}/api/surahs/${id}`)
+      .then((res) => res.json())
+      .then((data: Surah) => {
+        setSurah(data)
+        setLoading(false)
+      })
+      .catch(() => {
+        setLoading(false)
+      })
+  }, [id])
+
+  useEffect(() => {
+    if (surah) {
+      setLastRead(surah.nomor, parseInt(surah.ayat[0]?.nomor.split(":").pop() || "1"))
+    }
+  }, [surah, setLastRead])
+
+  const handlePlaySurah = () => {
+    if (!surah) return
+    const audioUrls = surah.audio_full
+    const url = audioUrls?.[QARI_MISYARI] || `https://cdn.equran.id/audio-full/Misyari-Rasyid-Al-Afasi/${String(surah.nomor).padStart(3, "0")}.mp3`
+    play(surah.nomor, 1, url)
   }
 
-  // Data ayat dummy
-  const ayatData: Ayah[] = Array.from({ length: 7 }, (_, i) => ({
-    nomor: `${id}:${i + 1}`,
-    latin: "Bismillah ir-Rahman ir-Rahim",
-    arab: "بِسْمِ اللَّهِ الرَّحْمَـٰنِ الرَّحِيمِ",
-    terjemahan: "Dengan nama Allah, Yang Maha Pengasih, Maha Penyayang",
-  }))
+  const handlePlayAyah = (nomor: string, audio: any) => {
+    setAyatPlaying(nomor)
+    const url = audio?.[QARI_MISYARI] || audio?.[`05`] || ""
+    if (url) {
+      play(parseInt(id), parseInt(nomor.split(":").pop() || "1"), url)
+    }
+  }
+
+  if (loading || !surah) {
+    return (
+      <main className="min-h-screen bg-gray-900 text-white flex items-center justify-center">
+        <p>Memuat surah...</p>
+      </main>
+    )
+  }
+
+  const firstAyah = surah.ayat[0]
+  const isPlayingThis = isPlaying && currentSurah === surah.nomor
 
   return (
-    <main className="min-h-screen bg-gray-900 text-white">
-      <Suspense fallback={<div>Loading...</div>}>
-        {/* Header Surah */}
-        <header className="bg-gray-800 border-b border-gray-700 px-6 py-4">
-          <div className="max-w-7xl mx-auto flex items-center justify-between">
-            <div className="flex items-center gap-3">
-              <h1 className="text-2xl font-bold">1. Al-Fatihah</h1>
-              <span className="text-sm text-green-400 badge bg-green-600 text-xs font-medium px-2 py-1 rounded">Makkiyah • 7 Ayat</span>
+    <main className="min-h-screen bg-gray-900 text-white dark:bg-gray-900">
+      {/* Top Control Bar */}
+      <header className="bg-gray-800 border-b border-gray-700 px-6 py-4 sticky top-0 z-20 dark:bg-gray-900 dark:border-gray-800">
+        <div className="max-w-7xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-4">
+          <div className="flex items-center gap-2">
+            <Link href="/" className="p-2 rounded-lg hover:bg-gray-700 dark:hover:bg-gray-700/50">
+              <svg className="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+              </svg>
+            </Link>
+            <button
+              onClick={handlePlaySurah}
+              className={`px-4 py-2 rounded-lg font-medium text-white shadow-md transition-transform active:scale-95 flex items-center gap-2 ${
+                isPlayingThis ? "bg-green-600" : "bg-green-600 hover:bg-green-500"
+              }`}
+            >
+              {isPlayingThis ? (
+                <>
+                  <Pause className="w-4 h-4" /> Berhenti
+                </>
+              ) : (
+                <>
+                  <Play className="w-4 h-4" /> Putar Murottal Surah
+                </>
+              )}
+            </button>
+          </div>
+
+          <div className="flex items-center gap-3">
+            <div className="flex items-center gap-2 text-sm text-gray-300">
+              <Minus onClick={() => setFontSize((p) => Math.max(0, p - 1))} className="w-4 h-4 cursor-pointer hover:text-white" />
+              <span>A</span>
+              <Plus onClick={() => setFontSize((p) => Math.min(3, p + 1))} className="w-4 h-4 cursor-pointer hover:text-white" />
             </div>
-            <div className="flex items-center gap-2">
-              <Link href="/">
-                <svg className="w-5 h-5" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M18 10l-3-8m6 3l-3-8m0 0l3 3m-3-3l3-3" />
-                </svg>
-              </Link>
-              <div className="relative">
-                <svg className="w-6 h-6 text-green-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M9 19v-6a2 2 0 00-2-2H5a2 2 0 00-2 2v6a2 2 0 002 2h2a2 2 0 002-2v-6a2 2 0 00-2-2h2a2 2 0 002 2v6z" />
-                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 10v6l4 3" />
-                </svg>
+
+            <button
+              onClick={() => setShowLatin((p) => !p)}
+              className={`px-3 py-1 rounded text-sm ${showLatin ? "bg-green-600 text-white" : "bg-gray-700 text-gray-300 hover:bg-gray-600"}`}
+            >
+              Latin: {showLatin ? "Aktif" : "Nonaktif"}
+            </button>
+
+            <button
+              onClick={() => setShowTerjemahan((p) => !p)}
+              className={`px-3 py-1 rounded text-sm ${showTerjemahan ? "bg-green-600 text-white" : "bg-gray-700 text-gray-300 hover:bg-gray-600"}`}
+            >
+              Terjemah: {showTerjemahan ? "Aktif" : "Nonaktif"}
+            </button>
+
+            <button
+              onClick={() => setFocusMode((p) => !p)}
+              className={`px-3 py-1 rounded text-sm ${focusMode ? "bg-green-600 text-white" : "bg-gray-700 text-gray-300 hover:bg-gray-600"}`}
+            >
+              <Eye className="w-4 h-4 mr-1" />{focusMode ? "Fokus: On" : "Fokus: Off"}
+            </button>
+          </div>
+        </div>
+      </header>
+
+      {/* Surah Info Card */}
+      <section className="max-w-7xl mx-auto px-6 py-6">
+        <div className="bg-gray-800 p-6 rounded-xl border border-gray-700 dark:border-gray-700 mb-8">
+          <div className="flex items-start justify-between mb-4">
+            <div>
+              <span className="text-xs font-bold text-green-400 uppercase tracking-wider">
+                {surah.jenis_wahyu} • {surah.jumlah_ayat} Ayat
+              </span>
+              <h1 className="text-3xl font-bold text-white mt-1">{surah.nama_latin}</h1>
+              <p className="text-sm text-gray-400 mt-1">{surah.arti}</p>
+            </div>
+            <div className="text-right">
+              <p className="text-5xl font-bold arabic-font leading-tight">{surah.nama_arab}</p>
+            </div>
+          </div>
+        </div>
+
+        {/* Ayat Cards */}
+        <div
+          className={`grid grid-cols-1 gap-6 ${focusMode ? "max-w-xl mx-auto" : ""}`}
+        >
+          {surah.ayat.map((ayat) => (
+            <div
+              key={ayat.nomor}
+              className={`bg-gray-800 p-6 rounded-xl border border-gray-700 hover:border-green-500/50 transition-colors dark:border-gray-700`}
+            >
+              <div className="flex items-start justify-between mb-4">
+                <div>
+                  <h3 className="font-bold text-lg text-white">{ayat.nomor}</h3>
+                  <p className="text-xs text-gray-500">Ayat {ayat.nomor.split(":").pop()}</p>
+                </div>
+                <div className="flex gap-2">
+                  <button
+                    onClick={() => handlePlayAyah(ayat.nomor, ayat.audio)}
+                    className={`p-2 rounded-lg flex items-center justify-center transition-colors ${
+                      ayatPlaying === ayat.nomor && isPlayingThis
+                        ? "bg-green-600"
+                        : "bg-gray-700 hover:bg-green-600/50"
+                    } dark:bg-gray-700 dark:hover:bg-green-600/50`}
+                  >
+                    {ayatPlaying === ayat.nomor && isPlayingThis ? (
+                      <Pause className="w-4 h-4 text-white" />
+                    ) : (
+                      <Play className="w-4 h-4 text-green-400" />
+                    )}
+                  </button>
+                </div>
               </div>
-            </div>
-          </div>
-        </header>
 
-        {/* Content Area */}
-        <section className="max-w-7xl mx-auto p-6">
-          {/* Surah Info */}
-          <div className="mb-8">
-            <h2 className="text-xl font-bold mb-2">Surah Al-Fatihah</h2>
-            <p className="text-gray-400">Jenis Wahyu: Makkiyah • Ayat: 7</p>
-          </div>
-
-          {/* Ayat Cards */}
-          <div className="grid grid-cols-1 gap-6 md:grid-cols-2 lg:grid-cols-3">
-            {ayatData.map((ayat) => (
-              <div
-                key={ayat.nomor}
-                className="bg-gray-800 p-6 rounded-xl border border-gray-700"
-              >
-                <div className="flex items-start justify-between">
-                  <div>
-                    <h3 className="font-bold text-lg">{ayat.nomor}</h3>
-                    <p className="text-sm text-gray-400">Ayat {ayat.nomor.split(":")[1]}</p>
-                  </div>
-                  <div className="flex gap-2">
-                    <button className="p-2 rounded-lg hover:bg-green-600/20 transition-colors">
-                      <svg className="w-4 h-4 text-green-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 19l9 2-9 2" />
-                      </svg>
-                    </button>
-                    <button className="p-2 rounded-lg hover:bg-red-500/20 transition-colors">
-                      <svg className="w-4 h-4 text-red-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                        <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M6 18L18M12 6l0 6m0 0l6.01-6M6 6l0 6" />
-                      </svg>
-                    </button>
-                  </div>
+              <div className="mt-4 space-y-3">
+                {/* Teks Arab */}
+                <div className="text-right">
+                  <p className={`text-4xl font-medium arabic-font leading-relaxed ${fontSize === 0 ? "text-3xl" : fontSize === 2 ? "text-5xl" : fontSize === 3 ? "text-6xl" : "text-4xl"}`}>
+                    {ayat.arab}
+                  </p>
                 </div>
 
-                {/* Ayat Content */}
-                <div className="mt-4 space-y-3">
-                  {/* Teks Arab - Rata Kanan */}
-                  <div className="text-right">
-                    <p className="text-3xl font-medium arabic-font text-right">{ayat.arab}</p>
-                  </div>
-
-                  {/* Teks Latin - Miring, Rata Kiri */}
+                {/* Teks Latin */}
+                {showLatin && (
                   <div className="mt-3">
-                    <p className="italic text-lg text-gray-300 line-through">
-                      {ayat.latin}
-                    </p>
+                    <p className="italic text-lg text-gray-400">{ayat.latin}</p>
                   </div>
+                )}
 
-                  {/* Teks Terjemahan - Rata Kiri */}
+                {/* Teks Terjemahan */}
+                {showTerjemahan && (
                   <div>
                     <p className="text-base text-white">{ayat.terjemahan}</p>
                   </div>
-                </div>
+                )}
               </div>
-            ))}
-          </div>
-        </section>
-      </Suspense>
+            </div>
+          ))}
+        </div>
+      </section>
     </main>
   )
 }
-
-// Hook sederhana untuk searchParams di Server Component
-function useSearchParams() {
-  const [params, setParams] = React.useState(searchParamsFromUrl())
-  React.useEffect(() => {
-    const handler = () => setParams(searchParamsFromUrl())
-    window.addEventListener("popstate", handler)
-    return () => window.removeEventListener("popstate", handler)
-  }, [])
-  return params
-}
-
-function searchParamsFromUrl() {
-  // Simplified - in production use next/navigation useSearchParams
-  return new URLSearchParams(window.location.search)
-}
-
-// CSS untuk font Arab
-const style = document.createElement("style")
-style.textContent = `
-  .arabic-font {
-    font-family: "Amiri", "KFGQPC Uthman Naskh", serif;
-    direction: rtl;
-    text-align: right;
-  }
-`
-document.head.appendChild(style)

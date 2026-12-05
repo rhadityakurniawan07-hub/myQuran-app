@@ -1,5 +1,7 @@
 import type { Metadata } from "next"
 import { Inter } from "next/font/google"
+import GlobalHeader from "@/components/layout/global-header"
+import FloatingAudioPlayer from "@/components/audio/floating-player"
 import "./globals.css"
 
 const inter = Inter({ subsets: ["latin"] })
@@ -15,8 +17,29 @@ export default function RootLayout({
   children: React.ReactNode
 }) {
   return (
-    <html lang="id" suppressHydrationWarning>
-      <body className={`${inter.className} antialiased`}>{children}</body>
+    <html lang="id" suppressHydrationWarning className="dark">
+      <head>
+        <script
+          dangerouslySetInnerHTML={{
+            __html: `
+              (function() {
+                const saved = localStorage.getItem("myquran-theme")
+                const dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches
+                if (dark) {
+                  document.documentElement.classList.add("dark")
+                } else {
+                  document.documentElement.classList.remove("dark")
+                }
+              })();
+            `,
+          }}
+        />
+      </head>
+      <body className={`${inter.className} antialiased`}>
+        <GlobalHeader />
+        {children}
+        <FloatingAudioPlayer />
+      </body>
     </html>
   )
 }

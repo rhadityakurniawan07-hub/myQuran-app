@@ -1,6 +1,5 @@
-import { type Ayah } from "@/types"
-
 // API Al-Qur'an - bisa diganti dengan endpoint yang tersedia (Kemenag, Al-Quran.id, Al-Quran Cloud)
+// sesuaikan URL dengan NEXT_PUBLIC_API_URL di .env.local
 export async function fetchSurahs(): Promise<Surah[]> {
   try {
     const res = await fetch(`${process.env.NEXT_PUBLIC_API_URL}/api/surahs`, {
@@ -41,6 +40,15 @@ export interface Surah {
   jenis_wahyu: string
 }
 
+// SurahDetail extends Surah dan menampilkan daftar ayat
 export interface SurahDetail extends Surah {
   ayat: Ayah[]
+}
+
+// Interface Ayah
+export interface Ayah {
+  nomor: string
+  arab: string
+  latin: string
+  terjemahan: string
 }

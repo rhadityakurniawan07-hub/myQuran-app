@@ -1,4 +1,6 @@
 // Prisma Schema - Database untuk myQuran-app
+// Development: PostgreSQL lokal
+// Production (deploy): PostgreSQL Neon (ubah DATABASE_URL ke connection string Neon)
 generator client {
   provider = "prisma-client-js"
 }
@@ -22,27 +24,34 @@ model User {
 }
 
 model Surah {
-  id        Int      @id @default(1)
+  id        Int      @id @default(autoincrement())
   nomor     Int      @unique
   namaLatin String
   namaArab  String
+  arti      String?
   jumlahAyat Int
   jenisWahyu String
+  audioFull String?
 
   ayats     Ayah[]
   lastReads LastRead[]
+  favorites Favorite[]
 }
 
 model Ayah {
-  id        Int   @id @default(1)
+  id        Int   @id @default(autoincrement())
   nomorAyat Int
   arab      String
   latin     String?
   terjemahan String
+  audio     String?
   surahId   Int
 
   surah     Surah @relation(fields: [surahId], references: [id])
   notes     Note[]
+  lastReads LastRead[]
+
+  @@unique([surahId, nomorAyat])
 }
 
 model LastRead {

@@ -1,22 +1,43 @@
 import { Injectable } from "@nestjs/common"
+import { PrismaService } from "../../prisma/prisma.service"
 
 export interface Ayah {
   nomor: string
   arab: string
   latin: string
   terjemahan: string
+  audio: any
 }
 
 @Injectable()
 export class AyahsService {
+  constructor(private readonly prisma: PrismaService) {}
+
   async findBySurah(surahId: number): Promise<Ayah[]> {
-    // TODO: connect to Prisma database / external API
-    const total = surahId === 1 ? 7 : 10
-    return Array.from({ length: total }, (_, i) => ({
-      nomor: `${surahId}:${i + 1}`,
-      arab: "بِسْمِ اللَّهِ الرَّحْمَـٰنِ الرَّحِيمِ",
-      latin: "Bismillah ir-Rahman ir-Rahim",
-      terjemahan: "Dengan nama Allah, Yang Maha Pengasih, Maha Penyayang",
+    const surah = await this.prisma.surah.findUnique({
+      where: { nomor: surahId },
+      include: {
+        ayats: {
+          orderBy: { nomorAyat: "asc" },
+          select: {
+            nomorAyat: true,
+            arab: true,
+            latin: true,
+            terjemahan: true,
+            audio: true,
+          },
+        },
+      },
+    })
+
+    if (!surah) throw new Error(`Surah ${surahId} not found`)
+
+    return surah.ayats.map((a) => ({
+      nomor: `${surahId}:${a.nomorAyat}`,
+      arab: a.arab,
+      latin: a.latin ?? "",
+      terjemahan: a.terjemahan,
+      audio: a.audio ? JSON.parse(a.audio) : {},
     }))
   }
 }
