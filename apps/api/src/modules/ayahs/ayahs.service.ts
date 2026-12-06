@@ -6,7 +6,7 @@ export interface Ayah {
   arab: string
   latin: string
   terjemahan: string
-  audio: any
+  audio: Record<string, unknown>
 }
 
 @Injectable()

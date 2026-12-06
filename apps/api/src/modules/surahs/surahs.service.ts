@@ -8,7 +8,7 @@ export interface Surah {
   arti: string
   jumlah_ayat: number
   jenis_wahyu: string
-  audio_full: any
+  audio_full: Record<string, unknown>
 }
 
 export interface SurahDetail extends Surah {
@@ -20,7 +20,7 @@ export interface Ayah {
   arab: string
   latin: string
   terjemahan: string
-  audio: any
+  audio: Record<string, unknown>
 }
 
 @Injectable()

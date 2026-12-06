@@ -2,6 +2,24 @@ import { Injectable, Logger } from "@nestjs/common"
 import { ConfigService } from "@nestjs/config"
 import { PrismaService } from "../../prisma/prisma.service"
 
+interface SeedSurah {
+  nomor: number
+  namaLatin: string
+  nama: string
+  arti: string
+  jumlahAyat: number
+  tempatTurun: string
+  audioFull: unknown
+}
+
+interface SeedAyah {
+  nomorAyat: number
+  teksArab: string
+  teksLatin: string
+  teksIndonesia: string
+  audio: unknown
+}
+
 @Injectable()
 export class SeedsService {
   private readonly logger = new Logger(SeedsService.name)
@@ -28,25 +46,14 @@ export class SeedsService {
     return this.config.get("QURAN_API_BASE_URL") ?? "https://equran.id/api/v2"
   }
 
-  private get apiKey(): string | undefined {
-    return this.config.get("QURAN_API_KEY")
-  }
-
+  // equran.id is public; no Bearer token required.
   private get headers(): Record<string, string> {
-    const headers: Record<string, string> = {
-      "Content-Type": "application/json",
-    }
-
-    if (this.apiKey) {
-      headers["Authorization"] = `Bearer ${this.apiKey}`
-    }
-
-    return headers
+    return { "Content-Type": "application/json" }
   }
 
   async seedSurahs() {
     const res = await fetch(`${this.baseUrl}/surat`, { headers: this.headers })
-    const json = (await res.json()) as Record<string, any>
+    const json = (await res.json()) as { data: SeedSurah[] }
     const surahs = json.data
 
     let count = 0
@@ -86,7 +93,7 @@ export class SeedsService {
       const res = await fetch(`${this.baseUrl}/surat/${surah.nomor}`, {
         headers: this.headers,
       })
-      const json = (await res.json()) as Record<string, any>
+      const json = (await res.json()) as { data: { ayat: SeedAyah[] } }
       const ayat = json.data.ayat
 
       for (const a of ayat) {

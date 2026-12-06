@@ -36,8 +36,10 @@ export interface Surah {
   nomor: number
   nama_latin: string
   nama_arab: string
+  arti?: string
   jumlah_ayat: number
   jenis_wahyu: string
+  audio_full?: any
 }
 
 // SurahDetail extends Surah dan menampilkan daftar ayat
@@ -51,4 +53,5 @@ export interface Ayah {
   arab: string
   latin: string
   terjemahan: string
+  audio?: any
 }

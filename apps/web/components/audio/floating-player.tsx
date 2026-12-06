@@ -1,12 +1,25 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import { useStore } from "@/store/use-audio-store"
 import { Play, Pause, SkipForward, SkipBack, X, Heart } from "lucide-react"
 
 export default function FloatingAudioPlayer() {
-  const { isPlaying, currentSurah, currentAyah, audioElement, play, pause, currentAudioUrl } = useStore()
+  const { isPlaying, currentSurah, currentAyah, play, pause, currentAudioUrl, next } = useStore()
+  const audioRef = useRef<HTMLAudioElement | null>(null)
   const [surahName, setSurahName] = useState<string | null>(null)
+
+  useEffect(() => {
+    if (currentAudioUrl && isPlaying) {
+      const audio = new Audio(currentAudioUrl)
+      audio.play()
+      audioRef.current = audio
+    }
+    return () => {
+      audioRef.current?.pause()
+      audioRef.current = null
+    }
+  }, [currentAudioUrl, isPlaying])
 
   useEffect(() => {
     if (currentSurah) {
@@ -155,6 +168,7 @@ export default function FloatingAudioPlayer() {
           <button
             onClick={() => {
               if (isPlaying) {
+                audioRef.current?.pause()
                 pause()
               } else if (currentAudioUrl && currentSurah) {
                 play(currentSurah, currentAyah ?? 1, currentAudioUrl)
@@ -170,9 +184,7 @@ export default function FloatingAudioPlayer() {
             )}
           </button>
           <button
-            onClick={() => {
-              // Next ayah - simplified
-            }}
+            onClick={() => next()}
             className="p-2 rounded-lg hover:bg-gray-700 dark:hover:bg-gray-700/50 transition-colors text-gray-400"
             aria-label="Next"
           >

@@ -6,7 +6,6 @@ export type AudioState = {
   currentSurah: number | null
   currentAyah: number | null
   qori: string
-  audioElement: HTMLAudioElement | null
   currentAudioUrl: string | null
   play: (surahNumber: number, ayatNumber: number, audioUrl: string) => void
   pause: () => void
@@ -30,29 +29,21 @@ export const useStore = create<AppStore>((set) => ({
   currentSurah: null,
   currentAyah: null,
   qori: "Misyari Rasyid",
-  audioElement: null,
   currentAudioUrl: null,
 
   play: (surahNumber: number, ayatNumber: number, audioUrl: string) => {
-    const audio = new Audio(audioUrl)
-    audio.play()
     set(() => ({
       isPlaying: true,
       currentSurah: surahNumber,
       currentAyah: ayatNumber,
-      audioElement: audio,
       currentAudioUrl: audioUrl,
     }))
   },
 
   pause: () =>
-    set((state) => {
-      state.audioElement?.pause()
-      return {
-        isPlaying: false,
-        audioElement: null,
-      }
-    }),
+    set(() => ({
+      isPlaying: false,
+    })),
 
   next: () => set((state) => ({ currentAyah: (state.currentAyah ?? 1) + 1 })),
 

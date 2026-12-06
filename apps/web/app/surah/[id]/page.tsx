@@ -78,7 +78,7 @@ export default function SurahDetail() {
 
   if (loading || !surah) {
     return (
-      <main className="min-h-screen bg-gray-900 text-white flex items-center justify-center">
+      <main className="min-h-screen bg-white text-gray-900 dark:bg-gray-900 dark:text-white flex items-center justify-center">
         <p>Memuat surah...</p>
       </main>
     )
@@ -88,19 +88,19 @@ export default function SurahDetail() {
   const isPlayingThis = isPlaying && currentSurah === surah.nomor
 
   return (
-    <main className="min-h-screen bg-gray-900 text-white dark:bg-gray-900">
+    <main className="min-h-screen bg-white text-gray-900 dark:bg-gray-900 dark:text-white">
       {/* Top Control Bar */}
-      <header className="bg-gray-800 border-b border-gray-700 px-6 py-4 sticky top-0 z-20 dark:bg-gray-900 dark:border-gray-800">
+      <header className="bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 px-6 py-4 sticky top-0 z-20 dark:bg-gray-900 dark:border-gray-800">
         <div className="max-w-7xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-4">
           <div className="flex items-center gap-2">
             <Link href="/" className="p-2 rounded-lg hover:bg-gray-700 dark:hover:bg-gray-700/50">
-              <svg className="w-5 h-5 text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+              <svg className="w-5 h-5 text-gray-900 dark:text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                 <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
               </svg>
             </Link>
             <button
               onClick={handlePlaySurah}
-              className={`px-4 py-2 rounded-lg font-medium text-white shadow-md transition-transform active:scale-95 flex items-center gap-2 ${
+              className={`px-4 py-2 rounded-lg font-medium text-gray-900 dark:text-white shadow-md transition-transform active:scale-95 flex items-center gap-2 ${
                 isPlayingThis ? "bg-green-600" : "bg-green-600 hover:bg-green-500"
               }`}
             >
@@ -118,28 +118,28 @@ export default function SurahDetail() {
 
           <div className="flex items-center gap-3">
             <div className="flex items-center gap-2 text-sm text-gray-300">
-              <Minus onClick={() => setFontSize((p) => Math.max(0, p - 1))} className="w-4 h-4 cursor-pointer hover:text-white" />
+              <Minus onClick={() => setFontSize((p) => Math.max(0, p - 1))} className="w-4 h-4 cursor-pointer hover:text-gray-900 dark:text-white" />
               <span>A</span>
-              <Plus onClick={() => setFontSize((p) => Math.min(3, p + 1))} className="w-4 h-4 cursor-pointer hover:text-white" />
+              <Plus onClick={() => setFontSize((p) => Math.min(3, p + 1))} className="w-4 h-4 cursor-pointer hover:text-gray-900 dark:text-white" />
             </div>
 
             <button
               onClick={() => setShowLatin((p) => !p)}
-              className={`px-3 py-1 rounded text-sm ${showLatin ? "bg-green-600 text-white" : "bg-gray-700 text-gray-300 hover:bg-gray-600"}`}
+              className={`px-3 py-1 rounded text-sm ${showLatin ? "bg-green-600 text-gray-900 dark:text-white" : "bg-gray-700 text-gray-300 hover:bg-gray-600"}`}
             >
               Latin: {showLatin ? "Aktif" : "Nonaktif"}
             </button>
 
             <button
               onClick={() => setShowTerjemahan((p) => !p)}
-              className={`px-3 py-1 rounded text-sm ${showTerjemahan ? "bg-green-600 text-white" : "bg-gray-700 text-gray-300 hover:bg-gray-600"}`}
+              className={`px-3 py-1 rounded text-sm ${showTerjemahan ? "bg-green-600 text-gray-900 dark:text-white" : "bg-gray-700 text-gray-300 hover:bg-gray-600"}`}
             >
               Terjemah: {showTerjemahan ? "Aktif" : "Nonaktif"}
             </button>
 
             <button
               onClick={() => setFocusMode((p) => !p)}
-              className={`px-3 py-1 rounded text-sm ${focusMode ? "bg-green-600 text-white" : "bg-gray-700 text-gray-300 hover:bg-gray-600"}`}
+              className={`px-3 py-1 rounded text-sm ${focusMode ? "bg-green-600 text-gray-900 dark:text-white" : "bg-gray-700 text-gray-300 hover:bg-gray-600"}`}
             >
               <Eye className="w-4 h-4 mr-1" />{focusMode ? "Fokus: On" : "Fokus: Off"}
             </button>
@@ -149,14 +149,14 @@ export default function SurahDetail() {
 
       {/* Surah Info Card */}
       <section className="max-w-7xl mx-auto px-6 py-6">
-        <div className="bg-gray-800 p-6 rounded-xl border border-gray-700 dark:border-gray-700 mb-8">
+        <div className="bg-white dark:bg-gray-800 p-6 rounded-xl border border-gray-200 dark:border-gray-700 mb-8">
           <div className="flex items-start justify-between mb-4">
             <div>
               <span className="text-xs font-bold text-green-400 uppercase tracking-wider">
                 {surah.jenis_wahyu} • {surah.jumlah_ayat} Ayat
               </span>
-              <h1 className="text-3xl font-bold text-white mt-1">{surah.nama_latin}</h1>
-              <p className="text-sm text-gray-400 mt-1">{surah.arti}</p>
+              <h1 className="text-3xl font-bold text-gray-900 dark:text-white mt-1">{surah.nama_latin}</h1>
+              <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">{surah.arti}</p>
             </div>
             <div className="text-right">
               <p className="text-5xl font-bold arabic-font leading-tight">{surah.nama_arab}</p>
@@ -171,11 +171,11 @@ export default function SurahDetail() {
           {surah.ayat.map((ayat) => (
             <div
               key={ayat.nomor}
-              className={`bg-gray-800 p-6 rounded-xl border border-gray-700 hover:border-green-500/50 transition-colors dark:border-gray-700`}
+              className={`bg-white dark:bg-gray-800 p-6 rounded-xl border border-gray-200 dark:border-gray-700 hover:border-green-500/50 transition-colors dark:border-gray-700`}
             >
               <div className="flex items-start justify-between mb-4">
                 <div>
-                  <h3 className="font-bold text-lg text-white">{ayat.nomor}</h3>
+                  <h3 className="font-bold text-lg text-gray-900 dark:text-white">{ayat.nomor}</h3>
                   <p className="text-xs text-gray-500">Ayat {ayat.nomor.split(":").pop()}</p>
                 </div>
                 <div className="flex gap-2">
@@ -188,7 +188,7 @@ export default function SurahDetail() {
                     } dark:bg-gray-700 dark:hover:bg-green-600/50`}
                   >
                     {ayatPlaying === ayat.nomor && isPlayingThis ? (
-                      <Pause className="w-4 h-4 text-white" />
+                      <Pause className="w-4 h-4 text-gray-900 dark:text-white" />
                     ) : (
                       <Play className="w-4 h-4 text-green-400" />
                     )}
@@ -207,14 +207,14 @@ export default function SurahDetail() {
                 {/* Teks Latin */}
                 {showLatin && (
                   <div className="mt-3">
-                    <p className="italic text-lg text-gray-400">{ayat.latin}</p>
+                    <p className="italic text-lg text-gray-600 dark:text-gray-400">{ayat.latin}</p>
                   </div>
                 )}
 
                 {/* Teks Terjemahan */}
                 {showTerjemahan && (
                   <div>
-                    <p className="text-base text-white">{ayat.terjemahan}</p>
+                    <p className="text-base text-gray-900 dark:text-white">{ayat.terjemahan}</p>
                   </div>
                 )}
               </div>
