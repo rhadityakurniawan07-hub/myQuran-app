@@ -1,6 +1,6 @@
 "use client"
 
-import { useEffect, useState } from "react"
+import { useEffect, useRef, useState } from "react"
 import Link from "next/link"
 import { useRouter, usePathname } from "next/navigation"
 import { useStore } from "@/store/use-audio-store"
@@ -30,7 +30,7 @@ const QARI_MISYARI = "05" // index untuk Misyari Rasyid di audio_full equran.id
 export default function SurahDetail() {
   const router = useRouter()
   const pathname = usePathname()
-  const { setLastRead, play, pause, isPlaying, currentSurah, currentAyah } = useStore()
+  const { setLastRead, play, pause, isPlaying, currentSurah, currentAyah, currentAudioUrl, audioMode, surahPlaying } = useStore()
 
   const id = pathname.split("/").pop() || "1"
 
@@ -41,6 +41,10 @@ export default function SurahDetail() {
   const [showTerjemahan, setShowTerjemahan] = useState(true)
   const [focusMode, setFocusMode] = useState(false)
   const [ayatPlaying, setAyatPlaying] = useState<string | null>(null)
+
+  const ayahRefs = useRef<Record<string, HTMLDivElement | null>>({})
+  const isManuallyScrolling = useRef<boolean>(false)
+  const scrollTimeout = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   useEffect(() => {
     const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:3001"
@@ -61,11 +65,53 @@ export default function SurahDetail() {
     }
   }, [surah, setLastRead])
 
+  // Highlight dan scroll ke ayah aktif; muat ulang audio ayah saat ganti ayah (murottal surah berurutan)
+  useEffect(() => {
+    if (!surah || !currentSurah || currentSurah !== surah.nomor) return
+    if (!isPlaying || !currentAyah) return
+
+    const ayat = surah.ayat.find((a) => a.nomor.split(":").pop() === String(currentAyah))
+    if (!ayat) {
+      pause()
+      return
+    }
+
+    setAyatPlaying(ayat.nomor)
+
+    if (!isManuallyScrolling.current) {
+      const el = document.getElementById(`ayat-${currentAyah}`)
+      if (el) el.scrollIntoView({ behavior: "smooth", block: "center" })
+    }
+
+    const url = ayat.audio?.[QARI_MISYARI] || ayat.audio?.["05"] || ""
+    if (url && url !== currentAudioUrl) {
+      play(surah.nomor, currentAyah, url, audioMode)
+    }
+  }, [currentAyah, currentSurah, isPlaying, currentAudioUrl, audioMode, surah, play, pause])
+
+  // Deteksi scroll manual: jeda sementara auto-scroll saat user menggulir layar sendiri
+  useEffect(() => {
+    const handleScroll = () => {
+      isManuallyScrolling.current = true
+      if (scrollTimeout.current) clearTimeout(scrollTimeout.current)
+      scrollTimeout.current = setTimeout(() => {
+        isManuallyScrolling.current = false
+      }, 1000)
+    }
+    window.addEventListener("scroll", handleScroll)
+    return () => {
+      window.removeEventListener("scroll", handleScroll)
+      if (scrollTimeout.current) clearTimeout(scrollTimeout.current)
+    }
+  }, [])
+
   const handlePlaySurah = () => {
     if (!surah) return
-    const audioUrls = surah.audio_full
-    const url = audioUrls?.[QARI_MISYARI] || `https://cdn.equran.id/audio-full/Misyari-Rasyid-Al-Afasi/${String(surah.nomor).padStart(3, "0")}.mp3`
-    play(surah.nomor, 1, url)
+    const firstAyah = surah.ayat[0]
+    if (!firstAyah) return
+    const url = firstAyah.audio?.[QARI_MISYARI] || firstAyah.audio?.["05"] || ""
+    if (!url) return
+    play(surah.nomor, 1, url, "surah")
   }
 
   const handlePlayAyah = (nomor: string, audio: any) => {
@@ -88,7 +134,17 @@ export default function SurahDetail() {
   const isPlayingThis = isPlaying && currentSurah === surah.nomor
 
   return (
-    <main className="min-h-screen bg-white text-gray-900 dark:bg-gray-900 dark:text-white">
+    <>
+      <style>
+        {`
+          .active-ayat {
+            background-color: #fef9c3 !important;
+            border-color: #10b981 !important;
+            box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.35);
+          }
+        `}
+      </style>
+      <main className="min-h-screen bg-white text-gray-900 dark:bg-gray-900 dark:text-white">
       {/* Top Control Bar */}
       <header className="bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 px-6 py-4 sticky top-0 z-20 dark:bg-gray-900 dark:border-gray-800">
         <div className="max-w-7xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-4">
@@ -171,11 +227,15 @@ export default function SurahDetail() {
           {surah.ayat.map((ayat) => (
             <div
               key={ayat.nomor}
-              className={`bg-white dark:bg-gray-800 p-6 rounded-xl border border-gray-200 dark:border-gray-700 hover:border-green-500/50 transition-colors dark:border-gray-700`}
+              id={`ayat-${ayat.nomor.split(":").pop()}`}
+              ref={(el) => {
+                ayahRefs.current[ayat.nomor] = el
+              }}
+              className={`bg-white dark:bg-gray-800 p-6 rounded-xl border hover:border-green-500/50 transition-colors dark:border-gray-700 ${ayatPlaying === ayat.nomor && audioMode === "surah" && surahPlaying ? "active-ayat border-green-500 bg-yellow-50" : "border-gray-200 dark:border-gray-700"}`}
             >
               <div className="flex items-start justify-between mb-4">
                 <div>
-                  <h3 className="font-bold text-lg text-gray-900 dark:text-white">{ayat.nomor}</h3>
+                  <h3 className="font-bold text-lg text-gray-900 dark:text-white">{ayat.nomor.split(":").pop()}</h3>
                   <p className="text-xs text-gray-500">Ayat {ayat.nomor.split(":").pop()}</p>
                 </div>
                 <div className="flex gap-2">
@@ -223,5 +283,6 @@ export default function SurahDetail() {
         </div>
       </section>
     </main>
+    </>
   )
 }

@@ -1,8 +1,7 @@
 "use client"
 
 import { useEffect, useState } from "react"
-import Link from "next/link"
-import { Sun, Moon } from "lucide-react"
+import { Sun, Moon, BookOpen } from "lucide-react"
 
 export default function GlobalHeader() {
   const [isDark, setIsDark] = useState(true)
@@ -33,22 +32,13 @@ export default function GlobalHeader() {
     <header className="bg-white border-b border-gray-200 px-6 py-4 sticky top-0 z-10 dark:bg-gray-900 dark:border-gray-800">
       <div className="flex items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <svg className="w-8 h-8 text-green-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-            <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M12 8v8m-6-2h6" />
-          </svg>
+          <div className="w-9 h-9 rounded-xl bg-green-600 flex items-center justify-center">
+            <BookOpen className="w-5 h-5 text-white" />
+          </div>
           <span className="text-lg font-bold tracking-tight text-gray-900 dark:text-white">myQuran</span>
         </div>
 
         <div className="flex items-center gap-2">
-          <Link
-            href="/dashboard"
-            className="px-5 py-2 rounded-lg bg-green-600 hover:bg-green-500 text-white font-medium shadow-md transition-transform active:scale-95"
-          >
-            Pilih Surah
-          </Link>
-          <button className="px-5 py-2 rounded-lg bg-red-500 hover:bg-red-500 text-white font-medium shadow-md transition-transform active:scale-95">
-            Niyyah
-          </button>
           <button
             onClick={toggleTheme}
             className="px-4 py-2 rounded-lg hover:bg-gray-700 dark:hover:bg-gray-700/50 transition-colors"

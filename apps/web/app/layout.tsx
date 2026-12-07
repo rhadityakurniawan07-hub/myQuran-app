@@ -19,6 +19,7 @@ export default function RootLayout({
   return (
     <html lang="id" suppressHydrationWarning className="dark">
       <head>
+        <link rel="icon" href="/favicon.svg" />
         <script
           dangerouslySetInnerHTML={{
             __html: `

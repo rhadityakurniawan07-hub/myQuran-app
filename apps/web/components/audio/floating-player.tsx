@@ -5,13 +5,25 @@ import { useStore } from "@/store/use-audio-store"
 import { Play, Pause, SkipForward, SkipBack, X, Heart } from "lucide-react"
 
 export default function FloatingAudioPlayer() {
-  const { isPlaying, currentSurah, currentAyah, play, pause, currentAudioUrl, next } = useStore()
+  const { isPlaying, currentSurah, currentAyah, play, pause, currentAudioUrl, next, audioMode } = useStore()
   const audioRef = useRef<HTMLAudioElement | null>(null)
   const [surahName, setSurahName] = useState<string | null>(null)
 
   useEffect(() => {
     if (currentAudioUrl && isPlaying) {
       const audio = new Audio(currentAudioUrl)
+      if (audioMode === "surah") {
+        audio.onended = () => {
+          next()
+        }
+        audio.onerror = () => {
+          pause()
+        }
+      } else {
+        audio.onended = () => {
+          next()
+        }
+      }
       audio.play()
       audioRef.current = audio
     }
@@ -19,7 +31,7 @@ export default function FloatingAudioPlayer() {
       audioRef.current?.pause()
       audioRef.current = null
     }
-  }, [currentAudioUrl, isPlaying])
+  }, [currentAudioUrl, isPlaying, next, audioMode, play, pause])
 
   useEffect(() => {
     if (currentSurah) {
@@ -171,7 +183,7 @@ export default function FloatingAudioPlayer() {
                 audioRef.current?.pause()
                 pause()
               } else if (currentAudioUrl && currentSurah) {
-                play(currentSurah, currentAyah ?? 1, currentAudioUrl)
+                play(currentSurah, currentAyah ?? 1, currentAudioUrl, audioMode)
               }
             }}
             className="p-2 rounded-lg hover:bg-gray-700 dark:hover:bg-gray-700/50 transition-colors"

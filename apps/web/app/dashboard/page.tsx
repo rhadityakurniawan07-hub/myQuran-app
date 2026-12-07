@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react"
 import Link from "next/link"
 import { useStore } from "@/store/use-audio-store"
-import { Search, Filter, Clock, Heart, ArrowRight } from "lucide-react"
+import { Search, Filter, Clock, ArrowRight } from "lucide-react"
 
 const QUICK_LINKS = [
   { name: "Al-Kahfi", id: 18 },
@@ -89,14 +89,6 @@ export default function Dashboard() {
         <section className="mb-8 text-center">
           <h1 className="text-3xl font-bold mb-2 text-gray-900 dark:text-white">Assalamualaikum</h1>
           <p className="text-gray-600 dark:text-gray-400 text-lg">Aplikasi membaca Al-Qur&#39;an dengan fokus dan minim distraksi</p>
-          <div className="flex justify-center gap-4 mt-6">
-            <button className="px-6 py-2 rounded-lg bg-green-600 hover:bg-green-500 text-gray-900 dark:text-white font-medium shadow-md transition-transform active:scale-95">
-              Pilih Surah
-            </button>
-            <button className="px-6 py-2 rounded-lg bg-gray-200 dark:bg-gray-700 hover:bg-gray-600 text-gray-900 dark:text-white font-medium shadow-md transition-transform active:scale-95 dark:hover:bg-gray-600">
-              Terakhir Dibaca
-            </button>
-          </div>
         </section>
 
         {/* Quick Links */}
@@ -175,9 +167,6 @@ export default function Dashboard() {
                   <span className="text-xs font-bold text-green-400 bg-green-600/20 px-2 py-1 rounded">
                     {s.nomor}
                   </span>
-                  <button className="w-8 h-8 rounded-lg bg-gray-200 dark:bg-gray-700 hover:bg-green-600 flex items-center justify-center transition-colors dark:bg-gray-200 dark:bg-gray-700 dark:hover:bg-green-600">
-                    <Heart className="w-5 h-5 text-gray-600 dark:text-gray-400 hover:text-green-400" />
-                  </button>
                 </div>
                 <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-1">{s.nama_latin}</h3>
                 <p className="text-sm text-gray-600 dark:text-gray-400 mb-2">{s.arti ?? "-"}</p>
