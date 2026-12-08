@@ -19,7 +19,6 @@ export default function Dashboard() {
   const [error, setError] = useState<string | null>(null)
   const [query, setQuery] = useState("")
   const [kategori, setKategori] = useState("Semua")
-  const [urutan, setUrutan] = useState("Nomor (1-114)")
 
   const { lastSurah, lastAyah } = useStore()
 
@@ -61,10 +60,6 @@ export default function Dashboard() {
       if (kategori === "Favorit (3)") return QUICK_LINKS.some((q) => q.id === s.nomor)
       return true
     })
-    .sort((a, b) => {
-      if (urutan === "Nomor (1-114)") return a.nomor - b.nomor
-      return a.nomor - b.nomor
-    })
 
   if (loading) {
     return (
@@ -87,7 +82,9 @@ export default function Dashboard() {
         )}
         {/* Hero Section */}
         <section className="mb-8 text-center">
-          <h1 className="text-3xl font-bold mb-2 text-gray-900 dark:text-white">Assalamualaikum</h1>
+          <h1 dir="rtl" className="text-4xl font-bold mb-2 text-gray-900 dark:text-white" style={{ fontFamily: "'Amiri', 'Scheherazade New', serif" }}>
+            السَّلَامُ عَلَيْكُمْ
+          </h1>
           <p className="text-gray-600 dark:text-gray-400 text-lg">Aplikasi membaca Al-Qur&#39;an dengan fokus dan minim distraksi</p>
         </section>
 
@@ -127,13 +124,6 @@ export default function Dashboard() {
               <option value="Madaniyah">Madaniyah</option>
               <option value="Surah Pendek (120 Ayat)">Surah Pendek &lt;=120 Ayat</option>
               <option value="Favorit (3)">Favorit (3)</option>
-            </select>
-            <select
-              value={urutan}
-              onChange={(e) => setUrutan(e.target.value)}
-              className="px-4 py-2 rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 focus:outline-none focus:ring-2 focus:ring-green-400 text-gray-900 dark:text-white"
-            >
-              <option value="Nomor (1-114)">Urutkan: Nomor (1-114)</option>
             </select>
           </div>
         </section>

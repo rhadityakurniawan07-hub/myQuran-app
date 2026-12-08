@@ -220,6 +220,17 @@ export default function SurahDetail() {
           </div>
         </div>
 
+        {/* Basmalah (tidak ditampilkan pada Al-Fatihah dan At-Taubah) */}
+        {surah.nomor !== 1 && surah.nomor !== 9 && (
+          <p
+            dir="rtl"
+            className="text-center text-3xl mb-8 mt-4 text-gray-900 dark:text-white"
+            style={{ fontFamily: "'Amiri', 'Scheherazade New', serif" }}
+          >
+            بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ
+          </p>
+        )}
+
         {/* Ayat Cards */}
         <div
           className={`grid grid-cols-1 gap-6 ${focusMode ? "max-w-xl mx-auto" : ""}`}

@@ -8,6 +8,7 @@ export default function FloatingAudioPlayer() {
   const { isPlaying, currentSurah, currentAyah, play, pause, currentAudioUrl, next, audioMode } = useStore()
   const audioRef = useRef<HTMLAudioElement | null>(null)
   const [surahName, setSurahName] = useState<string | null>(null)
+  const [showPlayer, setShowPlayer] = useState(true)
 
   useEffect(() => {
     if (currentAudioUrl && isPlaying) {
@@ -32,6 +33,13 @@ export default function FloatingAudioPlayer() {
       audioRef.current = null
     }
   }, [currentAudioUrl, isPlaying, next, audioMode, play, pause])
+
+  // Tampilkan kembali player saat audio baru dimainkan
+  useEffect(() => {
+    if (currentAudioUrl && isPlaying) {
+      setShowPlayer(true)
+    }
+  }, [currentAudioUrl, isPlaying])
 
   useEffect(() => {
     if (currentSurah) {
@@ -157,7 +165,7 @@ export default function FloatingAudioPlayer() {
     }
   }, [currentSurah])
 
-  if (!currentSurah) return null
+  if (!currentSurah || !showPlayer) return null
 
   return (
     <div
@@ -203,9 +211,13 @@ export default function FloatingAudioPlayer() {
             <SkipForward className="w-5 h-5" />
           </button>
           <button
-            onClick={() => {}}
+            onClick={() => {
+              audioRef.current?.pause()
+              pause()
+              setShowPlayer(false)
+            }}
             className="p-2 rounded-lg hover:bg-gray-700 dark:hover:bg-gray-700/50 transition-colors text-gray-400"
-            aria-label="Close"
+            aria-label="Tutup pemutar"
           >
             <X className="w-5 h-5" />
           </button>
