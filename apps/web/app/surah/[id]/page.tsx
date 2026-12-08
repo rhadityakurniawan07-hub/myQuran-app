@@ -25,7 +25,9 @@ interface Surah {
   ayat: Ayah[]
 }
 
-const QARI_MISYARI = "05" // index untuk Misyari Rasyid di audio_full equran.id
+const QARI_MISYARI = "05"
+
+const ISLAMIC_PATTERN = `data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23047857' fill-opacity='0.035'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM40 30v-4h-4v4-5h4v4h-4v4h4v4h-4v4h-4v-4h4v-4h-4v-4h-4v-4h4V30zm0-14h-4v4h-4v4h4v4h4v4h-4v4h-4v-4h4v-4h-4v-4h-4v-4h4V16zM20 30v-4h-4v4-5h4v4h-4v4h4v4h-4v4h-4v-4h4v-4h-4v-4h-4v-4h4V30zm0-14h-4v4h-4v4h4v4h4v4h-4v4h-4v-4h4v-4h-4v-4h-4v-4h4V16zM12 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM4 22v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM44 18v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM2 38v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM58 22v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM30 6v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM6 14v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM54 10v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E`
 
 export default function SurahDetail() {
   const router = useRouter()
@@ -36,7 +38,7 @@ export default function SurahDetail() {
 
   const [surah, setSurah] = useState<Surah | null>(null)
   const [loading, setLoading] = useState(true)
-  const [fontSize, setFontSize] = useState(1) // 1 = normal
+  const [fontSize, setFontSize] = useState(1)
   const [showLatin, setShowLatin] = useState(true)
   const [showTerjemahan, setShowTerjemahan] = useState(true)
   const [focusMode, setFocusMode] = useState(false)
@@ -47,7 +49,7 @@ export default function SurahDetail() {
   const scrollTimeout = useRef<ReturnType<typeof setTimeout> | null>(null)
 
   useEffect(() => {
-    const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:3001"
+    const API_URL = process.env.NEXT_PUBLIC_API_URL
     fetch(`${API_URL}/api/surahs/${id}`)
       .then((res) => res.json())
       .then((data: Surah) => {
@@ -65,7 +67,6 @@ export default function SurahDetail() {
     }
   }, [surah, setLastRead])
 
-  // Highlight dan scroll ke ayah aktif; muat ulang audio ayah saat ganti ayah (murottal surah berurutan)
   useEffect(() => {
     if (!surah || !currentSurah || currentSurah !== surah.nomor) return
     if (!isPlaying || !currentAyah) return
@@ -89,7 +90,6 @@ export default function SurahDetail() {
     }
   }, [currentAyah, currentSurah, isPlaying, currentAudioUrl, audioMode, surah, play, pause])
 
-  // Deteksi scroll manual: jeda sementara auto-scroll saat user menggulir layar sendiri
   useEffect(() => {
     const handleScroll = () => {
       isManuallyScrolling.current = true
@@ -124,8 +124,11 @@ export default function SurahDetail() {
 
   if (loading || !surah) {
     return (
-      <main className="min-h-screen bg-white text-gray-900 dark:bg-gray-900 dark:text-white flex items-center justify-center">
-        <p>Memuat surah...</p>
+      <main className="min-h-screen bg-[#fcfbf7] text-gray-900 dark:bg-slate-950 dark:text-slate-100 flex items-center justify-center">
+        <div className="flex flex-col items-center gap-4">
+          <div className="w-8 h-8 border-4 border-emerald-600 border-t-transparent rounded-full animate-spin"></div>
+          <p className="text-gray-900 dark:text-slate-100">Memuat surah...</p>
+        </div>
       </main>
     )
   }
@@ -133,167 +136,186 @@ export default function SurahDetail() {
   const firstAyah = surah.ayat[0]
   const isPlayingThis = isPlaying && currentSurah === surah.nomor
 
+  const isActiveAyat = (nomor: string) => ayatPlaying === nomor && audioMode === "surah" && surahPlaying
+
+  const arabFont = "'Amiri', 'Scheherazade New', serif"
+
   return (
     <>
       <style>
         {`
           .active-ayat {
-            background-color: #fef9c3 !important;
-            border-color: #10b981 !important;
-            box-shadow: 0 0 0 2px rgba(16, 185, 129, 0.35);
+            background-color: #fef3c7 !important;
+            border-color: #fbbf24 !important;
+            box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.35);
           }
         `}
       </style>
-      <main className="min-h-screen bg-white text-gray-900 dark:bg-gray-900 dark:text-white">
-      {/* Top Control Bar */}
-      <header className="bg-white dark:bg-gray-800 border-b border-gray-200 dark:border-gray-700 px-6 py-4 sticky top-0 z-20 dark:bg-gray-900 dark:border-gray-800">
-        <div className="max-w-7xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-4">
-          <div className="flex items-center gap-2">
-            <Link href="/" className="p-2 rounded-lg hover:bg-gray-700 dark:hover:bg-gray-700/50">
-              <svg className="w-5 h-5 text-gray-900 dark:text-white" fill="none" viewBox="0 0 24 24" stroke="currentColor">
-                <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
-              </svg>
-            </Link>
-            <button
-              onClick={handlePlaySurah}
-              className={`px-4 py-2 rounded-lg font-medium text-gray-900 dark:text-white shadow-md transition-transform active:scale-95 flex items-center gap-2 ${
-                isPlayingThis ? "bg-green-600" : "bg-green-600 hover:bg-green-500"
-              }`}
-            >
-              {isPlayingThis ? (
-                <>
-                  <Pause className="w-4 h-4" /> Berhenti
-                </>
-              ) : (
-                <>
-                  <Play className="w-4 h-4" /> Putar Murottal Surah
-                </>
-              )}
-            </button>
-          </div>
-
-          <div className="flex items-center gap-3">
-            <div className="flex items-center gap-2 text-sm text-gray-300">
-              <Minus onClick={() => setFontSize((p) => Math.max(0, p - 1))} className="w-4 h-4 cursor-pointer hover:text-gray-900 dark:text-white" />
-              <span>A</span>
-              <Plus onClick={() => setFontSize((p) => Math.min(3, p + 1))} className="w-4 h-4 cursor-pointer hover:text-gray-900 dark:text-white" />
-            </div>
-
-            <button
-              onClick={() => setShowLatin((p) => !p)}
-              className={`px-3 py-1 rounded text-sm ${showLatin ? "bg-green-600 text-gray-900 dark:text-white" : "bg-gray-700 text-gray-300 hover:bg-gray-600"}`}
-            >
-              Latin: {showLatin ? "Aktif" : "Nonaktif"}
-            </button>
-
-            <button
-              onClick={() => setShowTerjemahan((p) => !p)}
-              className={`px-3 py-1 rounded text-sm ${showTerjemahan ? "bg-green-600 text-gray-900 dark:text-white" : "bg-gray-700 text-gray-300 hover:bg-gray-600"}`}
-            >
-              Terjemah: {showTerjemahan ? "Aktif" : "Nonaktif"}
-            </button>
-
-            <button
-              onClick={() => setFocusMode((p) => !p)}
-              className={`px-3 py-1 rounded text-sm ${focusMode ? "bg-green-600 text-gray-900 dark:text-white" : "bg-gray-700 text-gray-300 hover:bg-gray-600"}`}
-            >
-              <Eye className="w-4 h-4 mr-1" />{focusMode ? "Fokus: On" : "Fokus: Off"}
-            </button>
-          </div>
-        </div>
-      </header>
-
-      {/* Surah Info Card */}
-      <section className="max-w-7xl mx-auto px-6 py-6">
-        <div className="bg-white dark:bg-gray-800 p-6 rounded-xl border border-gray-200 dark:border-gray-700 mb-8">
-          <div className="flex items-start justify-between mb-4">
-            <div>
-              <span className="text-xs font-bold text-green-400 uppercase tracking-wider">
-                {surah.jenis_wahyu} • {surah.jumlah_ayat} Ayat
-              </span>
-              <h1 className="text-3xl font-bold text-gray-900 dark:text-white mt-1">{surah.nama_latin}</h1>
-              <p className="text-sm text-gray-600 dark:text-gray-400 mt-1">{surah.arti}</p>
-            </div>
-            <div className="text-right">
-              <p className="text-5xl font-bold arabic-font leading-tight">{surah.nama_arab}</p>
-            </div>
-          </div>
-        </div>
-
-        {/* Basmalah (tidak ditampilkan pada Al-Fatihah dan At-Taubah) */}
-        {surah.nomor !== 1 && surah.nomor !== 9 && (
-          <p
-            dir="rtl"
-            className="text-center text-3xl mb-8 mt-4 text-gray-900 dark:text-white"
-            style={{ fontFamily: "'Amiri', 'Scheherazade New', serif" }}
-          >
-            بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ
-          </p>
-        )}
-
-        {/* Ayat Cards */}
+      <main className="min-h-screen bg-[#fcfbf7] text-gray-900 dark:bg-slate-950 dark:text-slate-100">
         <div
-          className={`grid grid-cols-1 gap-6 ${focusMode ? "max-w-xl mx-auto" : ""}`}
-        >
-          {surah.ayat.map((ayat) => (
-            <div
-              key={ayat.nomor}
-              id={`ayat-${ayat.nomor.split(":").pop()}`}
-              ref={(el) => {
-                ayahRefs.current[ayat.nomor] = el
-              }}
-              className={`bg-white dark:bg-gray-800 p-6 rounded-xl border hover:border-green-500/50 transition-colors dark:border-gray-700 ${ayatPlaying === ayat.nomor && audioMode === "surah" && surahPlaying ? "active-ayat border-green-500 bg-yellow-50" : "border-gray-200 dark:border-gray-700"}`}
-            >
-              <div className="flex items-start justify-between mb-4">
-                <div>
-                  <h3 className="font-bold text-lg text-gray-900 dark:text-white">{ayat.nomor.split(":").pop()}</h3>
-                  <p className="text-xs text-gray-500">Ayat {ayat.nomor.split(":").pop()}</p>
-                </div>
-                <div className="flex gap-2">
-                  <button
-                    onClick={() => handlePlayAyah(ayat.nomor, ayat.audio)}
-                    className={`p-2 rounded-lg flex items-center justify-center transition-colors ${
-                      ayatPlaying === ayat.nomor && isPlayingThis
-                        ? "bg-green-600"
-                        : "bg-gray-700 hover:bg-green-600/50"
-                    } dark:bg-gray-700 dark:hover:bg-green-600/50`}
-                  >
-                    {ayatPlaying === ayat.nomor && isPlayingThis ? (
-                      <Pause className="w-4 h-4 text-gray-900 dark:text-white" />
-                    ) : (
-                      <Play className="w-4 h-4 text-green-400" />
-                    )}
-                  </button>
-                </div>
+          className="fixed inset-0 -z-10 opacity-5 dark:opacity-2 pointer-events-none"
+          style={{ backgroundImage: `url("${ISLAMIC_PATTERN}")` }}
+        ></div>
+
+        <header className="bg-white/80 dark:bg-slate-900/80 border-b border-amber-100 dark:border-amber-900/20 backdrop-blur-sm px-6 py-4 sticky top-0 z-20">
+          <div className="max-w-7xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-4">
+            <div className="flex items-center gap-2">
+              <Link href="/" className="p-2.5 rounded-xl hover:bg-emerald-50 dark:hover:bg-emerald-900/20 transition-colors">
+                <svg className="w-5 h-5 text-emerald-600 dark:text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
+                  <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
+                </svg>
+              </Link>
+              <button
+                onClick={handlePlaySurah}
+                className={`flex items-center gap-2 px-5 py-2.5 rounded-full font-medium text-white shadow-md transition-all active:scale-95 ${
+                  isPlayingThis
+                    ? "bg-gradient-to-r from-emerald-600 to-emerald-800 hover:from-emerald-500 hover:to-emerald-700"
+                    : "bg-gradient-to-r from-emerald-500 to-emerald-600 hover:from-emerald-400 hover:to-emerald-500"
+                }`}
+              >
+                {isPlayingThis ? (
+                  <>
+                    <Pause className="w-4 h-4" /> Berhenti
+                  </>
+                ) : (
+                  <>
+                    <Play className="w-4 h-4" /> Putar Murottal Surah
+                  </>
+                )}
+              </button>
+            </div>
+
+            <div className="flex items-center gap-3">
+              <div className="flex items-center gap-1 px-2 py-1 rounded-full border border-emerald-100 dark:border-emerald-900/20 bg-white dark:bg-slate-800 text-sm font-medium text-emerald-700 dark:text-emerald-300">
+                <Minus onClick={() => setFontSize((p) => Math.max(0, p - 1))} className="w-3.5 h-3.5 cursor-pointer hover:text-emerald-600 dark:hover:text-emerald-400" />
+                <span>A</span>
+                <Plus onClick={() => setFontSize((p) => Math.min(3, p + 1))} className="w-3.5 h-3.5 cursor-pointer hover:text-emerald-600 dark:hover:text-emerald-400" />
               </div>
 
-              <div className="mt-4 space-y-3">
-                {/* Teks Arab */}
-                <div className="text-right">
-                  <p className={`text-4xl font-medium arabic-font leading-relaxed ${fontSize === 0 ? "text-3xl" : fontSize === 2 ? "text-5xl" : fontSize === 3 ? "text-6xl" : "text-4xl"}`}>
-                    {ayat.arab}
-                  </p>
-                </div>
+              <button
+                onClick={() => setShowLatin((p) => !p)}
+                className={`px-3 py-1.5 rounded-full font-medium text-sm transition-all ${
+                  showLatin
+                    ? "bg-emerald-600 text-white shadow-sm"
+                    : "bg-white dark:bg-slate-800 border border-emerald-100 dark:border-emerald-900/20 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-50 dark:hover:bg-emerald-900/20"
+                }`}
+              >
+                Latin: {showLatin ? "Aktif" : "Nonaktif"}
+              </button>
 
-                {/* Teks Latin */}
-                {showLatin && (
-                  <div className="mt-3">
-                    <p className="italic text-lg text-gray-600 dark:text-gray-400">{ayat.latin}</p>
-                  </div>
-                )}
+              <button
+                onClick={() => setShowTerjemahan((p) => !p)}
+                className={`px-3 py-1.5 rounded-full font-medium text-sm transition-all ${
+                  showTerjemahan
+                    ? "bg-emerald-600 text-white shadow-sm"
+                    : "bg-white dark:bg-slate-800 border border-emerald-100 dark:border-emerald-900/20 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-50 dark:hover:bg-emerald-900/20"
+                }`}
+              >
+                Terjemah: {showTerjemahan ? "Aktif" : "Nonaktif"}
+              </button>
 
-                {/* Teks Terjemahan */}
-                {showTerjemahan && (
-                  <div>
-                    <p className="text-base text-gray-900 dark:text-white">{ayat.terjemahan}</p>
-                  </div>
-                )}
+              <button
+                onClick={() => setFocusMode((p) => !p)}
+                className={`px-3 py-1.5 rounded-full font-medium text-sm flex items-center gap-1.5 transition-all ${
+                  focusMode
+                    ? "bg-emerald-600 text-white shadow-sm"
+                    : "bg-white dark:bg-slate-800 border border-emerald-100 dark:border-emerald-900/20 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-50 dark:hover:bg-emerald-900/20"
+                }`}
+              >
+                <Eye className="w-3.5 h-3.5" />{focusMode ? "Fokus: On" : "Fokus: Off"}
+              </button>
+            </div>
+          </div>
+        </header>
+
+        <section className="max-w-7xl mx-auto px-6 py-6">
+          <div className="bg-white dark:bg-slate-800 p-6 rounded-2xl border border-amber-100 dark:border-amber-900/20 shadow-sm mb-8">
+            <div className="flex items-start justify-between mb-4">
+              <div>
+                <span className="text-xs font-bold text-emerald-600 dark:text-emerald-400 uppercase tracking-wider">
+                  {surah.jenis_wahyu} • {surah.jumlah_ayat} Ayat
+                </span>
+                <h1 className="text-3xl font-bold text-gray-900 dark:text-slate-100 mt-1">{surah.nama_latin}</h1>
+                <p className="text-sm text-gray-600 dark:text-slate-400 mt-1">{surah.arti}</p>
+              </div>
+              <div className="text-right">
+                <p className="text-6xl font-bold leading-tight text-amber-700 dark:text-amber-400" style={{ fontFamily: arabFont }}>
+                  {surah.nama_arab}
+                </p>
               </div>
             </div>
-          ))}
-        </div>
-      </section>
-    </main>
+          </div>
+
+          {surah.nomor !== 1 && surah.nomor !== 9 && (
+            <p
+              dir="rtl"
+              className="text-center text-4xl mb-8 mt-6 text-emerald-800 dark:text-emerald-300"
+              style={{ fontFamily: arabFont }}
+            >
+              بِسْمِ اللّٰهِ الرَّحْمٰنِ الرَّحِيْمِ
+            </p>
+          )}
+
+          <div className={`grid grid-cols-1 gap-5 ${focusMode ? "max-w-xl mx-auto" : ""}`}>
+            {surah.ayat.map((ayat) => (
+              <div
+                key={ayat.nomor}
+                id={`ayat-${ayat.nomor.split(":").pop()}`}
+                ref={(el) => {
+                  ayahRefs.current[ayat.nomor] = el
+                }}
+                className={`bg-white dark:bg-slate-800 p-5 rounded-2xl border border-amber-50 dark:border-amber-900/10 shadow-[0_2px_15px_-3px_rgba(0,0,0,0.07)] transition-all duration-200 hover:bg-amber-50 dark:hover:bg-emerald-900/5 hover:border-amber-200 dark:hover:border-emerald-800/30 ${isActiveAyat(ayat.nomor) ? "active-ayat" : ""}`}
+              >
+                <div className="flex items-start justify-between mb-3">
+                  <div>
+                    <div className="flex items-center gap-1">
+                      <span className="w-6 h-6 rounded-full border border-amber-300 dark:border-amber-500 flex items-center justify-center text-[10px] font-bold text-amber-600 dark:text-amber-400 bg-amber-50 dark:bg-amber-900/20">
+                        {ayat.nomor.split(":").pop()}
+                      </span>
+                      <p className="text-[10px] text-gray-400 dark:text-gray-500 uppercase tracking-tighter">Ayat {ayat.nomor.split(":").pop()}</p>
+                    </div>
+                  </div>
+                  <div className="flex gap-1.5">
+                    <button
+                      onClick={() => handlePlayAyah(ayat.nomor, ayat.audio)}
+                      className="w-8 h-8 rounded-full flex items-center justify-center transition-all bg-emerald-50 text-emerald-600 hover:bg-emerald-600 hover:text-white hover:shadow-md active:scale-95"
+                    >
+                      {isActiveAyat(ayat.nomor) ? (
+                        <Pause className="w-3.5 h-3.5" />
+                      ) : (
+                        <Play className="w-3.5 h-3.5" />
+                      )}
+                    </button>
+                  </div>
+                </div>
+
+                <div className="mt-3 space-y-3">
+                  <div className="text-right">
+                    <p
+                      className={`text-4xl font-medium leading-[2.5] ${fontSize === 0 ? "text-3xl" : fontSize === 2 ? "text-5xl" : fontSize === 3 ? "text-6xl" : "text-4xl"}`}
+                      style={{ fontFamily: arabFont }}
+                    >
+                      {ayat.arab}
+                    </p>
+                  </div>
+
+                  {showLatin && (
+                    <div className="mt-2">
+                      <p className="italic text-sm text-gray-600 dark:text-gray-400 leading-relaxed">{ayat.latin}</p>
+                    </div>
+                  )}
+
+                  {showTerjemahan && (
+                    <div>
+                      <p className="text-base text-gray-800 dark:text-slate-200 leading-relaxed">{ayat.terjemahan}</p>
+                    </div>
+                  )}
+                </div>
+              </div>
+            ))}
+          </div>
+        </section>
+      </main>
     </>
   )
 }

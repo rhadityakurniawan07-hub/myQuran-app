@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react"
 import Link from "next/link"
 import { useStore } from "@/store/use-audio-store"
-import { Search, Filter, Clock, ArrowRight } from "lucide-react"
+import { Search, Filter, Clock, ArrowRight, Moon, Star } from "lucide-react"
 
 const QUICK_LINKS = [
   { name: "Al-Kahfi", id: 18 },
@@ -12,6 +12,9 @@ const QUICK_LINKS = [
   { name: "Al-Waqi'ah", id: 56 },
   { name: "Al-Mulk", id: 67 },
 ]
+
+// Islamic geometric pattern background (subtle, transparent)
+const ISLAMIC_PATTERN = `data:image/svg+xml,%3Csvg width='60' height='60' viewBox='0 0 60 60' xmlns='http://www.w3.org/2000/svg'%3E%3Cg fill='none' fill-rule='evenodd'%3E%3Cg fill='%23047857' fill-opacity='0.04'%3E%3Cpath d='M36 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM40 30v-4h-4v4-5h4v4h-4v4h4v4h-4v4h-4v-4h4v-4h-4v-4h-4v-4h4V30zm0-14h-4v4h-4v4h4v4h4v4h-4v4h-4v-4h4v-4h-4v-4h-4v-4h4V16zM20 30v-4h-4v4-5h4v4h-4v4h4v4h-4v4h-4v-4h4v-4h-4v-4h-4v-4h4V30zm0-14h-4v4h-4v4h4v4h4v4h-4v4h-4v-4h4v-4h-4v-4h-4v-4h4V16zM12 34v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM4 22v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM44 18v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM2 38v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM58 22v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM30 6v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM6 14v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4zM54 10v-4h-2v4h-4v2h4v4h2v-4h4v-2h-4z'/%3E%3C/g%3E%3C/g%3E%3C/svg%3E`
 
 export default function Dashboard() {
   const [surahs, setSurahs] = useState<any[]>([])
@@ -23,7 +26,7 @@ export default function Dashboard() {
   const { lastSurah, lastAyah } = useStore()
 
   useEffect(() => {
-    const API_URL = process.env.NEXT_PUBLIC_API_URL || "http://localhost:3001"
+    const API_URL = process.env.NEXT_PUBLIC_API_URL
     fetch(`${API_URL}/api/surahs`)
       .then((res) => {
         if (!res.ok) throw new Error(`HTTP ${res.status}`)
@@ -63,40 +66,55 @@ export default function Dashboard() {
 
   if (loading) {
     return (
-      <main className="min-h-screen bg-white text-gray-900 dark:bg-gray-900 dark:text-white flex items-center justify-center">
+      <main className="min-h-screen bg-[#fdfbf7] text-gray-900 dark:bg-slate-950 dark:text-slate-100 flex items-center justify-center">
         <div className="flex flex-col items-center gap-4">
-          <div className="w-8 h-8 border-4 border-green-600 border-t-transparent rounded-full animate-spin"></div>
-          <p>Memuat daftar surah...</p>
+          <div className="w-8 h-8 border-4 border-emerald-600 border-t-transparent rounded-full animate-spin"></div>
+          <p className="text-gray-900 dark:text-slate-100">Memuat daftar surah...</p>
         </div>
       </main>
     )
   }
 
   return (
-    <main className="min-h-screen bg-white text-gray-900 dark:bg-gray-900 dark:text-white">
+    <main className="min-h-screen bg-[#fdfbf7] text-gray-900 dark:bg-slate-950 dark:text-slate-100">
+      {/* Islamic geometric pattern background */}
+      <div
+        className="fixed inset-0 -z-10 opacity-30 dark:opacity-10 pointer-events-none"
+        style={{ backgroundImage: `url("${ISLAMIC_PATTERN}")` }}
+      ></div>
+
       <div className="max-w-7xl mx-auto px-6 py-6">
         {error && (
-          <div className="mb-6 p-4 rounded-lg bg-red-900/20 border border-red-500/30 text-red-400 text-sm">
+          <div className="mb-6 p-4 rounded-xl bg-red-50 dark:bg-red-900/10 border border-red-100 dark:border-red-900/20 text-red-700 dark:text-red-300 text-sm">
             {error}
           </div>
         )}
+
         {/* Hero Section */}
         <section className="mb-8 text-center">
-          <h1 dir="rtl" className="text-4xl font-bold mb-2 text-gray-900 dark:text-white" style={{ fontFamily: "'Amiri', 'Scheherazade New', serif" }}>
+          <div className="flex items-center justify-center gap-2 mb-3">
+            <Moon className="w-5 h-5 text-amber-500 dark:text-amber-400" />
+            <Star className="w-5 h-5 text-amber-500 dark:text-amber-400" />
+          </div>
+          <h1 dir="rtl" className="text-5xl font-bold mb-4 text-emerald-700 dark:text-emerald-300" style={{ fontFamily: "'Amiri', 'Scheherazade New', serif" }}>
             السَّلَامُ عَلَيْكُمْ
           </h1>
-          <p className="text-gray-600 dark:text-gray-400 text-lg">Aplikasi membaca Al-Qur&#39;an dengan fokus dan minim distraksi</p>
+          <div className="h-[1px] w-24 bg-emerald-200 dark:bg-emerald-800/30 mx-auto mb-4" />
+          <p className="text-lg text-slate-600 dark:text-slate-400">Aplikasi membaca Al-Qur&#39;an dengan fokus dan minim distraksi</p>
         </section>
 
         {/* Quick Links */}
         <section className="mb-8">
-          <h2 className="text-lg font-bold mb-4 text-gray-900 dark:text-white">Surah Pilihan</h2>
+          <h2 className="text-lg font-bold mb-4 text-gray-900 dark:text-slate-100 flex items-center gap-2">
+            <span className="w-1 h-4 bg-amber-500 dark:bg-amber-400 rounded-full" />
+            Surah Pilihan
+          </h2>
           <div className="flex gap-3 overflow-x-auto pb-2 scrollbar-hide">
             {QUICK_LINKS.map((link) => (
               <Link
                 key={link.id}
                 href={`/surah/${link.id}`}
-                className="px-4 py-3 rounded-lg bg-white dark:bg-gray-800 hover:bg-green-600 text-gray-900 dark:text-white font-medium shadow-md transition-transform active:scale-95 whitespace-nowrap dark:hover:bg-green-600"
+                className="px-5 py-2.5 rounded-2xl bg-white dark:bg-slate-800 border border-emerald-100 dark:border-emerald-900/20 text-emerald-700 dark:text-emerald-300 font-medium shadow-sm hover:bg-emerald-50 dark:hover:bg-emerald-900/20 hover:-translate-y-0.5 transition-all active:scale-95 whitespace-nowrap"
               >
                 {link.name}
               </Link>
@@ -106,18 +124,21 @@ export default function Dashboard() {
 
         {/* Search & Filter Bar */}
         <section className="mb-8">
-          <div className="flex gap-2 mb-4 flex-wrap">
-            <input
-              type="text"
-              placeholder="Cari nama surah, nomor, atau arti..."
-              value={query}
-              onChange={(e) => setQuery(e.target.value)}
-              className="flex-1 min-w-[200px] px-4 py-2 rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 focus:outline-none focus:ring-2 focus:ring-green-400 text-gray-900 dark:text-white"
-            />
+          <div className="flex gap-2 mb-4 flex-wrap max-w-xl mx-auto">
+            <div className="flex-1 min-w-[200px] relative group">
+              <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-5 h-5 text-emerald-500 group-focus-within:text-emerald-700 dark:text-emerald-400" />
+              <input
+                type="text"
+                placeholder="Cari nama surah, nomor, atau arti..."
+                value={query}
+                onChange={(e) => setQuery(e.target.value)}
+                className="w-full pl-10 pr-4 py-3.5 rounded-2xl bg-white dark:bg-slate-800 border border-emerald-100 dark:border-emerald-900/20 focus:outline-none focus:ring-2 focus:ring-emerald-400 focus:border-emerald-400 text-gray-900 dark:text-white transition-all"
+              />
+            </div>
             <select
               value={kategori}
               onChange={(e) => setKategori(e.target.value)}
-              className="px-4 py-2 rounded-lg bg-white dark:bg-gray-800 border border-gray-200 dark:border-gray-700 focus:outline-none focus:ring-2 focus:ring-green-400 text-gray-900 dark:text-white"
+              className="pl-4 pr-10 py-3.5 rounded-2xl bg-white dark:bg-slate-800 border border-emerald-100 dark:border-emerald-900/20 focus:outline-none focus:ring-2 focus:ring-emerald-400 focus:border-emerald-400 text-gray-900 dark:text-white transition-all appearance-none cursor-pointer"
             >
               <option value="Semua">Semua ({surahs.length})</option>
               <option value="Makkiyah">Makkiyah</option>
@@ -130,12 +151,14 @@ export default function Dashboard() {
 
         {/* Last Read Card */}
         <section className="mb-8">
-          <div className="bg-white dark:bg-gray-800 p-6 rounded-xl border border-gray-200 dark:border-gray-700">
+          <div className="bg-gradient-to-br from-emerald-50 to-white dark:from-emerald-900/20 dark:to-slate-800 border border-emerald-100 dark:border-emerald-900/20 p-6 rounded-2xl shadow-sm">
             <div className="flex items-start space-x-3">
-              <Clock className="w-5 h-5 text-green-400 mt-0.5" />
+              <div className="w-10 h-10 rounded-xl bg-amber-100 dark:bg-amber-900/20 flex items-center justify-center text-amber-600 dark:text-amber-400 shadow-sm">
+                <Clock className="w-5 h-5" />
+              </div>
               <div>
-                <h3 className="font-bold text-lg text-gray-900 dark:text-white">Terakhir Dibaca</h3>
-                <p className="text-sm text-gray-600 dark:text-gray-400">
+                <h3 className="font-bold text-lg text-gray-900 dark:text-slate-100">Terakhir Dibaca</h3>
+                <p className="text-sm text-slate-600 dark:text-slate-400">
                   Surah {lastSurah} • Ayat {lastAyah}
                 </p>
               </div>
@@ -145,36 +168,46 @@ export default function Dashboard() {
 
         {/* Daftar Surah Grid */}
         <section>
-          <h2 className="text-lg font-bold mb-4 text-gray-900 dark:text-white">Daftar Surah ({filtered.length})</h2>
+          <h2 className="text-lg font-bold mb-6 text-gray-900 dark:text-slate-100 flex items-center gap-2">
+            <span className="w-1 h-4 bg-amber-500 dark:bg-amber-400 rounded-full" />
+            Daftar Surah ({filtered.length})
+          </h2>
           <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-6">
             {filtered.map((s) => (
               <Link
                 key={s.nomor}
                 href={`/surah/${s.nomor}`}
-                className="bg-white dark:bg-gray-800 p-6 rounded-xl border border-gray-200 dark:border-gray-700 hover:border-green-500/50 transition-colors dark:border-gray-700"
+                className="bg-white dark:bg-slate-800 border border-emerald-50 dark:border-emerald-900/10 rounded-2xl p-6 shadow-sm hover:shadow-md hover:-translate-y-1 transition-all duration-200 group"
               >
                 <div className="flex items-start justify-between mb-4">
-                  <span className="text-xs font-bold text-green-400 bg-green-600/20 px-2 py-1 rounded">
+                  <div className="w-8 h-8 rounded-full bg-emerald-100 dark:bg-emerald-900/30 flex items-center justify-center text-emerald-700 dark:text-emerald-300 font-bold text-sm group-hover:bg-emerald-500 group-hover:text-white transition-colors">
                     {s.nomor}
-                  </span>
+                  </div>
+                  <ArrowRight className="w-4 h-4 text-emerald-400 group-hover:text-emerald-600 transition-colors" />
                 </div>
-                <h3 className="text-lg font-bold text-gray-900 dark:text-white mb-1">{s.nama_latin}</h3>
-                <p className="text-sm text-gray-600 dark:text-gray-400 mb-2">{s.arti ?? "-"}</p>
-                <p className="text-xl font-medium arabic-font text-right">{s.nama_arab}</p>
-                <div className="mt-4 flex items-center justify-between text-xs text-gray-500">
+                <h3 className="text-lg font-bold text-gray-900 dark:text-slate-100 mb-1">{s.nama_latin}</h3>
+                <p className="text-sm text-slate-600 dark:text-slate-400 mb-2">{s.arti ?? "-"}</p>
+                <p className="text-xl font-medium arabic-font text-right text-gray-900 dark:text-slate-100" style={{ fontFamily: "'Amiri', 'Scheherazade New', serif" }}>
+                  {s.nama_arab}
+                </p>
+                <div className="mt-4 flex items-center justify-between text-xs text-slate-500 dark:text-slate-400">
                   <span>{s.jenis_wahyu}</span>
                   <span>{s.jumlah_ayat} Ayat</span>
                 </div>
-                <div className="mt-4 flex items-center gap-2">
-                  <ArrowRight className="w-4 h-4 text-green-400" />
-                  <span className="text-sm text-gray-600 dark:text-gray-400">Buka Surah</span>
+                <div className="mt-4 flex items-center gap-2 opacity-0 group-hover:opacity-100 transition-opacity duration-200">
+                  <ArrowRight className="w-4 h-4 text-emerald-500" />
+                  <span className="text-sm text-slate-600 dark:text-slate-400 font-medium">Buka Surah</span>
                 </div>
               </Link>
             ))}
           </div>
           {filtered.length === 0 && (
-            <div className="text-center py-12 text-gray-500">
-              Tidak ada surah yang ditemukan
+            <div className="text-center py-16">
+              <div className="w-12 h-12 rounded-full bg-emerald-50 dark:bg-emerald-900/20 flex items-center justify-center mx-auto mb-4 text-emerald-500">
+                <Search className="w-6 h-6" />
+              </div>
+              <p className="text-lg text-slate-600 dark:text-slate-400 font-medium">Tidak ada surah yang ditemukan</p>
+              <p className="text-sm text-slate-500 dark:text-slate-500 mt-1">Coba gunakan kata kunci lain atau ubah filter kategori</p>
             </div>
           )}
         </section>
