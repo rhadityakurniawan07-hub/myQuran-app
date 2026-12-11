@@ -3,7 +3,7 @@
 import { useEffect, useState } from "react"
 import Link from "next/link"
 import { useStore } from "@/store/use-audio-store"
-import { Search, Filter, Clock, ArrowRight, Moon, Star } from "lucide-react"
+import { Search, Clock, ArrowRight, Moon, Star } from "lucide-react"
 
 const QUICK_LINKS = [
   { name: "Al-Kahfi", id: 18 },
@@ -27,6 +27,11 @@ export default function Dashboard() {
 
   useEffect(() => {
     const API_URL = process.env.NEXT_PUBLIC_API_URL
+    if (!API_URL) {
+      setError("NEXT_PUBLIC_API_URL belum dikonfigurasi. Set env var di .env.local.")
+      setLoading(false)
+      return
+    }
     fetch(`${API_URL}/api/surahs`)
       .then((res) => {
         if (!res.ok) throw new Error(`HTTP ${res.status}`)

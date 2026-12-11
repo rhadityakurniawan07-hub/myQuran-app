@@ -4,7 +4,8 @@ import { useEffect, useRef, useState } from "react"
 import Link from "next/link"
 import { useRouter, usePathname } from "next/navigation"
 import { useStore } from "@/store/use-audio-store"
-import { Play, Pause, SkipForward, SkipBack, Eye, EyeOff, Plus, Minus } from "lucide-react"
+import { Play, Pause, SkipForward, Eye, Plus, Minus } from "lucide-react"
+import { shouldShowBasmalah } from "@/lib/basmalah"
 
 interface Ayah {
   nomor: string
@@ -50,6 +51,10 @@ export default function SurahDetail() {
 
   useEffect(() => {
     const API_URL = process.env.NEXT_PUBLIC_API_URL
+    if (!API_URL) {
+      setLoading(false)
+      return
+    }
     fetch(`${API_URL}/api/surahs/${id}`)
       .then((res) => res.json())
       .then((data: Surah) => {
@@ -246,7 +251,7 @@ export default function SurahDetail() {
             </div>
           </div>
 
-          {surah.nomor !== 1 && surah.nomor !== 9 && (
+          {shouldShowBasmalah(surah.nomor) && (
             <p
               dir="rtl"
               className="text-center text-4xl mb-8 mt-6 text-emerald-800 dark:text-emerald-300"

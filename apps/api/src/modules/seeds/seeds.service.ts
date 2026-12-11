@@ -52,37 +52,45 @@ export class SeedsService {
   }
 
   async seedSurahs() {
-    const res = await fetch(`${this.baseUrl}/surat`, { headers: this.headers })
-    const json = (await res.json()) as { data: SeedSurah[] }
-    const surahs = json.data
+    try {
+      const res = await fetch(`${this.baseUrl}/surat`, { headers: this.headers })
+      if (!res.ok) {
+        throw new Error(`Gagal fetch daftar surah: ${res.status}`)
+      }
+      const json = (await res.json()) as { data: SeedSurah[] }
+      const surahs = json.data
 
-    let count = 0
-    for (const s of surahs) {
-      await this.prisma.surah.upsert({
-        where: { nomor: s.nomor },
-        update: {
-          namaLatin: s.namaLatin,
-          namaArab: s.nama,
-          arti: s.arti,
-          jumlahAyat: s.jumlahAyat,
-          jenisWahyu: s.tempatTurun.toLowerCase() === "mekah" ? "Makkiyah" : "Madaniyah",
-          audioFull: JSON.stringify(s.audioFull),
-        },
-        create: {
-          nomor: s.nomor,
-          namaLatin: s.namaLatin,
-          namaArab: s.nama,
-          arti: s.arti,
-          jumlahAyat: s.jumlahAyat,
-          jenisWahyu: s.tempatTurun.toLowerCase() === "mekah" ? "Makkiyah" : "Madaniyah",
-          audioFull: JSON.stringify(s.audioFull),
-        },
-      })
-      count++
+      let count = 0
+      for (const s of surahs) {
+        await this.prisma.surah.upsert({
+          where: { nomor: s.nomor },
+          update: {
+            namaLatin: s.namaLatin,
+            namaArab: s.nama,
+            arti: s.arti,
+            jumlahAyat: s.jumlahAyat,
+            jenisWahyu: s.tempatTurun.toLowerCase() === "mekah" ? "Makkiyah" : "Madaniyah",
+            audioFull: JSON.stringify(s.audioFull),
+          },
+          create: {
+            nomor: s.nomor,
+            namaLatin: s.namaLatin,
+            namaArab: s.nama,
+            arti: s.arti,
+            jumlahAyat: s.jumlahAyat,
+            jenisWahyu: s.tempatTurun.toLowerCase() === "mekah" ? "Makkiyah" : "Madaniyah",
+            audioFull: JSON.stringify(s.audioFull),
+          },
+        })
+        count++
+      }
+
+      this.logger.log(`Surah tersimpan: ${count}`)
+      return { count }
+    } catch (error) {
+      this.logger.error(`Gagal seeding surah: ${error instanceof Error ? error.message : String(error)}`)
+      throw error
     }
-
-    this.logger.log(`Surah tersimpan: ${count}`)
-    return { count }
   }
 
   async seedAyahs() {
