@@ -1,17 +1,13 @@
 {
   "$schema": "https://openapi.vercel.sh/vercel.json",
-  "builds": [
-    {
-      "src": "apps/api/handler.ts",
-      "use": "@vercel/node"
-    },
-    {
-      "src": "apps/web/app/layout.tsx",
-      "use": "@vercel/next"
+  "functions": {
+    "apps/api/handler.ts": {
+      "runtime": "nodejs@18.x",
+      "maxDuration": 30
     }
-  ],
-  "routes": [
-    { "src": "/api/:path*", "dest": "/api/:path*" },
-    { "src": "/(.*)", "dest": "/apps/web/$1" }
+  },
+  "rewrites": [
+    { "source": "/api/:path*", "destination": "/api/:path*" },
+    { "source": "/(.*)", "destination": "/apps/web/$1" }
   ]
 }
