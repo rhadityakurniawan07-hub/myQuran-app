@@ -1,0 +1,17 @@
+{
+  "$schema": "https://openapi.vercel.sh/vercel.json",
+  "builds": [
+    {
+      "src": "apps/api/handler.ts",
+      "use": "@vercel/node"
+    },
+    {
+      "src": "apps/web/app/layout.tsx",
+      "use": "@vercel/next"
+    }
+  ],
+  "routes": [
+    { "src": "/api/:path*", "dest": "/api/:path*" },
+    { "src": "/(.*)", "dest": "/apps/web/$1" }
+  ]
+}
