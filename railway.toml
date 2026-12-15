@@ -1,0 +1,6 @@
+[builder]
+builder = "nixpacks"
+
+[env]
+NIXPACKS_NODE_PKG_MANAGER = "bun"
+NIXPACKS_NODE_VERSION = "24"
