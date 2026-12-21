@@ -44,6 +44,7 @@ export default function SurahDetail() {
   const [showTerjemahan, setShowTerjemahan] = useState(true)
   const [focusMode, setFocusMode] = useState(false)
   const [ayatPlaying, setAyatPlaying] = useState<string | null>(null)
+  const [highlightedAyah, setHighlightedAyah] = useState<number | null>(null)
 
   const ayahRefs = useRef<Record<string, HTMLDivElement | null>>({})
   const isManuallyScrolling = useRef<boolean>(false)
@@ -75,10 +76,26 @@ export default function SurahDetail() {
   // Deep link dari dashboard: /surah/{id}#ayat-{n}
   useEffect(() => {
     if (!surah) return
-    const hash = window.location.hash
-    if (!hash.startsWith("#ayat-")) return
-    const el = document.getElementById(hash.slice(1))
-    if (el) el.scrollIntoView({ behavior: "smooth", block: "center" })
+    const timers: ReturnType<typeof setTimeout>[] = []
+    const focusFromHash = () => {
+      const hash = window.location.hash
+      if (!hash.startsWith("#ayat-")) return
+      const ayahNumber = parseInt(hash.replace("#ayat-", ""))
+      if (isNaN(ayahNumber)) return
+      setHighlightedAyah(ayahNumber)
+      timers.push(
+        setTimeout(() => {
+          document.getElementById(`ayat-${ayahNumber}`)?.scrollIntoView({ behavior: "smooth", block: "center" })
+        }, 300),
+      )
+      timers.push(setTimeout(() => setHighlightedAyah(null), 3000))
+    }
+    focusFromHash()
+    window.addEventListener("hashchange", focusFromHash)
+    return () => {
+      window.removeEventListener("hashchange", focusFromHash)
+      timers.forEach(clearTimeout)
+    }
   }, [surah])
 
   useEffect(() => {
@@ -176,6 +193,15 @@ export default function SurahDetail() {
             background-color: #fef3c7 !important;
             border-color: #fbbf24 !important;
             box-shadow: 0 0 0 2px rgba(251, 191, 36, 0.35);
+          }
+          .highlight-ayat {
+            border-color: #f59e0b !important;
+            box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.45);
+            animation: highlight-pulse 1.5s ease-in-out;
+          }
+          @keyframes highlight-pulse {
+            0%, 100% { box-shadow: 0 0 0 3px rgba(245, 158, 11, 0.45); }
+            50% { box-shadow: 0 0 0 8px rgba(245, 158, 11, 0.15); }
           }
         `}
       </style>
@@ -292,7 +318,7 @@ export default function SurahDetail() {
                 ref={(el) => {
                   ayahRefs.current[ayat.nomor] = el
                 }}
-                className={`bg-white dark:bg-slate-800 p-5 rounded-2xl border border-amber-50 dark:border-amber-900/10 shadow-[0_2px_15px_-3px_rgba(0,0,0,0.07)] transition-all duration-200 hover:bg-amber-50 dark:hover:bg-emerald-900/5 hover:border-amber-200 dark:hover:border-emerald-800/30 ${isActiveAyat(ayat.nomor) ? "active-ayat" : ""}`}
+                className={`bg-white dark:bg-slate-800 p-5 rounded-2xl border border-amber-50 dark:border-amber-900/10 shadow-[0_2px_15px_-3px_rgba(0,0,0,0.07)] transition-all duration-200 hover:bg-amber-50 dark:hover:bg-emerald-900/5 hover:border-amber-200 dark:hover:border-emerald-800/30 ${isActiveAyat(ayat.nomor) ? "active-ayat" : ""} ${highlightedAyah === parseInt(ayat.nomor.split(":").pop() || "1") ? "highlight-ayat" : ""}`}
               >
                 <div className="flex items-start justify-between mb-3">
                   <div>
