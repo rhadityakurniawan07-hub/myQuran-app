@@ -39,10 +39,7 @@ export default function GlobalHeader() {
           <div className="w-9 h-9 rounded-lg bg-[#1b3d28] flex items-center justify-center">
             <BookOpen className="w-5 h-5 text-white" strokeWidth={1.5} />
           </div>
-          <div className="leading-tight">
-            <span className="block text-base font-bold tracking-tight text-[#1b3d28] dark:text-white">myQuran</span>
-            <span className="block text-[11px] text-[#667068] dark:text-gray-400">Al-Qur&#39;an &amp; Dzikir</span>
-          </div>
+          <span className="text-base font-bold tracking-tight text-[#1b3d28] dark:text-white">myQuran</span>
         </div>
 
         {centerLabel && (
