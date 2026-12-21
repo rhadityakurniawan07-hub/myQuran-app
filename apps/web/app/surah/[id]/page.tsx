@@ -4,8 +4,6 @@ import { useEffect, useRef, useState } from "react"
 import Link from "next/link"
 import { usePathname, useRouter } from "next/navigation"
 import { useStore } from "@/store/use-audio-store"
-import QariPicker from "@/components/audio/qari-picker"
-import { surahAudioUrl } from "@/lib/mp3quran"
 import { Play, Pause, Eye, Plus, Minus, Bookmark, ArrowLeft, ArrowRight } from "lucide-react"
 
 interface Ayah {
@@ -36,7 +34,7 @@ const toArabicNumber = (n: number) => String(n).replace(/\d/g, (d) => "٠١٢٣�
 export default function SurahDetail() {
   const pathname = usePathname()
   const router = useRouter()
-  const { setLastRead, play, pause, isPlaying, currentSurah, currentAyah, currentAudioUrl, audioMode, surahPlaying, bookmarks, toggleBookmark, autoplaySurah, setAutoplaySurah, selectedQari } = useStore()
+  const { setLastRead, play, pause, isPlaying, currentSurah, currentAyah, currentAudioUrl, audioMode, surahPlaying, bookmarks, toggleBookmark, autoplaySurah, setAutoplaySurah } = useStore()
 
   const id = pathname.split("/").pop() || "1"
 
@@ -90,20 +88,10 @@ export default function SurahDetail() {
   useEffect(() => {
     if (!surah || autoplaySurah !== surah.nomor) return
     setAutoplaySurah(null)
-    if (audioMode === "full" && selectedQari) {
-      play(surah.nomor, 1, surahAudioUrl(selectedQari.server, surah.nomor), "full")
-      return
-    }
     const first = surah.ayat[0]
     const url = first?.audio?.[QARI_MISYARI] || first?.audio?.["05"] || ""
     if (url) play(surah.nomor, 1, url, "surah")
-  }, [surah, autoplaySurah, setAutoplaySurah, play, audioMode, selectedQari])
-
-  // Ganti qari saat murottal penuh sedang diputar → hentikan lalu muat ulang dengan qari baru
-  useEffect(() => {
-    if (!surah || !selectedQari || audioMode !== "full" || !isPlaying || currentSurah !== surah.nomor) return
-    play(surah.nomor, 1, surahAudioUrl(selectedQari.server, surah.nomor), "full")
-  }, [selectedQari, surah, audioMode, isPlaying, currentSurah, play])
+  }, [surah, autoplaySurah, setAutoplaySurah, play])
 
   // Deep link dari dashboard: /surah/{id}#ayat-{n}
   useEffect(() => {
@@ -178,8 +166,12 @@ export default function SurahDetail() {
   }, [])
 
   const handlePlaySurah = () => {
-    if (!surah || !selectedQari) return
-    play(surah.nomor, 1, surahAudioUrl(selectedQari.server, surah.nomor), "full")
+    if (!surah) return
+    const firstAyah = surah.ayat[0]
+    if (!firstAyah) return
+    const url = firstAyah.audio?.[QARI_MISYARI] || firstAyah.audio?.["05"] || ""
+    if (!url) return
+    play(surah.nomor, 1, url, "surah")
   }
 
   const handlePlayAyah = (nomor: string, audio: any) => {
@@ -281,7 +273,6 @@ export default function SurahDetail() {
                   </>
                 )}
               </button>
-              <QariPicker />
             </div>
 
             <div className="flex items-center gap-3">
