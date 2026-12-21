@@ -29,9 +29,6 @@ export default function ZikirClient({ pagi, petang }: { pagi: DzikirData; petang
 
   const data = waktu === "pagi" ? pagi : petang
   const info = WAKTU_INFO[waktu]
-  const total = data.items.length
-  const done = data.items.filter((d) => checked[waktu].includes(d.id)).length
-  const percent = total > 0 ? Math.round((done / total) * 100) : 0
 
   const toggleChecked = (id: number) =>
     setChecked((prev) => ({
@@ -42,7 +39,7 @@ export default function ZikirClient({ pagi, petang }: { pagi: DzikirData; petang
   return (
     <>
       {/* Switcher Pagi / Petang */}
-      <div className="flex items-center justify-between gap-3 rounded-full bg-[#e9ebe6] p-1.5 pl-2 mb-6">
+      <div className="flex w-fit items-center rounded-full bg-[#e9ebe6] p-1.5 mb-6">
         <div className="flex items-center gap-1">
           {(["pagi", "petang"] as Waktu[]).map((w) => {
             const active = waktu === w
@@ -63,9 +60,6 @@ export default function ZikirClient({ pagi, petang }: { pagi: DzikirData; petang
             )
           })}
         </div>
-        <span className="text-sm font-medium text-[#7c5b2e] pr-3 whitespace-nowrap">
-          {done} / {total} Selesai
-        </span>
       </div>
 
       {/* Card utama dzikir */}
@@ -93,19 +87,6 @@ export default function ZikirClient({ pagi, petang }: { pagi: DzikirData; petang
           <p dir="rtl" className="shrink-0 text-3xl sm:text-4xl leading-tight text-white" style={{ fontFamily: arabFont }}>
             {info.arabic}
           </p>
-        </div>
-
-        <div className="relative border-t border-white/15 mt-6 pt-5">
-          <div className="flex items-center justify-between text-sm">
-            <span className="text-[#a8bfa8]">Progres Sesi</span>
-            <span className="font-bold text-white">{percent}%</span>
-          </div>
-          <div className="mt-2 h-2.5 rounded-full bg-[#2e543e] overflow-hidden">
-            <div
-              className="h-full rounded-full bg-[#f7f6f1] transition-all duration-300"
-              style={{ width: `${percent}%` }}
-            />
-          </div>
         </div>
       </div>
 
