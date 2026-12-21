@@ -2,9 +2,9 @@
 
 import { useEffect, useRef, useState } from "react"
 import Link from "next/link"
-import { usePathname } from "next/navigation"
+import { usePathname, useRouter } from "next/navigation"
 import { useStore } from "@/store/use-audio-store"
-import { Play, Pause, Eye, Plus, Minus, Bookmark } from "lucide-react"
+import { Play, Pause, Eye, Plus, Minus, Bookmark, ArrowLeft, ArrowRight } from "lucide-react"
 
 interface Ayah {
   nomor: string
@@ -33,11 +33,13 @@ const toArabicNumber = (n: number) => String(n).replace(/\d/g, (d) => "٠١٢٣�
 
 export default function SurahDetail() {
   const pathname = usePathname()
-  const { setLastRead, play, pause, isPlaying, currentSurah, currentAyah, currentAudioUrl, audioMode, surahPlaying, bookmarks, toggleBookmark } = useStore()
+  const router = useRouter()
+  const { setLastRead, play, pause, isPlaying, currentSurah, currentAyah, currentAudioUrl, audioMode, surahPlaying, bookmarks, toggleBookmark, autoplaySurah, setAutoplaySurah } = useStore()
 
   const id = pathname.split("/").pop() || "1"
 
   const [surah, setSurah] = useState<Surah | null>(null)
+  const [surahList, setSurahList] = useState<any[]>([])
   const [loading, setLoading] = useState(true)
   const [fontSize, setFontSize] = useState(1)
   const [showLatin, setShowLatin] = useState(true)
@@ -68,10 +70,28 @@ export default function SurahDetail() {
   }, [id])
 
   useEffect(() => {
+    const API_URL = process.env.NEXT_PUBLIC_API_URL
+    if (!API_URL) return
+    fetch(`${API_URL}/api/surahs`)
+      .then((res) => res.json())
+      .then((data: any[]) => setSurahList(data))
+      .catch(() => {})
+  }, [])
+
+  useEffect(() => {
     if (surah) {
       setLastRead(surah.nomor, parseInt(surah.ayat[0]?.nomor.split(":").pop() || "1"))
     }
   }, [surah, setLastRead])
+
+  // Auto-next murottal: putar surah tujuan setelah navigasi
+  useEffect(() => {
+    if (!surah || autoplaySurah !== surah.nomor) return
+    setAutoplaySurah(null)
+    const first = surah.ayat[0]
+    const url = first?.audio?.[QARI_MISYARI] || first?.audio?.["05"] || ""
+    if (url) play(surah.nomor, 1, url, "surah")
+  }, [surah, autoplaySurah, setAutoplaySurah, play])
 
   // Deep link dari dashboard: /surah/{id}#ayat-{n}
   useEffect(() => {
@@ -104,7 +124,14 @@ export default function SurahDetail() {
 
     const ayat = surah.ayat.find((a) => a.nomor.split(":").pop() === String(currentAyah))
     if (!ayat) {
-      pause()
+      // Murottal satu surah selesai secara alami → lanjut ke surah berikutnya
+      if (audioMode === "surah" && surah.nomor < 114) {
+        pause()
+        setAutoplaySurah(surah.nomor + 1)
+        router.push(`/surah/${surah.nomor + 1}`)
+      } else {
+        pause()
+      }
       return
     }
 
@@ -119,7 +146,7 @@ export default function SurahDetail() {
     if (url && url !== currentAudioUrl) {
       play(surah.nomor, currentAyah, url, audioMode)
     }
-  }, [currentAyah, currentSurah, isPlaying, currentAudioUrl, audioMode, surah, play, pause])
+  }, [currentAyah, currentSurah, isPlaying, currentAudioUrl, audioMode, surah, play, pause, router, setAutoplaySurah])
 
   useEffect(() => {
     const handleScroll = () => {
@@ -152,6 +179,15 @@ export default function SurahDetail() {
       play(parseInt(id), parseInt(nomor.split(":").pop() || "1"), url)
     }
   }
+
+  const goToSurah = (nomor: number) => {
+    pause()
+    setAutoplaySurah(null)
+    router.push(`/surah/${nomor}`)
+    window.scrollTo({ top: 0 })
+  }
+
+  const getSurahName = (nomor: number) => surahList.find((s) => s.nomor === nomor)?.nama_latin ?? ""
 
   if (loading || !surah) {
     return (
@@ -218,7 +254,7 @@ export default function SurahDetail() {
                 </svg>
               </Link>
               <button
-                onClick={handlePlaySurah}
+                onClick={() => (isPlayingThis ? pause() : handlePlaySurah())}
                 className={`flex items-center gap-2 px-5 py-2.5 rounded-full font-medium text-white shadow-md transition-all active:scale-95 ${
                   isPlayingThis
                     ? "bg-gradient-to-r from-emerald-600 to-emerald-800 hover:from-emerald-500 hover:to-emerald-700"
@@ -395,6 +431,39 @@ export default function SurahDetail() {
               )
             })}
           </div>
+
+          <nav className="mt-10 mb-4 flex flex-col sm:flex-row justify-between gap-4">
+            {surah.nomor > 1 && (
+              <button
+                onClick={() => goToSurah(surah.nomor - 1)}
+                className="flex items-center gap-3 p-4 rounded-2xl bg-[#faf9f4] dark:bg-slate-800 border border-[#d8dfd9] dark:border-slate-700 hover:shadow-md hover:-translate-y-0.5 transition-all active:scale-[0.99] text-left sm:mr-auto"
+              >
+                <ArrowLeft className="w-5 h-5 shrink-0 text-emerald-700 dark:text-emerald-400" />
+                <span className="min-w-0">
+                  <span className="block text-[10px] uppercase tracking-widest text-[#667068] dark:text-slate-400">Kembali</span>
+                  <span className="block text-sm font-semibold text-[#1e2a22] dark:text-slate-100 truncate">
+                    Surah {surah.nomor - 1}
+                    {getSurahName(surah.nomor - 1) && ` • ${getSurahName(surah.nomor - 1)}`}
+                  </span>
+                </span>
+              </button>
+            )}
+            {surah.nomor < 114 && (
+              <button
+                onClick={() => goToSurah(surah.nomor + 1)}
+                className="flex flex-row-reverse items-center gap-3 p-4 rounded-2xl bg-[#faf9f4] dark:bg-slate-800 border border-[#d8dfd9] dark:border-slate-700 hover:shadow-md hover:-translate-y-0.5 transition-all active:scale-[0.99] text-right sm:ml-auto"
+              >
+                <ArrowRight className="w-5 h-5 shrink-0 text-emerald-700 dark:text-emerald-400" />
+                <span className="min-w-0">
+                  <span className="block text-[10px] uppercase tracking-widest text-[#667068] dark:text-slate-400">Berikutnya</span>
+                  <span className="block text-sm font-semibold text-[#1e2a22] dark:text-slate-100 truncate">
+                    Surah {surah.nomor + 1}
+                    {getSurahName(surah.nomor + 1) && ` • ${getSurahName(surah.nomor + 1)}`}
+                  </span>
+                </span>
+              </button>
+            )}
+          </nav>
         </section>
       </main>
     </>

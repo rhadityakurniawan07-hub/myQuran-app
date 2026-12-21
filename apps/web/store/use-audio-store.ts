@@ -24,6 +24,9 @@ export type AudioState = {
   setSurahPlaying: (playing: boolean) => void
   setAyahTimestamps: (surahNumber: number, timestamps: { ayat: number; startTime: number; endTime: number }[]) => void
   findAyahFromTime: (currentTime: number) => number | null
+  // Surah yang harus diputar otomatis setelah navigasi (auto-next murottal)
+  autoplaySurah: number | null
+  setAutoplaySurah: (surah: number | null) => void
 }
 
 // State last read (dibaca dari localStorage + bisa sinkronisasi ke backend)
@@ -123,6 +126,9 @@ export const useStore = create<AppStore>((set, get) => ({
     const match = timestamps.find((t: { ayat: number; startTime: number; endTime: number }) => currentTime >= t.startTime && currentTime < t.endTime)
     return match ? match.ayat : null
   },
+
+  autoplaySurah: null,
+  setAutoplaySurah: (surah) => set(() => ({ autoplaySurah: surah })),
 
   lastSurah: typeof window !== "undefined" ? parseInt(localStorage.getItem("lastSurah") || "1") : 1,
   lastAyah: typeof window !== "undefined" ? parseInt(localStorage.getItem("lastAyah") || "1") : 1,

@@ -15,6 +15,8 @@ describe('Audio Store findAyahFromTime', () => {
     surahCurrentTime: 0,
     surahTotalDuration: 0,
     ayahTimestamps: null,
+    autoplaySurah: null,
+    setAutoplaySurah: () => {},
 
     play: () => {},
     pause: () => {},
