@@ -214,7 +214,7 @@ export default function SurahDetail() {
         <header className="bg-white/80 dark:bg-slate-900/80 border-b border-amber-100 dark:border-amber-900/20 backdrop-blur-sm px-6 py-4 sticky top-0 z-20">
           <div className="max-w-7xl mx-auto flex flex-col lg:flex-row items-center justify-between gap-4">
             <div className="flex items-center gap-2">
-              <Link href="/" className="p-2.5 rounded-xl hover:bg-emerald-50 dark:hover:bg-emerald-900/20 transition-colors">
+              <Link href="/quran" className="p-2.5 rounded-xl hover:bg-emerald-50 dark:hover:bg-emerald-900/20 transition-colors">
                 <svg className="w-5 h-5 text-emerald-600 dark:text-emerald-400" fill="none" viewBox="0 0 24 24" stroke="currentColor">
                   <path strokeLinecap="round" strokeLinejoin="round" strokeWidth={2} d="M15 19l-7-7 7-7" />
                 </svg>

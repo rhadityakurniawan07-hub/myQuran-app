@@ -4,7 +4,7 @@ import { useEffect, useState } from "react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { useStore } from "@/store/use-audio-store"
-import { Search, ArrowRight, Moon, Star, X } from "lucide-react"
+import { Search, ArrowRight, Moon, Star, X, ChevronLeft } from "lucide-react"
 
 const QUICK_LINKS = [
   { name: "Al-Kahfi", id: 18 },
@@ -91,6 +91,16 @@ export default function Dashboard() {
       ></div>
 
       <div className="max-w-7xl mx-auto px-6 py-6">
+        <div className="flex items-center gap-1 mb-2">
+          <Link
+            href="/"
+            className="p-2.5 rounded-xl hover:bg-emerald-50 dark:hover:bg-emerald-900/20 transition-colors"
+            aria-label="Kembali ke menu utama"
+          >
+            <ChevronLeft className="w-5 h-5 text-emerald-600 dark:text-emerald-400" />
+          </Link>
+          <span className="text-sm font-medium text-slate-600 dark:text-slate-400">Menu Utama</span>
+        </div>
         {error && (
           <div className="mb-6 p-4 rounded-xl bg-red-50 dark:bg-red-900/10 border border-red-100 dark:border-red-900/20 text-red-700 dark:text-red-300 text-sm">
             {error}
@@ -127,7 +137,7 @@ export default function Dashboard() {
               </Link>
             ))}
             <Link
-              href="/dzikir"
+              href="/zikir"
               className="px-5 py-2.5 rounded-2xl bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800/30 text-amber-700 dark:text-amber-300 font-medium shadow-sm hover:bg-amber-100 dark:hover:bg-amber-900/30 hover:-translate-y-0.5 transition-all active:scale-95 whitespace-nowrap"
             >
               Dzikir Pagi &amp; Petang

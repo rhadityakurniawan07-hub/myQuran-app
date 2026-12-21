@@ -61,7 +61,7 @@ export default async function DzikirPage({ searchParams }: { searchParams: { wak
             return (
               <Link
                 key={w}
-                href={`/dzikir?waktu=${w}`}
+                href={`/zikir?waktu=${w}`}
                 className={`flex items-center gap-2 px-5 py-2.5 rounded-2xl font-medium transition-all active:scale-95 ${
                   active
                     ? "bg-emerald-600 text-white shadow-sm"
