@@ -7,6 +7,8 @@ import { usePathname } from "next/navigation"
 export default function GlobalHeader() {
   const [isDark, setIsDark] = useState(true)
   const pathname = usePathname()
+  const centerLabel =
+    pathname === "/quran" ? "Baca Al-Quran" : pathname === "/zikir" ? "Dzikir Pagi & Petang" : null
 
   useEffect(() => {
     const saved = localStorage.getItem("myquran-theme")
@@ -43,9 +45,9 @@ export default function GlobalHeader() {
           </div>
         </div>
 
-        {pathname === "/quran" && (
+        {centerLabel && (
           <span className="hidden sm:inline-flex px-4 py-1.5 rounded-full bg-[#e8e7e1] dark:bg-gray-800 text-sm font-medium text-[#1e2a22] dark:text-gray-200">
-            Baca Al-Quran
+            {centerLabel}
           </span>
         )}
 
