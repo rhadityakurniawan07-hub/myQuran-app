@@ -14,9 +14,6 @@ const QUICK_LINKS = [
   { name: "Al-Mulk", id: 67 },
 ]
 
-// 9 surah utama yang ditampilkan default (urutan tampil mengikuti daftar ini)
-const FEATURED = [1, 2, 3, 18, 36, 55, 56, 67, 112]
-
 const arabFont = "'Amiri', 'Scheherazade New', serif"
 
 export default function QuranPage() {
@@ -73,10 +70,7 @@ export default function QuranPage() {
       return true
     })
 
-  const showingFeatured = !query && kategori === "Semua"
-  const displayed = showingFeatured
-    ? FEATURED.map((n) => surahs.find((s) => s.nomor === n)).filter(Boolean)
-    : filtered
+  const displayed = filtered
 
   if (loading) {
     return (
@@ -235,7 +229,7 @@ export default function QuranPage() {
           <div className="flex items-center justify-between mb-5">
             <h2 className="font-serif text-xl font-bold text-[#1e2a22] dark:text-slate-100">Daftar Surah</h2>
             <span className="text-xs text-[#667068] dark:text-slate-400">
-              Menampilkan {displayed.length} surah{showingFeatured ? " utama" : ""}
+              Menampilkan {displayed.length} surah
             </span>
           </div>
 
