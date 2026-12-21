@@ -4,7 +4,7 @@ import { useEffect, useRef, useState } from "react"
 import Link from "next/link"
 import { useRouter, usePathname } from "next/navigation"
 import { useStore } from "@/store/use-audio-store"
-import { Play, Pause, SkipForward, Eye, Plus, Minus } from "lucide-react"
+import { Play, Pause, SkipForward, Eye, Plus, Minus, Bookmark } from "lucide-react"
 import { shouldShowBasmalah } from "@/lib/basmalah"
 
 interface Ayah {
@@ -33,7 +33,7 @@ const ISLAMIC_PATTERN = `data:image/svg+xml,%3Csvg width='60' height='60' viewBo
 export default function SurahDetail() {
   const router = useRouter()
   const pathname = usePathname()
-  const { setLastRead, play, pause, isPlaying, currentSurah, currentAyah, currentAudioUrl, audioMode, surahPlaying } = useStore()
+  const { setLastRead, play, pause, isPlaying, currentSurah, currentAyah, currentAudioUrl, audioMode, surahPlaying, bookmarks, toggleBookmark } = useStore()
 
   const id = pathname.split("/").pop() || "1"
 
@@ -71,6 +71,15 @@ export default function SurahDetail() {
       setLastRead(surah.nomor, parseInt(surah.ayat[0]?.nomor.split(":").pop() || "1"))
     }
   }, [surah, setLastRead])
+
+  // Deep link dari dashboard: /surah/{id}#ayat-{n}
+  useEffect(() => {
+    if (!surah) return
+    const hash = window.location.hash
+    if (!hash.startsWith("#ayat-")) return
+    const el = document.getElementById(hash.slice(1))
+    if (el) el.scrollIntoView({ behavior: "smooth", block: "center" })
+  }, [surah])
 
   useEffect(() => {
     if (!surah || !currentSurah || currentSurah !== surah.nomor) return
@@ -142,6 +151,20 @@ export default function SurahDetail() {
   const isPlayingThis = isPlaying && currentSurah === surah.nomor
 
   const isActiveAyat = (nomor: string) => ayatPlaying === nomor && audioMode === "surah" && surahPlaying
+
+  const isBookmarked = (nomor: string) => {
+    const ayahNumber = parseInt(nomor.split(":").pop() || "1")
+    return bookmarks.some((b) => b.surahNumber === surah.nomor && b.ayahNumber === ayahNumber)
+  }
+
+  const handleToggleBookmark = (nomor: string, arabicText: string) => {
+    toggleBookmark({
+      surahNumber: surah.nomor,
+      surahName: surah.nama_latin,
+      ayahNumber: parseInt(nomor.split(":").pop() || "1"),
+      arabicText,
+    })
+  }
 
   const arabFont = "'Amiri', 'Scheherazade New', serif"
 
@@ -290,6 +313,18 @@ export default function SurahDetail() {
                       ) : (
                         <Play className="w-3.5 h-3.5" />
                       )}
+                    </button>
+                    <button
+                      onClick={() => handleToggleBookmark(ayat.nomor, ayat.arab)}
+                      aria-label={isBookmarked(ayat.nomor) ? "Hapus penanda ayat" : "Tandai ayat"}
+                      title={isBookmarked(ayat.nomor) ? "Hapus penanda" : "Tandai ayat"}
+                      className={`w-8 h-8 rounded-full flex items-center justify-center transition-all active:scale-95 ${
+                        isBookmarked(ayat.nomor)
+                          ? "bg-amber-100 text-amber-600 dark:bg-amber-900/30 dark:text-amber-400 hover:bg-amber-500 hover:text-white hover:shadow-md"
+                          : "bg-white dark:bg-slate-700 text-slate-400 border border-amber-100 dark:border-amber-900/20 hover:bg-amber-500 hover:text-white hover:shadow-md"
+                      }`}
+                    >
+                      <Bookmark className="w-3.5 h-3.5" fill={isBookmarked(ayat.nomor) ? "currentColor" : "none"} />
                     </button>
                   </div>
                 </div>

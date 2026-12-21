@@ -34,8 +34,41 @@ export type LastReadState = {
   clearLastRead: () => void
 }
 
+// State penanda ayat (disimpan di localStorage, unik per surah+ayat)
+export type Bookmark = {
+  surahNumber: number
+  surahName: string
+  ayahNumber: number
+  arabicText: string
+  timestamp: number
+}
+
+export type BookmarkState = {
+  bookmarks: Bookmark[]
+  toggleBookmark: (bookmark: Omit<Bookmark, "timestamp">) => void
+  removeBookmark: (surahNumber: number, ayahNumber: number) => void
+}
+
 // Gabungan semua state
-export type AppStore = AudioState & LastReadState
+export type AppStore = AudioState & LastReadState & BookmarkState
+
+const BOOKMARKS_KEY = "bookmarks"
+
+const loadBookmarks = (): Bookmark[] => {
+  if (typeof window === "undefined") return []
+  try {
+    return JSON.parse(localStorage.getItem(BOOKMARKS_KEY) || "[]")
+  } catch {
+    return []
+  }
+}
+
+const saveBookmarks = (bookmarks: Bookmark[]) => {
+  if (typeof window !== "undefined") localStorage.setItem(BOOKMARKS_KEY, JSON.stringify(bookmarks))
+}
+
+const sameAyah = (b: Bookmark, surahNumber: number, ayahNumber: number) =>
+  b.surahNumber === surahNumber && b.ayahNumber === ayahNumber
 
 export const useStore = create<AppStore>((set, get) => ({
   isPlaying: false,
@@ -109,4 +142,23 @@ export const useStore = create<AppStore>((set, get) => ({
     }
     set({ lastSurah: 1, lastAyah: 1 })
   },
+
+  bookmarks: loadBookmarks(),
+
+  toggleBookmark: (bookmark) =>
+    set((state) => {
+      const exists = state.bookmarks.some((b) => sameAyah(b, bookmark.surahNumber, bookmark.ayahNumber))
+      const bookmarks = exists
+        ? state.bookmarks.filter((b) => !sameAyah(b, bookmark.surahNumber, bookmark.ayahNumber))
+        : [{ ...bookmark, timestamp: Date.now() }, ...state.bookmarks]
+      saveBookmarks(bookmarks)
+      return { bookmarks }
+    }),
+
+  removeBookmark: (surahNumber, ayahNumber) =>
+    set((state) => {
+      const bookmarks = state.bookmarks.filter((b) => !sameAyah(b, surahNumber, ayahNumber))
+      saveBookmarks(bookmarks)
+      return { bookmarks }
+    }),
 }))

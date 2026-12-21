@@ -2,8 +2,9 @@
 
 import { useEffect, useState } from "react"
 import Link from "next/link"
+import { useRouter } from "next/navigation"
 import { useStore } from "@/store/use-audio-store"
-import { Search, Clock, ArrowRight, Moon, Star } from "lucide-react"
+import { Search, Clock, ArrowRight, Moon, Star, X } from "lucide-react"
 
 const QUICK_LINKS = [
   { name: "Al-Kahfi", id: 18 },
@@ -23,7 +24,8 @@ export default function Dashboard() {
   const [query, setQuery] = useState("")
   const [kategori, setKategori] = useState("Semua")
 
-  const { lastSurah, lastAyah } = useStore()
+  const { lastSurah, lastAyah, bookmarks, removeBookmark } = useStore()
+  const router = useRouter()
 
   useEffect(() => {
     const API_URL = process.env.NEXT_PUBLIC_API_URL
@@ -170,6 +172,58 @@ export default function Dashboard() {
             </div>
           </div>
         </section>
+
+        {/* Ayat Ditandai */}
+        {bookmarks.length > 0 && (
+          <section className="mb-8">
+            <h2 className="text-lg font-bold mb-4 text-gray-900 dark:text-slate-100 flex items-center gap-2">
+              <span className="w-1 h-4 bg-amber-500 dark:bg-amber-400 rounded-full" />
+              Ayat Ditandai ({bookmarks.length})
+            </h2>
+            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+              {bookmarks.map((b) => (
+                <div
+                  key={`${b.surahNumber}:${b.ayahNumber}`}
+                  role="button"
+                  tabIndex={0}
+                  onClick={() => router.push(`/surah/${b.surahNumber}#ayat-${b.ayahNumber}`)}
+                  onKeyDown={(e) => {
+                    if (e.key === "Enter") router.push(`/surah/${b.surahNumber}#ayat-${b.ayahNumber}`)
+                  }}
+                  className="cursor-pointer bg-white dark:bg-slate-800 border border-amber-100 dark:border-amber-900/20 rounded-2xl p-4 shadow-sm hover:shadow-md hover:-translate-y-0.5 transition-all"
+                >
+                  <div className="flex items-start justify-between gap-2">
+                    <div>
+                      <p className="font-bold text-sm text-gray-900 dark:text-slate-100">
+                        {b.surahName}{" "}
+                        <span className="text-emerald-600 dark:text-emerald-400">• Surah {b.surahNumber}</span>
+                      </p>
+                      <p className="text-xs text-slate-500 dark:text-slate-400">Ayat {b.ayahNumber}</p>
+                    </div>
+                    <button
+                      onClick={(e) => {
+                        e.stopPropagation()
+                        removeBookmark(b.surahNumber, b.ayahNumber)
+                      }}
+                      aria-label="Hapus penanda ayat"
+                      title="Hapus penanda"
+                      className="w-7 h-7 shrink-0 rounded-full flex items-center justify-center text-slate-400 hover:bg-red-50 hover:text-red-500 dark:hover:bg-red-900/20 transition-all active:scale-95"
+                    >
+                      <X className="w-4 h-4" />
+                    </button>
+                  </div>
+                  <p
+                    dir="rtl"
+                    className="mt-2 text-right text-lg text-gray-900 dark:text-slate-100 truncate"
+                    style={{ fontFamily: "'Amiri', 'Scheherazade New', serif" }}
+                  >
+                    {b.arabicText}
+                  </p>
+                </div>
+              ))}
+            </div>
+          </section>
+        )}
 
         {/* Daftar Surah Grid */}
         <section>

@@ -1,5 +1,6 @@
-import { describe, it, expect } from 'vitest'
+import { describe, it, expect, beforeEach } from 'vitest'
 import { create } from 'zustand'
+import { useStore } from './use-audio-store'
 import type { AudioState } from './use-audio-store'
 
 describe('Audio Store findAyahFromTime', () => {
@@ -57,5 +58,48 @@ describe('Audio Store findAyahFromTime', () => {
     expect(testStore.getState().findAyahFromTime(0)).toBe(1)
     expect(testStore.getState().findAyahFromTime(9)).toBe(1)
     expect(testStore.getState().findAyahFromTime(10)).toBeNull()
+  })
+})
+
+describe('Bookmark store', () => {
+  const bookmark = { surahNumber: 1, surahName: 'Al-Fatihah', ayahNumber: 2, arabicText: 'الحمد لله' }
+
+  beforeEach(() => {
+    localStorage.clear()
+    useStore.setState({ bookmarks: [] })
+  })
+
+  it('adds a bookmark with timestamp', () => {
+    useStore.getState().toggleBookmark(bookmark)
+    const bookmarks = useStore.getState().bookmarks
+    expect(bookmarks).toHaveLength(1)
+    expect(bookmarks[0]).toMatchObject(bookmark)
+    expect(typeof bookmarks[0]?.timestamp).toBe('number')
+  })
+
+  it('toggles off the same ayah without duplicating', () => {
+    useStore.getState().toggleBookmark(bookmark)
+    useStore.getState().toggleBookmark(bookmark)
+    expect(useStore.getState().bookmarks).toHaveLength(0)
+  })
+
+  it('keeps different ayahs of the same surah', () => {
+    useStore.getState().toggleBookmark(bookmark)
+    useStore.getState().toggleBookmark({ ...bookmark, ayahNumber: 3 })
+    expect(useStore.getState().bookmarks).toHaveLength(2)
+  })
+
+  it('removes only the matching ayah', () => {
+    useStore.getState().toggleBookmark(bookmark)
+    useStore.getState().toggleBookmark({ ...bookmark, ayahNumber: 3 })
+    useStore.getState().removeBookmark(1, 2)
+    const bookmarks = useStore.getState().bookmarks
+    expect(bookmarks).toHaveLength(1)
+    expect(bookmarks[0]?.ayahNumber).toBe(3)
+  })
+
+  it('persists bookmarks to localStorage', () => {
+    useStore.getState().toggleBookmark(bookmark)
+    expect(JSON.parse(localStorage.getItem('bookmarks') || '[]')).toHaveLength(1)
   })
 })
