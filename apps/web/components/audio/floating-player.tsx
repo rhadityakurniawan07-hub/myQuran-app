@@ -1,14 +1,16 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
-import { useRouter } from "next/navigation"
+import { usePathname, useRouter } from "next/navigation"
 import { useStore } from "@/store/use-audio-store"
+import { surahAudioUrl } from "@/lib/mp3quran"
 import { Play, Pause, SkipForward, X } from "lucide-react"
 
 export default function FloatingAudioPlayer() {
-  const { isPlaying, currentSurah, currentAyah, play, pause, currentAudioUrl, next, audioMode, setAutoplaySurah } =
+  const { isPlaying, currentSurah, currentAyah, play, pause, currentAudioUrl, next, audioMode, setAutoplaySurah, selectedQari } =
     useStore()
   const router = useRouter()
+  const pathname = usePathname()
   const audioRef = useRef<HTMLAudioElement | null>(null)
   const [surahName, setSurahName] = useState<string | null>(null)
   const [showPlayer, setShowPlayer] = useState(true)
@@ -26,11 +28,16 @@ export default function FloatingAudioPlayer() {
       audio.onended = () => {
         if (audioMode === "full") {
           // Murottal satu surah selesai → lanjut ke surah berikutnya
-          if (currentSurah && currentSurah < 114) {
+          if (!currentSurah || currentSurah >= 114 || !selectedQari) {
+            pause()
+            return
+          }
+          if (pathname.startsWith("/murottal")) {
+            // Tetap di halaman Muratal: ganti surah dan putar in-place
+            play(currentSurah + 1, 1, surahAudioUrl(selectedQari.server, currentSurah + 1), "full")
+          } else {
             setAutoplaySurah(currentSurah + 1)
             router.push(`/surah/${currentSurah + 1}`)
-          } else {
-            pause()
           }
         } else {
           next()
@@ -48,7 +55,7 @@ export default function FloatingAudioPlayer() {
       audioRef.current?.pause()
       audioRef.current = null
     }
-  }, [currentAudioUrl, isPlaying, next, audioMode, setAutoplaySurah, router, pause])
+  }, [currentAudioUrl, isPlaying, next, audioMode, setAutoplaySurah, router, pathname, pause, play, selectedQari])
 
   // Tampilkan kembali player saat audio baru dimainkan
   useEffect(() => {
