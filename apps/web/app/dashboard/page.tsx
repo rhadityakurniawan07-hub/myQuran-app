@@ -4,7 +4,7 @@ import { useEffect, useState } from "react"
 import Link from "next/link"
 import { useRouter } from "next/navigation"
 import { useStore } from "@/store/use-audio-store"
-import { Search, ArrowRight, Moon, Star, Bookmark, X } from "lucide-react"
+import { Search, ArrowRight, Moon, Star, X } from "lucide-react"
 
 const QUICK_LINKS = [
   { name: "Al-Kahfi", id: 18 },
@@ -70,8 +70,6 @@ export default function Dashboard() {
       if (kategori === "Favorit (3)") return QUICK_LINKS.some((q) => q.id === s.nomor)
       return true
     })
-
-  const latest = bookmarks[0]
 
   if (loading) {
     return (
@@ -158,47 +156,7 @@ export default function Dashboard() {
           </div>
         </section>
 
-        {/* Ayat yang Ditandai */}
-        <section className="mb-8">
-          <div
-            role="button"
-            tabIndex={0}
-            onClick={() => latest && router.push(`/surah/${latest.surahNumber}#ayat-${latest.ayahNumber}`)}
-            onKeyDown={(e) => {
-              if (e.key === "Enter" && latest) router.push(`/surah/${latest.surahNumber}#ayat-${latest.ayahNumber}`)
-            }}
-            className={`bg-gradient-to-br from-amber-50 to-white dark:from-amber-900/20 dark:to-slate-800 border border-amber-100 dark:border-amber-900/20 p-6 rounded-2xl shadow-sm transition-all ${
-              latest ? "cursor-pointer hover:shadow-md hover:-translate-y-0.5" : ""
-            }`}
-          >
-            <div className="flex items-start space-x-3">
-              <div className="w-10 h-10 shrink-0 rounded-xl bg-amber-100 dark:bg-amber-900/20 flex items-center justify-center text-amber-600 dark:text-amber-400 shadow-sm">
-                <Bookmark className="w-5 h-5" fill={latest ? "currentColor" : "none"} />
-              </div>
-              <div className="min-w-0 flex-1">
-                <h3 className="font-bold text-lg text-gray-900 dark:text-slate-100">Ayat yang Ditandai</h3>
-                {latest ? (
-                  <>
-                    <p className="text-sm text-slate-600 dark:text-slate-400">
-                      Surah {latest.surahName} ({latest.surahNumber}) • Ayat {latest.ayahNumber}
-                    </p>
-                    <p
-                      dir="rtl"
-                      className="mt-1 text-right text-lg text-gray-900 dark:text-slate-100 truncate"
-                      style={{ fontFamily: "'Amiri', 'Scheherazade New', serif" }}
-                    >
-                      {latest.arabicText}
-                    </p>
-                  </>
-                ) : (
-                  <p className="text-sm text-slate-600 dark:text-slate-400">Belum ada ayat yang ditandai</p>
-                )}
-              </div>
-            </div>
-          </div>
-        </section>
-
-        {/* Ayat Ditandai */}
+        {/* Daftar Ayat Ditandai */}
         {bookmarks.length > 0 && (
           <section className="mb-8">
             <h2 className="text-lg font-bold mb-4 text-gray-900 dark:text-slate-100 flex items-center gap-2">
