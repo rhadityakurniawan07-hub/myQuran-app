@@ -136,12 +136,6 @@ export default function Dashboard() {
                 {link.name}
               </Link>
             ))}
-            <Link
-              href="/zikir"
-              className="px-5 py-2.5 rounded-2xl bg-amber-50 dark:bg-amber-900/20 border border-amber-200 dark:border-amber-800/30 text-amber-700 dark:text-amber-300 font-medium shadow-sm hover:bg-amber-100 dark:hover:bg-amber-900/30 hover:-translate-y-0.5 transition-all active:scale-95 whitespace-nowrap"
-            >
-              Dzikir Pagi &amp; Petang
-            </Link>
           </div>
         </section>
 
