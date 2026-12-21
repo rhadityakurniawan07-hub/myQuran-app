@@ -84,8 +84,8 @@ export default function QuranPage() {
   }
 
   return (
-    <main className="min-h-screen bg-[#f7f6f1] text-[#1e2a22] dark:bg-slate-950 dark:text-slate-100">
-      <div className="max-w-7xl mx-auto px-6 py-6">
+    <main className="min-h-screen w-full max-w-full overflow-x-hidden box-border bg-[#f7f6f1] text-[#1e2a22] dark:bg-slate-950 dark:text-slate-100">
+      <div className="max-w-7xl mx-auto w-full px-4 sm:px-6 py-6">
         <div className="flex items-center gap-1 mb-4">
           <Link
             href="/"
@@ -104,7 +104,7 @@ export default function QuranPage() {
         )}
 
         {/* Banner Hero */}
-        <section className="relative overflow-hidden rounded-[24px] bg-[#1b3d28] text-white px-6 py-12 sm:py-16 text-center mb-8">
+        <section className="relative overflow-hidden rounded-[24px] bg-[#1b3d28] text-white px-4 sm:px-6 py-10 sm:py-16 text-center mb-8">
           <svg
             className="absolute -top-10 -right-10 w-64 h-64 text-white/10 pointer-events-none"
             viewBox="0 0 200 200"
@@ -135,7 +135,7 @@ export default function QuranPage() {
         <section className="flex flex-col lg:flex-row lg:items-start lg:justify-between gap-4 mb-8">
           <div className="min-w-0">
             <h2 className="font-serif text-xl font-bold text-[#1e2a22] dark:text-slate-100 mb-3">Surah Pilihan</h2>
-            <div className="flex gap-2 overflow-x-auto pb-2 scrollbar-hide">
+            <div className="flex flex-wrap gap-2 max-w-full">
               {QUICK_LINKS.map((link) => (
                 <Link
                   key={link.id}
@@ -148,21 +148,21 @@ export default function QuranPage() {
             </div>
           </div>
 
-          <div className="flex items-center gap-2 shrink-0">
-            <div className="relative group">
+          <div className="flex flex-col sm:flex-row items-stretch sm:items-center gap-2 w-full lg:w-auto">
+            <div className="relative group w-full sm:w-auto">
               <Search className="absolute left-3 top-1/2 -translate-y-1/2 w-4 h-4 text-[#667068]" />
               <input
                 type="text"
                 placeholder="Cari surah, nomor, atau arti..."
                 value={query}
                 onChange={(e) => setQuery(e.target.value)}
-                className="w-56 sm:w-64 pl-9 pr-4 py-2.5 rounded-full bg-white dark:bg-slate-800 border border-[#dfddd5] dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-[#1b3d28]/30 focus:border-[#1b3d28] text-[#1e2a22] dark:text-white text-sm transition-all"
+                className="w-full sm:w-64 pl-9 pr-4 py-2.5 rounded-full bg-white dark:bg-slate-800 border border-[#dfddd5] dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-[#1b3d28]/30 focus:border-[#1b3d28] text-[#1e2a22] dark:text-white text-sm transition-all"
               />
             </div>
             <select
               value={kategori}
               onChange={(e) => setKategori(e.target.value)}
-              className="pl-4 pr-8 py-2.5 rounded-full bg-[#e8e7e1] dark:bg-slate-800 border border-transparent dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-[#1b3d28]/30 text-[#1e2a22] dark:text-white text-sm appearance-none cursor-pointer"
+              className="w-full sm:w-auto pl-4 pr-8 py-2.5 rounded-full bg-[#e8e7e1] dark:bg-slate-800 border border-transparent dark:border-slate-700 focus:outline-none focus:ring-2 focus:ring-[#1b3d28]/30 text-[#1e2a22] dark:text-white text-sm appearance-none cursor-pointer"
             >
               <option value="Semua">Semua ({surahs.length})</option>
               <option value="Makkiyah">Makkiyah</option>
@@ -179,7 +179,7 @@ export default function QuranPage() {
             <h2 className="font-serif text-xl font-bold mb-4 text-[#1e2a22] dark:text-slate-100">
               Daftar Ayat Ditandai ({bookmarks.length})
             </h2>
-            <div className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-3 gap-4">
+          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-4">
               {bookmarks.map((b) => (
                 <div
                   key={`${b.surahNumber}:${b.ayahNumber}`}

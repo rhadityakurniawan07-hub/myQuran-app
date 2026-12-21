@@ -33,7 +33,7 @@ export default function GlobalHeader() {
   }
 
   return (
-    <header className="bg-[#f7f6f1] dark:bg-gray-900 border-b border-[#e5e3dc] dark:border-gray-800 px-6 py-3 sticky top-0 z-10">
+    <header className="bg-[#f7f6f1] dark:bg-gray-900 border-b border-[#e5e3dc] dark:border-gray-800 px-4 sm:px-6 py-3 sticky top-0 z-10">
       <div className="flex items-center justify-between gap-4">
         <div className="flex items-center gap-3">
           <div className="w-9 h-9 rounded-lg bg-[#1b3d28] flex items-center justify-center">
