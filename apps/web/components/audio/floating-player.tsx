@@ -1,38 +1,54 @@
 "use client"
 
 import { useEffect, useRef, useState } from "react"
+import { useRouter } from "next/navigation"
 import { useStore } from "@/store/use-audio-store"
-import { Play, Pause, SkipForward, SkipBack, X, Heart } from "lucide-react"
+import { Play, Pause, SkipForward, X } from "lucide-react"
 
 export default function FloatingAudioPlayer() {
-  const { isPlaying, currentSurah, currentAyah, play, pause, currentAudioUrl, next, audioMode } = useStore()
+  const { isPlaying, currentSurah, currentAyah, play, pause, currentAudioUrl, next, audioMode, setAutoplaySurah } =
+    useStore()
+  const router = useRouter()
   const audioRef = useRef<HTMLAudioElement | null>(null)
   const [surahName, setSurahName] = useState<string | null>(null)
   const [showPlayer, setShowPlayer] = useState(true)
+  const [buffering, setBuffering] = useState(false)
+  const [audioError, setAudioError] = useState(false)
 
   useEffect(() => {
     if (currentAudioUrl && isPlaying) {
       const audio = new Audio(currentAudioUrl)
-      if (audioMode === "surah") {
-        audio.onended = () => {
-          next()
-        }
-        audio.onerror = () => {
-          pause()
-        }
-      } else {
-        audio.onended = () => {
+      setAudioError(false)
+      setBuffering(true)
+      audio.onwaiting = () => setBuffering(true)
+      audio.oncanplay = () => setBuffering(false)
+      audio.onplaying = () => setBuffering(false)
+      audio.onended = () => {
+        if (audioMode === "full") {
+          // Murottal satu surah selesai → lanjut ke surah berikutnya
+          if (currentSurah && currentSurah < 114) {
+            setAutoplaySurah(currentSurah + 1)
+            router.push(`/surah/${currentSurah + 1}`)
+          } else {
+            pause()
+          }
+        } else {
           next()
         }
       }
-      audio.play()
+      audio.onerror = () => {
+        setBuffering(false)
+        setAudioError(true)
+        pause()
+      }
+      audio.play().catch(() => setBuffering(false))
       audioRef.current = audio
     }
     return () => {
       audioRef.current?.pause()
       audioRef.current = null
     }
-  }, [currentAudioUrl, isPlaying, next, audioMode, play, pause])
+  }, [currentAudioUrl, isPlaying, next, audioMode, setAutoplaySurah, router, pause])
 
   // Tampilkan kembali player saat audio baru dimainkan
   useEffect(() => {
@@ -58,13 +74,33 @@ export default function FloatingAudioPlayer() {
           </div>
           <div className="flex-1 min-w-0">
             <p className="text-sm font-semibold text-white truncate">
-              {surahName} • Ayat {currentAyah}
+              {surahName} • {audioMode === "full" ? "Murottal" : `Ayat ${currentAyah}`}
             </p>
             <p className="text-xs text-gray-400 truncate">Misyari Rasyid</p>
           </div>
         </div>
 
         <div className="flex items-center gap-2">
+          {audioError && (
+            <div className="flex items-center gap-2 text-xs text-red-400">
+              <span>Gagal memuat audio.</span>
+              <button
+                onClick={() => {
+                  setAudioError(false)
+                  if (currentSurah && currentAudioUrl) play(currentSurah, currentAyah ?? 1, currentAudioUrl, audioMode)
+                }}
+                className="px-2 py-1 rounded-lg bg-gray-700 hover:bg-gray-600 text-white transition-colors"
+              >
+                Coba lagi
+              </button>
+            </div>
+          )}
+          {buffering && isPlaying && (
+            <span
+              className="w-4 h-4 border-2 border-white/40 border-t-white rounded-full animate-spin"
+              aria-label="Memuat audio"
+            />
+          )}
           <button
             onClick={() => {
               if (isPlaying) {
@@ -83,13 +119,15 @@ export default function FloatingAudioPlayer() {
               <Play className="w-5 h-5 text-green-400" />
             )}
           </button>
-          <button
-            onClick={() => next()}
-            className="p-2 rounded-lg hover:bg-gray-700 dark:hover:bg-gray-700/50 transition-colors text-gray-400"
-            aria-label="Next"
-          >
-            <SkipForward className="w-5 h-5" />
-          </button>
+          {audioMode !== "full" && (
+            <button
+              onClick={() => next()}
+              className="p-2 rounded-lg hover:bg-gray-700 dark:hover:bg-gray-700/50 transition-colors text-gray-400"
+              aria-label="Next"
+            >
+              <SkipForward className="w-5 h-5" />
+            </button>
+          )}
           <button
             onClick={() => {
               audioRef.current?.pause()

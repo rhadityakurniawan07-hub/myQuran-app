@@ -1,6 +1,6 @@
 import { create } from "zustand"
 
-export type AudioMode = "ayah" | "surah"
+export type AudioMode = "ayah" | "surah" | "full"
 
 // State global audio player
 export type AudioState = {
@@ -52,8 +52,32 @@ export type BookmarkState = {
   removeBookmark: (surahNumber: number, ayahNumber: number) => void
 }
 
+// State qari murottal Mp3Quran (disimpan di localStorage)
+export type Qari = {
+  id: number
+  name: string
+  moshafName: string
+  server: string
+}
+
+export type QariState = {
+  selectedQari: Qari | null
+  setSelectedQari: (qari: Qari) => void
+}
+
 // Gabungan semua state
-export type AppStore = AudioState & LastReadState & BookmarkState
+export type AppStore = AudioState & LastReadState & BookmarkState & QariState
+
+const QARI_KEY = "mp3quran-qari"
+
+const loadQari = (): Qari | null => {
+  if (typeof window === "undefined") return null
+  try {
+    return JSON.parse(localStorage.getItem(QARI_KEY) || "null")
+  } catch {
+    return null
+  }
+}
 
 const BOOKMARKS_KEY = "bookmarks"
 
@@ -167,4 +191,11 @@ export const useStore = create<AppStore>((set, get) => ({
       saveBookmarks(bookmarks)
       return { bookmarks }
     }),
+
+  selectedQari: loadQari(),
+
+  setSelectedQari: (qari) => {
+    if (typeof window !== "undefined") localStorage.setItem(QARI_KEY, JSON.stringify(qari))
+    set({ selectedQari: qari })
+  },
 }))
