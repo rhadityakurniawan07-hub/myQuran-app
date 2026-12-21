@@ -2,9 +2,11 @@
 
 import { useEffect, useState } from "react"
 import { Sun, Moon, BookOpen } from "lucide-react"
+import { usePathname } from "next/navigation"
 
 export default function GlobalHeader() {
   const [isDark, setIsDark] = useState(true)
+  const pathname = usePathname()
 
   useEffect(() => {
     const saved = localStorage.getItem("myquran-theme")
@@ -29,28 +31,31 @@ export default function GlobalHeader() {
   }
 
   return (
-    <header className="bg-white border-b border-gray-200 px-6 py-4 sticky top-0 z-10 dark:bg-gray-900 dark:border-gray-800">
+    <header className="bg-[#f7f6f1] dark:bg-gray-900 border-b border-[#e5e3dc] dark:border-gray-800 px-6 py-3 sticky top-0 z-10">
       <div className="flex items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-xl bg-green-600 flex items-center justify-center">
-            <BookOpen className="w-5 h-5 text-white" />
+          <div className="w-9 h-9 rounded-lg bg-[#1b3d28] flex items-center justify-center">
+            <BookOpen className="w-5 h-5 text-white" strokeWidth={1.5} />
           </div>
-          <span className="text-lg font-bold tracking-tight text-gray-900 dark:text-white">myQuran</span>
+          <div className="leading-tight">
+            <span className="block text-base font-bold tracking-tight text-[#1b3d28] dark:text-white">myQuran</span>
+            <span className="block text-[11px] text-[#667068] dark:text-gray-400">Al-Qur&#39;an &amp; Dzikir</span>
+          </div>
         </div>
 
-        <div className="flex items-center gap-2">
-          <button
-            onClick={toggleTheme}
-            className="px-4 py-2 rounded-lg hover:bg-gray-700 dark:hover:bg-gray-700/50 transition-colors"
-            aria-label="Toggle tema"
-          >
-            {isDark ? (
-              <Sun className="w-6 h-6 text-yellow-400" />
-            ) : (
-              <Moon className="w-6 h-6 text-gray-400" />
-            )}
-          </button>
-        </div>
+        {pathname === "/quran" && (
+          <span className="hidden sm:inline-flex px-4 py-1.5 rounded-full bg-[#e8e7e1] dark:bg-gray-800 text-sm font-medium text-[#1e2a22] dark:text-gray-200">
+            Baca Al-Quran
+          </span>
+        )}
+
+        <button
+          onClick={toggleTheme}
+          className="w-9 h-9 rounded-full border border-[#d5d3ca] dark:border-gray-700 flex items-center justify-center hover:bg-[#e8e7e1] dark:hover:bg-gray-800 transition-colors"
+          aria-label="Toggle tema"
+        >
+          {isDark ? <Sun className="w-4 h-4 text-yellow-400" /> : <Moon className="w-4 h-4 text-[#1b3d28]" />}
+        </button>
       </div>
     </header>
   )
