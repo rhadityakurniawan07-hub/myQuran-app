@@ -61,9 +61,8 @@ export default function Page() {
         </Link>
 
         <Link href="/zikir" className="group flex flex-col items-center gap-4" aria-label="Buka Zikir">
-          <span className="relative w-28 h-28 sm:w-36 sm:h-36 rounded-full border border-emerald-300 dark:border-emerald-700/60 flex items-center justify-center text-emerald-700 dark:text-emerald-300 bg-white/60 dark:bg-slate-900/40 backdrop-blur-sm shadow-sm transition-all duration-200 group-hover:bg-emerald-50 dark:group-hover:bg-emerald-900/20 group-hover:-translate-y-1 group-active:scale-95">
+          <span className="w-28 h-28 sm:w-36 sm:h-36 rounded-full border border-emerald-300 dark:border-emerald-700/60 flex items-center justify-center text-emerald-700 dark:text-emerald-300 bg-white/60 dark:bg-slate-900/40 backdrop-blur-sm shadow-sm transition-all duration-200 group-hover:bg-emerald-50 dark:group-hover:bg-emerald-900/20 group-hover:-translate-y-1 group-active:scale-95">
             <TasbihIcon className="w-14 h-14 sm:w-16 sm:h-16" />
-            <span className="absolute top-2 right-2 w-2.5 h-2.5 rounded-full bg-red-500" />
           </span>
           <span className="font-semibold text-base sm:text-lg">Zikir</span>
         </Link>
