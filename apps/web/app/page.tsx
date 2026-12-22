@@ -79,24 +79,31 @@ function DoaIcon({ className }: { className?: string }) {
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth={0.7}
+      strokeWidth={0.6}
       strokeLinecap="round"
       strokeLinejoin="round"
       className={className}
       aria-hidden="true"
     >
-      <g transform="translate(-1 2.2)">
-        {/* Kepala */}
-        <circle cx="9.4" cy="5.2" r="1.7" />
-        {/* Punggung, posisi duduk, dan kaki terlipat rata */}
-        <path d="M8.2 8 C7.2 10.2 7 12.5 7.6 14.7 L13 14.7 C14.2 14.7 14.8 16.1 16 16.1 L17.8 16.1 C18.6 16.1 19 15.3 18.6 14.7 C18.2 14.1 17.4 14 16.5 14 L13.4 14" />
-        {/* Garis depan badan */}
-        <path d="M10.9 8.7 C10.3 10.5 10.5 12.4 11.4 14" />
-        {/* Lengan terangkat ke depan */}
-        <path d="M10.6 9.3 C11.8 9.8 12.7 10.7 13.2 11.9" />
-        {/* Kitab kecil di tangan */}
-        <path d="M12.9 9.4 L15.9 7.8 L17.2 10.3 L14.2 11.9 Z" />
-      </g>
+      {/* Tangan Kiri */}
+      {/* Telapak bawah (U) */}
+      <path d="M5.2 11.2 V16.2 C5.2 17.8 6.4 19 8 19 C9.6 19 10.8 17.8 10.8 16.2 V11.2" />
+      {/* Jari-jari kiri */}
+      <path d="M6.1 11.2 V8.2" />
+      <path d="M7.7 11.2 V6.8" />
+      <path d="M9.3 11.2 V7.4" />
+      {/* Ibu jari / garis dalam kiri */}
+      <path d="M9.8 16.2 C9.8 14.8 8.7 14.2 7.8 13.4" />
+
+      {/* Tangan Kanan (cermin) */}
+      {/* Telapak bawah (U) */}
+      <path d="M13.2 11.2 V16.2 C13.2 17.8 14.4 19 16 19 C17.6 19 18.8 17.8 18.8 16.2 V11.2" />
+      {/* Jari-jari kanan */}
+      <path d="M17.9 11.2 V8.2" />
+      <path d="M16.3 11.2 V6.8" />
+      <path d="M14.7 11.2 V7.4" />
+      {/* Ibu jari / garis dalam kanan */}
+      <path d="M14.2 16.2 C14.2 14.8 15.3 14.2 16.2 13.4" />
     </svg>
   )
 }
