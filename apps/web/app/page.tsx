@@ -79,20 +79,24 @@ function DoaIcon({ className }: { className?: string }) {
       viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth={0.6}
+      strokeWidth={0.7}
       strokeLinecap="round"
       strokeLinejoin="round"
       className={className}
       aria-hidden="true"
     >
-      {/* Kepala */}
-      <circle cx="11" cy="6" r="2.3" />
-      {/* Punggung dan posisi duduk */}
-      <path d="M9 10.5 C8 12 8 15 8.5 18 L18.5 18 C19.7 18 20.2 16.8 19.5 15.8 C19 15 17.8 14.8 16.2 14.8 H12.2" />
-      {/* Lengan terangkat ke depan */}
-      <path d="M10.8 10.8 C10.8 13 11.8 14.5 12.8 14.5 C13.8 14.5 15.8 12.8 17.5 11.2" />
-      {/* Tangan / kitab kecil di depan */}
-      <path d="M16.4 9.6 L19 11.2 L17.5 13.2 L15 11.5 Z" />
+      <g transform="translate(-1 2.2)">
+        {/* Kepala */}
+        <circle cx="9.4" cy="5.2" r="1.7" />
+        {/* Punggung, posisi duduk, dan kaki terlipat rata */}
+        <path d="M8.2 8 C7.2 10.2 7 12.5 7.6 14.7 L13 14.7 C14.2 14.7 14.8 16.1 16 16.1 L17.8 16.1 C18.6 16.1 19 15.3 18.6 14.7 C18.2 14.1 17.4 14 16.5 14 L13.4 14" />
+        {/* Garis depan badan */}
+        <path d="M10.9 8.7 C10.3 10.5 10.5 12.4 11.4 14" />
+        {/* Lengan terangkat ke depan */}
+        <path d="M10.6 9.3 C11.8 9.8 12.7 10.7 13.2 11.9" />
+        {/* Kitab kecil di tangan */}
+        <path d="M12.9 9.4 L15.9 7.8 L17.2 10.3 L14.2 11.9 Z" />
+      </g>
     </svg>
   )
 }
