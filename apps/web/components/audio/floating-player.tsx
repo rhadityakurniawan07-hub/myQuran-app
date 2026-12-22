@@ -83,7 +83,9 @@ export default function FloatingAudioPlayer() {
             <p className="text-sm font-semibold text-white truncate">
               {surahName} • {audioMode === "full" ? "Murottal" : `Ayat ${currentAyah}`}
             </p>
-            <p className="text-xs text-gray-400 truncate">Misyari Rasyid</p>
+            <p className="text-xs text-gray-400 truncate">
+              {audioMode === "full" ? (selectedQari?.name ?? "Qari") : "Misyari Rasyid"}
+            </p>
           </div>
         </div>
 

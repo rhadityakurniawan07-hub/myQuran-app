@@ -11,7 +11,7 @@ export default function MurottalPage() {
   const [surahs, setSurahs] = useState<any[]>([])
   const [loading, setLoading] = useState(true)
   const [error, setError] = useState<string | null>(null)
-  const { play, pause, isPlaying, currentSurah, selectedQari } = useStore()
+  const { play, pause, isPlaying, currentSurah, selectedQari, audioMode } = useStore()
 
   useEffect(() => {
     const API_URL = process.env.NEXT_PUBLIC_API_URL
@@ -34,6 +34,12 @@ export default function MurottalPage() {
         setLoading(false)
       })
   }, [])
+
+  // Ganti syekh saat murottal sedang diputar → hentikan lalu muat ulang surah aktif dengan syekh baru
+  useEffect(() => {
+    if (!selectedQari || !isPlaying || audioMode !== "full" || !currentSurah) return
+    play(currentSurah, 1, surahAudioUrl(selectedQari.server, currentSurah), "full")
+  }, [selectedQari, isPlaying, audioMode, currentSurah, play])
 
   const handlePlay = (nomor: number) => {
     if (isPlaying && currentSurah === nomor) {
