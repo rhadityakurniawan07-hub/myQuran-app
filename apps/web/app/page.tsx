@@ -73,6 +73,28 @@ function MuratalIcon({ className }: { className?: string }) {
   )
 }
 
+function DoaIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 64 64"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.5}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+    >
+      <path d="M20 40c1 9 6 14 12 14s11-5 12-14" />
+      <path d="M22 38l-4-10" />
+      <path d="M27 36l-2-12" />
+      <path d="M32 35V20" />
+      <path d="M37 36l2-12" />
+      <path d="M42 38l4-10" />
+    </svg>
+  )
+}
+
 export default function Page() {
   return (
     <main className="min-h-screen bg-[#fdfbf7] text-gray-900 dark:bg-slate-950 dark:text-slate-100 flex flex-col items-center justify-center px-6">
@@ -97,6 +119,13 @@ export default function Page() {
             <MuratalIcon className="w-14 h-14 sm:w-16 sm:h-16" />
           </span>
           <span className="font-semibold text-base sm:text-lg">Muratal</span>
+        </Link>
+
+        <Link href="/doa" className="group flex flex-col items-center gap-4" aria-label="Buka Doa">
+          <span className="w-28 h-28 sm:w-36 sm:h-36 rounded-full border border-emerald-300 dark:border-emerald-700/60 flex items-center justify-center text-emerald-700 dark:text-emerald-300 bg-white/60 dark:bg-slate-900/40 backdrop-blur-sm shadow-sm transition-all duration-200 group-hover:bg-emerald-50 dark:group-hover:bg-emerald-900/20 group-hover:-translate-y-1 group-active:scale-95">
+            <DoaIcon className="w-14 h-14 sm:w-16 sm:h-16" />
+          </span>
+          <span className="font-semibold text-base sm:text-lg">Doa</span>
         </Link>
       </div>
     </main>
