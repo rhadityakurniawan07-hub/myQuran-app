@@ -1,30 +1,43 @@
 import Link from "next/link"
 import { ChevronLeft } from "lucide-react"
-import { mapDzikirResponse, type DzikirData } from "@/lib/dzikir"
+import { mapDzikirResponse, type Dzikir } from "@/lib/dzikir"
 import DoaClient from "./doa-client"
 
 const API_BASE = "https://api.ahmadsanusi.com/v1/doa/kategori"
 
+// API membatasi limit maksimum 100 per halaman
+const PAGE_LIMIT = 100
+
 // Env API key dibaca saat runtime, bukan dibekukan saat build
 export const dynamic = "force-dynamic"
+
+async function fetchAllDoa(apiKey: string): Promise<Dzikir[]> {
+  const items: Dzikir[] = []
+  for (let page = 1; page <= 10; page++) {
+    const res = await fetch(`${API_BASE}/doa-harian?page=${page}&limit=${PAGE_LIMIT}`, {
+      headers: { "X-API-Key": apiKey },
+      next: { revalidate: 3600 },
+    })
+    if (!res.ok) throw new Error(`HTTP ${res.status}`)
+    // Bentuk respons identik dengan kategori dzikir (data.doa berisi item teks lengkap)
+    const pageItems = mapDzikirResponse(await res.json()).items
+    items.push(...pageItems)
+    if (pageItems.length < PAGE_LIMIT) break
+  }
+  return items
+}
 
 export default async function DoaPage() {
   const apiKey = process.env.AHMADSANUSI_API_KEY
 
-  let data: DzikirData | null = null
+  let items: Dzikir[] | null = null
   let error: string | null = null
 
   if (!apiKey) {
     error = "API doa belum dikonfigurasi (AHMADSANUSI_API_KEY)."
   } else {
     try {
-      const res = await fetch(`${API_BASE}/doa-harian?page=1&limit=250`, {
-        headers: { "X-API-Key": apiKey },
-        next: { revalidate: 3600 },
-      })
-      if (!res.ok) throw new Error(`HTTP ${res.status}`)
-      // Bentuk respons identik dengan kategori dzikir (data.doa berisi item teks lengkap)
-      data = mapDzikirResponse(await res.json())
+      items = await fetchAllDoa(apiKey)
     } catch {
       error = "Gagal memuat doa dari server. Coba muat ulang halaman."
     }
@@ -55,7 +68,7 @@ export default async function DoaPage() {
           </div>
         )}
 
-        {data && <DoaClient items={data.items} />}
+        {items && <DoaClient items={items} />}
       </section>
     </main>
   )
