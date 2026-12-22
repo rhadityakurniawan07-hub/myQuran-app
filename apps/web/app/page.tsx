@@ -85,12 +85,19 @@ function DoaIcon({ className }: { className?: string }) {
       className={className}
       aria-hidden="true"
     >
-      <path d="M20 40c1 9 6 14 12 14s11-5 12-14" />
-      <path d="M22 38l-4-10" />
-      <path d="M27 36l-2-12" />
-      <path d="M32 35V20" />
-      <path d="M37 36l2-12" />
-      <path d="M42 38l4-10" />
+      {/* kepala */}
+      <circle cx="40" cy="16" r="4" />
+      {/* badan duduk condong ke depan */}
+      <path d="M38 20c-2 5-5 9-9 13" />
+      {/* tangan terangkat ke depan */}
+      <path d="M36.5 27c3.5-1.5 7-2 10-1.5" />
+      <path d="M46.5 25.5v4.5" />
+      {/* tangan memegang kitab */}
+      <path d="M31 35l7 1.5" />
+      <path d="M38 33.5h8l-1 5h-6z" />
+      {/* kaki terlipat rata di bawah */}
+      <path d="M14 46h32" />
+      <path d="M17 46c-3-1-3-4.5 0-6l7-4.5" />
     </svg>
   )
 }
