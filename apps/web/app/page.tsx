@@ -76,28 +76,23 @@ function MuratalIcon({ className }: { className?: string }) {
 function DoaIcon({ className }: { className?: string }) {
   return (
     <svg
-      viewBox="0 0 64 64"
+      viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth={1.5}
+      strokeWidth={1.75}
       strokeLinecap="round"
       strokeLinejoin="round"
       className={className}
       aria-hidden="true"
     >
-      {/* kepala */}
-      <circle cx="40" cy="16" r="4" />
-      {/* badan duduk condong ke depan */}
-      <path d="M38 20c-2 5-5 9-9 13" />
-      {/* tangan terangkat ke depan */}
-      <path d="M36.5 27c3.5-1.5 7-2 10-1.5" />
-      <path d="M46.5 25.5v4.5" />
-      {/* tangan memegang kitab */}
-      <path d="M31 35l7 1.5" />
-      <path d="M38 33.5h8l-1 5h-6z" />
-      {/* kaki terlipat rata di bawah */}
-      <path d="M14 46h32" />
-      <path d="M17 46c-3-1-3-4.5 0-6l7-4.5" />
+      {/* Kepala */}
+      <circle cx="11" cy="6" r="2.3" />
+      {/* Punggung dan posisi duduk */}
+      <path d="M9 10.5 C8 12 8 15 8.5 18 L18.5 18 C19.7 18 20.2 16.8 19.5 15.8 C19 15 17.8 14.8 16.2 14.8 H12.2" />
+      {/* Lengan terangkat ke depan */}
+      <path d="M10.8 10.8 C10.8 13 11.8 14.5 12.8 14.5 C13.8 14.5 15.8 12.8 17.5 11.2" />
+      {/* Tangan / kitab kecil di depan */}
+      <path d="M16.4 9.6 L19 11.2 L17.5 13.2 L15 11.5 Z" />
     </svg>
   )
 }
