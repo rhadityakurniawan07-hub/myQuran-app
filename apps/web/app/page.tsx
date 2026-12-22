@@ -76,36 +76,38 @@ function MuratalIcon({ className }: { className?: string }) {
 function DoaIcon({ className }: { className?: string }) {
   return (
     <svg
-      viewBox="0 0 24 24"
+      viewBox="0 0 64 64"
       fill="none"
       stroke="currentColor"
-      strokeWidth={0.6}
+      strokeWidth={1.5}
       strokeLinecap="round"
       strokeLinejoin="round"
       className={className}
       aria-hidden="true"
     >
-      {/* Sajadah */}
-      <path d="M4 21 L6 19.4 H18.6 L20.6 21 Z" />
+      {/* Kepala & Peci/Kopiah */}
+      <path d="M24.5 13.5 C25.5 9.5 28 8 30.5 8 C33.2 8 34.8 10.2 34.8 13.8 C34.8 18.2 32.2 21.2 28.8 21.2 C25.8 21.2 23.5 19 24.5 13.5 Z" />
+      <path d="M24.8 13.2 L34.6 12.4" />
 
-      {/* Kepala dengan peci */}
-      <ellipse cx="10.7" cy="7" rx="1.4" ry="1.6" />
-      <path d="M9.4 6.7 C9.7 6.1 11.7 6.1 12 6.7" />
+      {/* Punggung & Badan */}
+      <path d="M24 21.5 C20.5 23.5 19.2 28 19.2 33.5 L19.2 41.5" />
 
-      {/* Punggung dan dada */}
-      <path d="M9.8 8.6 C9.3 10.2 9.2 12.4 9.6 14.6" />
-      <path d="M11.9 9.2 C11.8 11.2 11.9 13.2 12.4 14.8" />
+      {/* Kaki bersimpuh & tumit kiri */}
+      <path d="M19.2 41.5 H16.2 C14.8 41.5 14.5 43.2 15 45 C15.4 46.5 15.6 48 15.6 49.5" />
+      <path d="M15.6 49.5 H44.5 C47.5 49.5 49.5 47.5 49.5 45 C49.5 42.5 47.2 40.8 43.8 40.8 H25.5" />
+      {/* Garis lipatan kaki dalam */}
+      <path d="M27 43.2 H37" />
 
-      {/* Duduk bersimpuh */}
-      <path d="M9.6 14.6 C9 16.2 8.6 17.8 8.6 19.6" />
-      <path d="M8.6 19.6 H13.8 C14.8 19.6 15.2 18.6 14.7 17.9 C14.3 17.3 13.6 17 12.8 17" />
-      <path d="M8.6 19.6 C7.9 19.6 7.5 19.1 7.6 18.6" />
+      {/* Dada / sisi depan badan */}
+      <path d="M31.5 21.5 C32.5 26 33.5 30.5 35.5 35.5 C36.5 38 37.8 40 38.5 41" />
 
-      {/* Kedua tangan berdoa */}
-      <path d="M11.9 9.8 C12.9 10.1 13.6 10.9 13.9 11.9" />
-      <path d="M13.9 11.9 C14.2 10.9 14.7 10.1 15.3 9.6" />
-      <path d="M11.6 11 C12.5 11.4 13.1 12.2 13.4 13.2" />
-      <path d="M13.4 13.2 C13.7 12.2 14.2 11.4 14.8 10.9" />
+      {/* Lengan & Tangan Berdoa */}
+      {/* Lengan belakang / dalam */}
+      <path d="M25.5 26.5 L29 30.2" />
+      {/* Lengan utama */}
+      <path d="M24.5 28 L28.5 33.2 L37.8 26.8" />
+      {/* Telapak tangan menengadah di depan */}
+      <path d="M38 26.8 L38.8 22 C39 20.2 41.2 20.2 41.3 22.2 L41.4 24.8 C43.2 24.5 44 26.5 42.8 28 C41.8 29.2 39.8 29.2 38.5 28.2" />
     </svg>
   )
 }
