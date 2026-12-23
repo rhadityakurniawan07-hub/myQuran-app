@@ -1,10 +1,4 @@
-export type TajwidRule = { cls: string; len: number; span: string; offset: number }
-
-export type TajwidWord = { position: number; text: string; location: string; rules: TajwidRule[] }
-
-export type AyahTajwid = { surahNumber: number; ayahNumber: number; words: TajwidWord[] }
-
-export type RuleInfo = { ruleKey: string; name: string; description: string }
+export type TajwidRuleInfo = { name: string; description: string }
 
 // Normalisasi input "1:1" / " 2 : 255 " → "1:1" / "2:255"; null bila format salah
 export function parseReference(input: string): string | null {
@@ -16,48 +10,162 @@ export function parseReference(input: string): string | null {
   return `${surah}:${ayah}`
 }
 
-const str = (v: unknown, fallback = "") => (typeof v === "string" ? v : fallback)
+const CLASS_RE = /^[a-z0-9_]+$/i
+const ALLOWED_TAGS = new Set(["tajweed", "span"])
 
-// API eksternal (qurani.ai) — validasi ringan di trust boundary
-export function mapAyahResponse(json: unknown): AyahTajwid {
-  const data = (json as { data?: { surah_number?: unknown; ayah_number?: unknown; words?: unknown } } | null)?.data
-  const words = Array.isArray(data?.words) ? (data.words as Record<string, any>[]) : []
+const escapeHtml = (s: string) =>
+  s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;")
 
-  return {
-    surahNumber: typeof data?.surah_number === "number" ? data.surah_number : 0,
-    ayahNumber: typeof data?.ayah_number === "number" ? data.ayah_number : 0,
-    words: words.map((w) => ({
-      position: typeof w?.position === "number" ? w.position : 0,
-      text: str(w?.text),
-      location: str(w?.location),
-      rules: Array.isArray(w?.tajweed?.rules)
-        ? w.tajweed.rules.map((r: Record<string, any>) => ({
-            cls: str(r?.cls),
-            len: typeof r?.len === "number" ? r.len : 1,
-            span: str(r?.span),
-            offset: typeof r?.offset === "number" ? r.offset : 0,
-          }))
-        : [],
-    })),
+// Sanitasi HTML tajwid dari Quran.com: hanya izinkan <tajweed class="..."> dan <span class="end">
+export function sanitizeTajweedHtml(html: string): string {
+  const tagRe = /<\/?([a-z]+)([^>]*)>/gi
+  let out = ""
+  let last = 0
+  let m: RegExpExecArray | null
+  while ((m = tagRe.exec(html))) {
+    out += escapeHtml(html.slice(last, m.index))
+    last = tagRe.lastIndex
+    const full = m[0]
+    const tag = (m[1] ?? "").toLowerCase()
+    const isClosing = full.startsWith("</")
+    const classMatch = (m[2] ?? "").match(/class\s*=\s*("([^"]*)"|'([^']*)'|([^\s>]+))/i)
+    const cls = (classMatch ? (classMatch[2] ?? classMatch[3] ?? classMatch[4] ?? "") : "").toLowerCase()
+
+    const allowed =
+      ALLOWED_TAGS.has(tag) &&
+      (!isClosing ? CLASS_RE.test(cls) : true) &&
+      (tag !== "span" || (isClosing ? true : cls === "end"))
+
+    if (!allowed) {
+      out += escapeHtml(full)
+      continue
+    }
+    out += isClosing ? `</${tag}>` : `<${tag} class="${cls}">`
   }
+  out += escapeHtml(html.slice(last))
+  return out
 }
 
-// Kelompokkan aturan berulang dalam satu kata berdasarkan rule key
-export function groupRules(rules: TajwidRule[]): { cls: string; count: number; spans: string[] }[] {
-  const map = new Map<string, { cls: string; count: number; spans: string[] }>()
-  for (const r of rules) {
-    const g = map.get(r.cls) ?? { cls: r.cls, count: 0, spans: [] }
-    g.count++
-    g.spans.push(r.span)
-    map.set(r.cls, g)
-  }
-  return [...map.values()]
+// Semua class tajwid unik yang muncul (tanpa "end" penanda nomor ayat)
+export function extractTajweedClasses(html: string): string[] {
+  const classes = [...html.matchAll(/<(?:tajweed|span)\s+class\s*=\s*["']?([a-z0-9_]+)/gi)].map((m) =>
+    (m[1] ?? "").toLowerCase(),
+  )
+  return [...new Set(classes)].filter((c) => c && c !== "end")
 }
 
-export function mapRuleResponse(json: unknown): RuleInfo | null {
-  const data = (json as { data?: { rule_key?: unknown; name?: unknown; description?: unknown } } | null)?.data
-  if (!data || typeof data !== "object") return null
-  const ruleKey = str(data.rule_key)
-  if (!ruleKey) return null
-  return { ruleKey, name: str(data.name, ruleKey), description: str(data.description) }
+// Kamus hukum tajwid Quran.com API → nama & penjelasan Bahasa Indonesia
+export const TAJWID_DICTIONARY: Record<string, TajwidRuleInfo> = {
+  ham_wasl: {
+    name: "Hamzah Wasal",
+    description: "Hamzah penghubung yang diucapkan saat memulai bacaan dan gugur bila disambung dengan kata sebelumnya.",
+  },
+  slnt: {
+    name: "Huruf Senyap (Silent)",
+    description: "Huruf yang tertulis tetapi tidak diucapkan saat membaca.",
+  },
+  laam_shamsiyah: {
+    name: "Alif Lam Syamsiyah",
+    description: "Lam pada kata sandang tidak diucapkan dan huruf sesudahnya dibaca bertasydid.",
+  },
+  laam_qamariyah: {
+    name: "Alif Lam Qamariyah",
+    description: "Lam pada kata sandang diucapkan jelas karena bertemu huruf qamariyah.",
+  },
+  madda_normal: {
+    name: "Mad Thabi'i (Mad Asli)",
+    description: "Pemanjangan suara alami selama 2 harakat tanpa sebab tambahan.",
+  },
+  madda_permissible: {
+    name: "Mad Jaiz Munfasil",
+    description: "Huruf mad di akhir kata bertemu hamzah di awal kata berikutnya; boleh dibaca 2, 4, atau 5 harakat.",
+  },
+  madda_necessary: {
+    name: "Mad Lazim",
+    description: "Huruf mad bertemu huruf bertasydid atau sukun asli; wajib dibaca 6 harakat.",
+  },
+  madda_obligatory: {
+    name: "Mad Wajib Muttasil",
+    description: "Huruf mad bertemu hamzah dalam satu kata; dibaca 4–5 harakat.",
+  },
+  madda_obligatory_mottasel: {
+    name: "Mad Wajib Muttasil",
+    description: "Huruf mad bertemu hamzah dalam satu kata; dibaca 4–5 harakat.",
+  },
+  madda_obligatory_monfasel: {
+    name: "Mad Wajib Munfasil",
+    description: "Huruf mad di akhir kata bertemu hamzah di awal kata berikutnya.",
+  },
+  madda_arid_lissukun: {
+    name: "Mad Arid Lissukun",
+    description: "Huruf mad di akhir kata/ayat saat waqaf; dibaca 2, 4, atau 6 harakat.",
+  },
+  madda_leen: {
+    name: "Mad Layyin",
+    description: "Pemanjangan wau/ya sukun setelah fathah, terutama saat waqaf; 2–6 harakat.",
+  },
+  qalqalah: {
+    name: "Qalqalah",
+    description: "Pantulan bunyi pada huruf qalqalah (ق ط ب ج د) ketika sukun atau waqaf.",
+  },
+  ikhafa: {
+    name: "Ikhfa Haqiqi",
+    description: "Nun sukun atau tanwin dibaca samar berdengung sebelum salah satu huruf ikhfa.",
+  },
+  ikhafa_shafawi: {
+    name: "Ikhfa Syafawi",
+    description: "Mim sukun dibaca samar berdengung sebelum huruf ba.",
+  },
+  idgham_ghunnah: {
+    name: "Idgham Bighunnah",
+    description: "Nun sukun atau tanwin melebur ke huruf ي ن م و disertai dengung.",
+  },
+  idgham_wo_ghunnah: {
+    name: "Idgham Bilaghunnah",
+    description: "Nun sukun atau tanwin melebur ke huruf ل ر tanpa dengung.",
+  },
+  idgham_shafawi: {
+    name: "Idgham Mimi (Syafawi)",
+    description: "Mim sukun melebur ke mim berikutnya disertai dengung.",
+  },
+  idgham_with_ghunnah: {
+    name: "Idgham Bighunnah",
+    description: "Dua huruf melebur disertai dengung.",
+  },
+  idgham_without_ghunnah: {
+    name: "Idgham Bilaghunnah",
+    description: "Dua huruf melebur tanpa dengung.",
+  },
+  idgham_mutajanisayn: {
+    name: "Idgham Mutajanisain",
+    description: "Dua huruf berbeda tetapi sama makhraj saling melebur.",
+  },
+  idgham_mutaqaribayn: {
+    name: "Idgham Mutagaribain",
+    description: "Dua huruf berdekatan makhraj dan sifatnya saling melebur.",
+  },
+  iqlab: {
+    name: "Iqlab",
+    description: "Nun sukun atau tanwin berubah bunyi menjadi mim berdengung karena bertemu huruf ba.",
+  },
+  ghunnah: {
+    name: "Ghunnah",
+    description: "Bunyi dengung di rongga hidung pada nun/mim bertasydid selama 2 harakat.",
+  },
+  meem_ghunnah: {
+    name: "Ghunnah Mim Tasydid",
+    description: "Dengung pada mim bertasydid selama 2 harakat.",
+  },
+  tafkheem: {
+    name: "Tafkhim (Tebal)",
+    description: "Huruf dibaca tebal sehingga mulut terasa penuh dengan resonansinya.",
+  },
+  tarqeeq: {
+    name: "Tarqiq (Tipis)",
+    description: "Huruf dibaca tipis dalam keadaan aslinya tanpa resonansi tebal.",
+  },
+}
+
+export function describeTajwidClass(cls: string): TajwidRuleInfo {
+  return TAJWID_DICTIONARY[cls] ?? { name: cls, description: "Belum ada penjelasan di kamus untuk hukum ini." }
 }

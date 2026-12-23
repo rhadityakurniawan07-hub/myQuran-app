@@ -1,5 +1,5 @@
 import { describe, it, expect } from 'vitest'
-import { parseReference, mapAyahResponse, groupRules, mapRuleResponse } from './tajwid'
+import { parseReference, sanitizeTajweedHtml, extractTajweedClasses, describeTajwidClass, TAJWID_DICTIONARY } from './tajwid'
 
 describe('parseReference', () => {
   it('normalizes surah:ayah input', () => {
@@ -17,84 +17,55 @@ describe('parseReference', () => {
   })
 })
 
-describe('mapAyahResponse', () => {
-  const sample = {
-    code: 200,
-    status: 'OK',
-    data: {
-      surah_number: 1,
-      ayah_number: 1,
-      words: [
-        {
-          position: 1,
-          text: 'بِسۡمِ',
-          location: '1:1:1',
-          tajweed: { text: 'بِسۡمِ', rules: [] },
-        },
-        {
-          position: 2,
-          text: 'ٱللَّهِ',
-          location: '1:1:2',
-          tajweed: {
-            text: 'ٱللَّهِ',
-            rules: [
-              { cls: 'ham_wasl_silent', len: 1, span: 'ٱ', offset: 1 },
-              { cls: 'tarqeeq', len: 1, span: 'ل', offset: 5 },
-            ],
-          },
-        },
-      ],
-    },
-  }
-
-  it('maps words and rules', () => {
-    const result = mapAyahResponse(sample)
-    expect(result.surahNumber).toBe(1)
-    expect(result.ayahNumber).toBe(1)
-    expect(result.words).toHaveLength(2)
-    expect(result.words[1]).toMatchObject({
-      position: 2,
-      text: 'ٱللَّهِ',
-      location: '1:1:2',
-      rules: [
-        { cls: 'ham_wasl_silent', len: 1, span: 'ٱ', offset: 1 },
-        { cls: 'tarqeeq', len: 1, span: 'ل', offset: 5 },
-      ],
-    })
+describe('sanitizeTajweedHtml', () => {
+  it('keeps tajweed tags and normalizes unquoted classes', () => {
+    expect(sanitizeTajweedHtml('عَ<tajweed class=ghunnah>مّ</tajweed>َ')).toBe(
+      'عَ<tajweed class="ghunnah">مّ</tajweed>َ',
+    )
   })
 
-  it('returns safe defaults for malformed payloads', () => {
-    expect(mapAyahResponse(null)).toEqual({ surahNumber: 0, ayahNumber: 0, words: [] })
-    expect(mapAyahResponse({ data: { words: 'bukan array' } }).words).toEqual([])
+  it('keeps the end span for the ayah number', () => {
+    expect(sanitizeTajweedHtml('نَ <span class=end>١</span>')).toBe('نَ <span class="end">١</span>')
+  })
+
+  it('escapes disallowed tags and strips dangerous attributes', () => {
+    const input = '<script>alert(1)</script><tajweed class="ghunnah" onclick="x()">a</tajweed>'
+    expect(sanitizeTajweedHtml(input)).toBe('&lt;script&gt;alert(1)&lt;/script&gt;<tajweed class="ghunnah">a</tajweed>')
+  })
+
+  it('rejects invalid class values and non-end spans', () => {
+    expect(sanitizeTajweedHtml('<tajweed class="evil onclick">x</tajweed>')).toBe(
+      '&lt;tajweed class=&quot;evil onclick&quot;&gt;x</tajweed>',
+    )
+    expect(sanitizeTajweedHtml('<span class="other">x</span>')).toBe('&lt;span class=&quot;other&quot;&gt;x</span>')
+  })
+
+  it('leaves plain text untouched', () => {
+    expect(sanitizeTajweedHtml('بِسۡمِ ٱللَّهِ')).toBe('بِسۡمِ ٱللَّهِ')
   })
 })
 
-describe('groupRules', () => {
-  it('groups repeated rules and counts them', () => {
-    const grouped = groupRules([
-      { cls: 'madd_normal', len: 1, span: 'ا', offset: 1 },
-      { cls: 'tafkheem', len: 1, span: 'ر', offset: 3 },
-      { cls: 'madd_normal', len: 1, span: 'ٰ', offset: 5 },
-    ])
-    expect(grouped).toHaveLength(2)
-    expect(grouped[0]).toEqual({ cls: 'madd_normal', count: 2, spans: ['ا', 'ٰ'] })
-    expect(grouped[1]).toEqual({ cls: 'tafkheem', count: 1, spans: ['ر'] })
+describe('extractTajweedClasses', () => {
+  it('returns unique classes without the end marker', () => {
+    const html =
+      '<tajweed class=ghunnah>مّ</tajweed><tajweed class="madda_obligatory">ا</tajweed><tajweed class=ghunnah>ن</tajweed> <span class=end>١</span>'
+    expect(extractTajweedClasses(html)).toEqual(['ghunnah', 'madda_obligatory'])
+  })
+
+  it('returns an empty list when there are no tajweed tags', () => {
+    expect(extractTajweedClasses('نَصٌّ')).toEqual([])
   })
 })
 
-describe('mapRuleResponse', () => {
-  it('maps a rule payload', () => {
-    expect(
-      mapRuleResponse({
-        code: 200,
-        status: 'OK',
-        data: { rule_key: 'noon_ghunnah', name: 'Ghunnah Nun Tasydid', description: 'Dengung 2 harakat.' },
-      }),
-    ).toEqual({ ruleKey: 'noon_ghunnah', name: 'Ghunnah Nun Tasydid', description: 'Dengung 2 harakat.' })
+describe('describeTajwidClass', () => {
+  it('returns Indonesian name and description from the dictionary', () => {
+    expect(describeTajwidClass('ghunnah')).toEqual(TAJWID_DICTIONARY.ghunnah)
+    expect(describeTajwidClass('ghunnah').name).toBe('Ghunnah')
   })
 
-  it('returns null when no rule data', () => {
-    expect(mapRuleResponse(null)).toBeNull()
-    expect(mapRuleResponse({ code: 404, status: 'Error', data: "Tajweed rule 'x' not found" })).toBeNull()
+  it('falls back for unknown classes', () => {
+    const info = describeTajwidClass('rule_baru')
+    expect(info.name).toBe('rule_baru')
+    expect(info.description).toContain('Belum ada penjelasan')
   })
 })
