@@ -112,6 +112,32 @@ function DoaIcon({ className }: { className?: string }) {
   )
 }
 
+function TajwidIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 64 64"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.5}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+    >
+      {/* Lembar mushaf */}
+      <rect x="20" y="12" width="24" height="40" rx="4" />
+      {/* Harakat di atas baris pertama */}
+      <circle cx="28" cy="21" r="1" />
+      <circle cx="33" cy="21" r="1" />
+      <circle cx="38" cy="21" r="1" />
+      {/* Baris tulisan */}
+      <path d="M26 27h12" />
+      <path d="M26 35h12" />
+      <path d="M26 43h8" />
+    </svg>
+  )
+}
+
 export default function Page() {
   return (
     <main className="min-h-screen bg-[#fdfbf7] text-gray-900 dark:bg-slate-950 dark:text-slate-100 flex flex-col items-center justify-center px-6">
@@ -143,6 +169,13 @@ export default function Page() {
             <DoaIcon className="w-14 h-14 sm:w-16 sm:h-16" />
           </span>
           <span className="font-semibold text-base sm:text-lg">Doa</span>
+        </Link>
+
+        <Link href="/tajwid" className="group flex flex-col items-center gap-4" aria-label="Buka Hukum Tajwid">
+          <span className="w-28 h-28 sm:w-36 sm:h-36 rounded-full border border-emerald-300 dark:border-emerald-700/60 flex items-center justify-center text-emerald-700 dark:text-emerald-300 bg-white/60 dark:bg-slate-900/40 backdrop-blur-sm shadow-sm transition-all duration-200 group-hover:bg-emerald-50 dark:group-hover:bg-emerald-900/20 group-hover:-translate-y-1 group-active:scale-95">
+            <TajwidIcon className="w-14 h-14 sm:w-16 sm:h-16" />
+          </span>
+          <span className="font-semibold text-base sm:text-lg">Hukum Tajwid</span>
         </Link>
       </div>
     </main>
