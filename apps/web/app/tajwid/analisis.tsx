@@ -12,7 +12,13 @@ import {
   type RuleInfo,
 } from "@/lib/tajwid"
 
-const QUICK_AYAT = ["1:1", "2:255", "78:1", "2:18", "36:1"]
+const QUICK_AYAT = [
+  { ref: "1:1", label: "Al-Fatihah 1" },
+  { ref: "2:255", label: "Ayat Kursi" },
+  { ref: "78:1", label: "An-Naba' 1" },
+  { ref: "2:18", label: "Al-Baqarah 18" },
+  { ref: "36:1", label: "Yasin 1" },
+]
 
 const arabFont = "'Amiri', 'Scheherazade New', 'Noto Naskh Arabic', 'Traditional Arabic', serif"
 
@@ -107,19 +113,20 @@ export default function AnalisisTajwid() {
           </button>
         </div>
         <div className="flex flex-wrap gap-2 mt-3">
-          {QUICK_AYAT.map((r) => {
-            const active = r === reference && ayat !== null
+          {QUICK_AYAT.map((item) => {
+            const active = item.ref === reference && ayat !== null
             return (
               <button
-                key={r}
-                onClick={() => void runSearch(r)}
+                key={item.ref}
+                onClick={() => void runSearch(item.ref)}
+                title={item.ref}
                 className={`px-3 py-1.5 rounded-full text-xs font-medium transition-all ${
                   active
                     ? "bg-emerald-600 text-white shadow-sm"
                     : "bg-emerald-50 dark:bg-emerald-900/20 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900/30"
                 }`}
               >
-                {r}
+                {item.label}
               </button>
             )
           })}
