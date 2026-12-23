@@ -3,11 +3,17 @@
 import { useCallback, useEffect, useMemo, useState } from "react"
 import Link from "next/link"
 import { ChevronLeft, Search, Loader2 } from "lucide-react"
-import { describeTajwidClass, extractTajweedClasses, parseReference, sanitizeTajweedHtml } from "@/lib/tajwid"
+import {
+  describeTajwidClass,
+  extractTajweedClasses,
+  extractTajweedExamples,
+  parseReference,
+  sanitizeTajweedHtml,
+} from "@/lib/tajwid"
 
 const QUICK_AYAT = ["1:1", "2:255", "78:1", "2:18", "36:1"]
 
-const arabFont = "'Amiri', 'Scheherazade New', serif"
+const arabFont = "'Amiri', 'Scheherazade New', 'Noto Naskh Arabic', 'Traditional Arabic', serif"
 
 export default function TajwidPage() {
   const [reference, setReference] = useState("1:1")
@@ -15,6 +21,8 @@ export default function TajwidPage() {
   const [text, setText] = useState<string | null>(null)
   const [loading, setLoading] = useState(false)
   const [error, setError] = useState<string | null>(null)
+  const [hoverRule, setHoverRule] = useState<string | null>(null)
+  const [pinnedRule, setPinnedRule] = useState<string | null>(null)
 
   const runSearch = useCallback(async (refInput: string) => {
     const ref = parseReference(refInput)
@@ -27,6 +35,8 @@ export default function TajwidPage() {
     setError(null)
     setVerseKey(null)
     setText(null)
+    setHoverRule(null)
+    setPinnedRule(null)
     try {
       const res = await fetch(`/api/tajwid/ayah/${ref}`)
       const json = await res.json()
@@ -49,46 +59,68 @@ export default function TajwidPage() {
 
   const sanitized = useMemo(() => (text ? sanitizeTajweedHtml(text) : ""), [text])
   const rules = useMemo(() => (text ? extractTajweedClasses(text) : []), [text])
+  const examples = useMemo(() => (text ? extractTajweedExamples(text) : {}), [text])
+
+  const activeRule = hoverRule ?? pinnedRule
 
   return (
     <main className="min-h-screen bg-[#fcfbf7] text-gray-900 dark:bg-slate-950 dark:text-slate-100">
       <style>
         {`
-          .tajweed-text tajweed { font-family: inherit; }
-          .tajweed-text tajweed.ham_wasl { color: #94a3b8; }
-          .tajweed-text tajweed.slnt { color: #64748b; }
-          .tajweed-text tajweed.laam_shamsiyah { color: #f472b6; }
-          .tajweed-text tajweed.laam_qamariyah { color: #c084fc; }
-          .tajweed-text tajweed.madda_normal { color: #38bdf8; }
-          .tajweed-text tajweed.madda_permissible { color: #818cf8; }
-          .tajweed-text tajweed.madda_necessary { color: #a78bfa; }
-          .tajweed-text tajweed.madda_obligatory { color: #e879f9; }
-          .tajweed-text tajweed.madda_obligatory_mottasel { color: #e879f9; }
-          .tajweed-text tajweed.madda_obligatory_monfasel { color: #c084fc; }
-          .tajweed-text tajweed.madda_arid_lissukun { color: #2dd4bf; }
-          .tajweed-text tajweed.madda_leen { color: #5eead4; }
-          .tajweed-text tajweed.qalaqah { color: #f87171; }
-          .tajweed-text tajweed.ikhafa { color: #fb923c; }
-          .tajweed-text tajweed.ikhafa_shafawi { color: #fbbf24; }
-          .tajweed-text tajweed.idgham_ghunnah { color: #4ade80; }
-          .tajweed-text tajweed.idgham_wo_ghunnah { color: #2dd4bf; }
-          .tajweed-text tajweed.idgham_shafawi { color: #34d399; }
-          .tajweed-text tajweed.idgham_with_ghunnah { color: #4ade80; }
-          .tajweed-text tajweed.idgham_without_ghunnah { color: #2dd4bf; }
-          .tajweed-text tajweed.idgham_mutajanisayn { color: #a3e635; }
-          .tajweed-text tajweed.idgham_mutaqaribayn { color: #86efac; }
-          .tajweed-text tajweed.iqlab { color: #22d3ee; }
-          .tajweed-text tajweed.ghunnah { color: #facc15; }
-          .tajweed-text tajweed.meem_ghunnah { color: #fde047; }
-          .tajweed-text tajweed.tafkheem { color: #f97316; }
-          .tajweed-text tajweed.tarqeeq { color: #67e8f9; }
+          .tajweed-text {
+            overflow-wrap: anywhere;
+          }
+          .tajweed-text tajweed {
+            font-family: inherit;
+            border-radius: 4px;
+            transition: opacity 0.2s ease, outline-color 0.2s ease, background-color 0.2s ease;
+          }
+          .tajweed-text tajweed.ham_wasl { color: #a5b4fc; }
+          .tajweed-text tajweed.slnt { color: #cbd5e1; }
+          .tajweed-text tajweed.laam_shamsiyah { color: #f9a8d4; }
+          .tajweed-text tajweed.laam_qamariyah { color: #d8b4fe; }
+          .tajweed-text tajweed.madda_normal { color: #7dd3fc; }
+          .tajweed-text tajweed.madda_permissible { color: #93c5fd; }
+          .tajweed-text tajweed.madda_necessary { color: #c4b5fd; }
+          .tajweed-text tajweed.madda_obligatory { color: #f0abfc; }
+          .tajweed-text tajweed.madda_obligatory_mottasel { color: #f0abfc; }
+          .tajweed-text tajweed.madda_obligatory_monfasel { color: #d8b4fe; }
+          .tajweed-text tajweed.madda_arid_lissukun { color: #5eead4; }
+          .tajweed-text tajweed.madda_leen { color: #99f6e4; }
+          .tajweed-text tajweed.qalaqah { color: #fca5a5; }
+          .tajweed-text tajweed.ikhafa { color: #fdba74; }
+          .tajweed-text tajweed.ikhafa_shafawi { color: #fcd34d; }
+          .tajweed-text tajweed.idgham_ghunnah { color: #86efac; }
+          .tajweed-text tajweed.idgham_wo_ghunnah { color: #5eead4; }
+          .tajweed-text tajweed.idgham_shafawi { color: #6ee7b7; }
+          .tajweed-text tajweed.idgham_with_ghunnah { color: #86efac; }
+          .tajweed-text tajweed.idgham_without_ghunnah { color: #5eead4; }
+          .tajweed-text tajweed.idgham_mutajanisayn { color: #bef264; }
+          .tajweed-text tajweed.idgham_mutaqaribayn { color: #a7f3d0; }
+          .tajweed-text tajweed.iqlab { color: #67e8f9; }
+          .tajweed-text tajweed.ghunnah { color: #fde047; }
+          .tajweed-text tajweed.meem_ghunnah { color: #facc15; }
+          .tajweed-text tajweed.tafkheem { color: #fb923c; }
+          .tajweed-text tajweed.tarqeeq { color: #a5f3fc; }
           .tajweed-text span.end {
             color: #fbbf24;
-            font-size: 0.75em;
+            font-size: 0.7em;
             border: 1px solid rgba(251, 191, 36, 0.4);
             border-radius: 9999px;
-            padding: 0 0.35em;
-            margin: 0 0.25em;
+            padding: 0 0.4em;
+            margin: 0 0.3em;
+            white-space: nowrap;
+          }
+          .tajweed-text.dim-others tajweed { opacity: 0.25; }
+          ${
+            activeRule
+              ? `.tajweed-text.dim-others tajweed.${activeRule} {
+                  opacity: 1;
+                  outline: 2px solid currentColor;
+                  outline-offset: 2px;
+                  background-color: rgba(255, 255, 255, 0.1);
+                }`
+              : ""
           }
         `}
       </style>
@@ -124,27 +156,34 @@ export default function TajwidPage() {
                 if (e.key === "Enter") void runSearch(reference)
               }}
               placeholder="Contoh: 1:1 atau 2:255"
-              className="flex-1 px-4 py-2.5 rounded-xl bg-gray-50 dark:bg-slate-900 border border-gray-200 dark:border-slate-700 text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-400 transition-all"
+              className="flex-1 h-11 px-4 rounded-xl bg-gray-50 dark:bg-slate-900 border border-gray-200 dark:border-slate-700 text-sm text-gray-900 dark:text-white focus:outline-none focus:ring-2 focus:ring-emerald-400 focus:border-emerald-400 transition-all"
             />
             <button
               onClick={() => void runSearch(reference)}
               disabled={loading}
-              className="flex items-center justify-center gap-2 px-5 py-2.5 rounded-xl bg-emerald-600 text-white text-sm font-medium hover:bg-emerald-500 transition-all active:scale-95 disabled:opacity-60"
+              className="flex items-center justify-center gap-2 h-11 px-5 rounded-xl bg-emerald-600 text-white text-sm font-medium hover:bg-emerald-500 focus:outline-none focus:ring-2 focus:ring-emerald-400 focus:ring-offset-2 focus:ring-offset-white dark:focus:ring-offset-slate-800 transition-all active:scale-95 disabled:opacity-60"
             >
               {loading ? <Loader2 className="w-4 h-4 animate-spin" /> : <Search className="w-4 h-4" />}
               Cari Ayat
             </button>
           </div>
           <div className="flex flex-wrap gap-2 mt-3">
-            {QUICK_AYAT.map((r) => (
-              <button
-                key={r}
-                onClick={() => void runSearch(r)}
-                className="px-3 py-1.5 rounded-full bg-emerald-50 dark:bg-emerald-900/20 text-emerald-700 dark:text-emerald-300 text-xs font-medium hover:bg-emerald-100 dark:hover:bg-emerald-900/30 transition-all"
-              >
-                {r}
-              </button>
-            ))}
+            {QUICK_AYAT.map((r) => {
+              const active = r === verseKey
+              return (
+                <button
+                  key={r}
+                  onClick={() => void runSearch(r)}
+                  className={`px-3 py-1.5 rounded-full text-xs font-medium transition-all ${
+                    active
+                      ? "bg-emerald-600 text-white shadow-sm"
+                      : "bg-emerald-50 dark:bg-emerald-900/20 text-emerald-700 dark:text-emerald-300 hover:bg-emerald-100 dark:hover:bg-emerald-900/30"
+                  }`}
+                >
+                  {r}
+                </button>
+              )
+            })}
           </div>
         </div>
 
@@ -171,34 +210,64 @@ export default function TajwidPage() {
         {/* Hasil */}
         {!loading && verseKey && text && (
           <div>
-            <div className="bg-[#1b3d28] text-white rounded-[24px] p-6 sm:p-8 shadow-lg mb-4">
-              <p className="text-[11px] uppercase tracking-[0.2em] font-semibold text-emerald-100/60 mb-3">
-                Ayat {verseKey}
-              </p>
+            <div className="bg-slate-800/80 border border-teal-500/30 rounded-[24px] p-6 sm:p-8 shadow-lg mb-4">
+              <div className="flex items-center justify-between gap-3 mb-4">
+                <span className="px-3 py-1 rounded-full bg-teal-500/10 border border-teal-500/30 text-teal-300 text-xs font-semibold tracking-wide">
+                  Ayat {verseKey}
+                </span>
+                <span className="text-[11px] text-slate-400">Quran.com API v4</span>
+              </div>
               <p
                 dir="rtl"
-                className="tajweed-text text-right text-3xl sm:text-4xl leading-[2.4]"
+                className={`tajweed-text text-right text-3xl sm:text-4xl leading-[2.6] text-slate-100 break-words ${activeRule ? "dim-others" : ""}`}
                 style={{ fontFamily: arabFont }}
                 dangerouslySetInnerHTML={{ __html: sanitized }}
               />
             </div>
 
             <div className="bg-white dark:bg-slate-800 rounded-2xl border border-emerald-100 dark:border-emerald-900/20 p-5 shadow-sm">
-              <h2 className="font-bold mb-3">Hukum Tajwid pada Ayat Ini ({rules.length})</h2>
+              <h2 className="font-bold mb-1">Hukum Tajwid pada Ayat Ini ({rules.length})</h2>
+              <p className="text-xs text-gray-500 dark:text-slate-400 mb-4">
+                Arahkan kursor atau klik kartu hukum untuk menyorot bagian terkait pada ayat.
+              </p>
               {rules.length === 0 ? (
-                <p className="text-sm text-gray-500 dark:text-slate-400">Tidak ada hukum tajwid khusus yang ditandai pada ayat ini.</p>
+                <p className="text-sm text-gray-500 dark:text-slate-400">
+                  Tidak ada hukum tajwid khusus yang ditandai pada ayat ini.
+                </p>
               ) : (
-                <ul className="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                <ul className="grid grid-cols-1 md:grid-cols-2 gap-3">
                   {rules.map((cls) => {
                     const info = describeTajwidClass(cls)
+                    const example = examples[cls]
+                    const active = activeRule === cls
+                    const pinned = pinnedRule === cls
                     return (
                       <li
                         key={cls}
-                        className="p-3 rounded-xl bg-emerald-50 dark:bg-emerald-900/20 border border-emerald-100 dark:border-emerald-900/30"
+                        onMouseEnter={() => setHoverRule(cls)}
+                        onMouseLeave={() => setHoverRule(null)}
+                        onClick={() => setPinnedRule((p) => (p === cls ? null : cls))}
+                        className={`h-full p-4 rounded-xl border cursor-pointer transition-all ${
+                          active
+                            ? "bg-teal-500/15 border-teal-400/60 ring-1 ring-teal-400/40"
+                            : "bg-slate-800/60 border-slate-700 hover:border-teal-500/40 hover:bg-slate-800"
+                        }`}
                       >
-                        <p className="text-sm font-bold text-emerald-800 dark:text-emerald-300">{info.name}</p>
-                        <p className="text-[11px] text-emerald-700/70 dark:text-emerald-400/70 mb-1">{cls}</p>
-                        <p className="text-sm text-gray-700 dark:text-slate-300">{info.description}</p>
+                        <div className="flex items-center justify-between gap-2 mb-1">
+                          <p className="text-sm font-bold text-slate-100">{info.name}</p>
+                          <code className="px-2 py-0.5 rounded-full text-[10px] bg-slate-700/80 text-teal-300 whitespace-nowrap">
+                            {cls}
+                          </code>
+                        </div>
+                        <p className="text-sm text-slate-300 leading-relaxed">{info.description}</p>
+                        {example && (
+                          <p dir="rtl" className="mt-2 text-right text-2xl text-slate-100" style={{ fontFamily: arabFont }}>
+                            {example}
+                          </p>
+                        )}
+                        {pinned && (
+                          <p className="mt-2 text-[10px] uppercase tracking-widest text-teal-300">Disorot</p>
+                        )}
                       </li>
                     )
                   })}

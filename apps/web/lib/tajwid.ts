@@ -54,6 +54,18 @@ export function extractTajweedClasses(html: string): string[] {
   return [...new Set(classes)].filter((c) => c && c !== "end")
 }
 
+// Contoh potongan teks Arab pertama untuk setiap class (untuk legenda)
+export function extractTajweedExamples(html: string): Record<string, string> {
+  const examples: Record<string, string> = {}
+  const re = /<tajweed\s+class\s*=\s*["']?([a-z0-9_]+)["']?\s*>([\s\S]*?)<\/tajweed>/gi
+  for (const m of html.matchAll(re)) {
+    const cls = (m[1] ?? "").toLowerCase()
+    const inner = (m[2] ?? "").replace(/<[^>]*>/g, "").trim()
+    if (cls && inner && !examples[cls]) examples[cls] = inner
+  }
+  return examples
+}
+
 // Kamus hukum tajwid Quran.com API → nama & penjelasan Bahasa Indonesia
 export const TAJWID_DICTIONARY: Record<string, TajwidRuleInfo> = {
   ham_wasl: {

@@ -1,5 +1,12 @@
 import { describe, it, expect } from 'vitest'
-import { parseReference, sanitizeTajweedHtml, extractTajweedClasses, describeTajwidClass, TAJWID_DICTIONARY } from './tajwid'
+import {
+  parseReference,
+  sanitizeTajweedHtml,
+  extractTajweedClasses,
+  extractTajweedExamples,
+  describeTajwidClass,
+  TAJWID_DICTIONARY,
+} from './tajwid'
 
 describe('parseReference', () => {
   it('normalizes surah:ayah input', () => {
@@ -54,6 +61,18 @@ describe('extractTajweedClasses', () => {
 
   it('returns an empty list when there are no tajweed tags', () => {
     expect(extractTajweedClasses('نَصٌّ')).toEqual([])
+  })
+})
+
+describe('extractTajweedExamples', () => {
+  it('keeps the first inner text per class', () => {
+    const html =
+      '<tajweed class=ghunnah>مّ</tajweed>َ <tajweed class="ghunnah">نّ</tajweed><tajweed class=madda_obligatory>َا</tajweed>'
+    expect(extractTajweedExamples(html)).toEqual({ ghunnah: 'مّ', madda_obligatory: 'َا' })
+  })
+
+  it('returns an empty object when there are no tajweed tags', () => {
+    expect(extractTajweedExamples('نَصٌّ')).toEqual({})
   })
 })
 
