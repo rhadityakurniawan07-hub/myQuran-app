@@ -1,10 +1,10 @@
 import { describe, it, expect } from 'vitest'
 import {
   parseReference,
-  sanitizeTajweedHtml,
-  extractTajweedClasses,
-  extractTajweedExamples,
-  describeTajwidClass,
+  mapAyahResponse,
+  groupRules,
+  mapRulesResponse,
+  describeRule,
   TAJWID_DICTIONARY,
 } from './tajwid'
 
@@ -24,68 +24,94 @@ describe('parseReference', () => {
   })
 })
 
-describe('sanitizeTajweedHtml', () => {
-  it('keeps tajweed tags and normalizes unquoted classes', () => {
-    expect(sanitizeTajweedHtml('عَ<tajweed class=ghunnah>مّ</tajweed>َ')).toBe(
-      'عَ<tajweed class="ghunnah">مّ</tajweed>َ',
-    )
+describe('mapAyahResponse', () => {
+  const sample = {
+    code: 200,
+    status: 'OK',
+    data: {
+      surah_number: 1,
+      ayah_number: 1,
+      words: [
+        { position: 1, text: 'بِسۡمِ', location: '1:1:1', tajweed: { text: 'بِسۡمِ', rules: [] } },
+        {
+          position: 2,
+          text: 'ٱللَّهِ',
+          location: '1:1:2',
+          tajweed: {
+            text: 'ٱللَّهِ',
+            rules: [
+              { cls: 'ham_wasl_silent', len: 1, span: 'ٱ', offset: 1 },
+              { cls: 'tarqeeq', len: 1, span: 'ل', offset: 5 },
+            ],
+          },
+        },
+      ],
+    },
+  }
+
+  it('maps words and rules', () => {
+    const result = mapAyahResponse(sample)
+    expect(result.surahNumber).toBe(1)
+    expect(result.ayahNumber).toBe(1)
+    expect(result.words).toHaveLength(2)
+    expect(result.words[1]).toMatchObject({
+      position: 2,
+      text: 'ٱللَّهِ',
+      location: '1:1:2',
+      rules: [
+        { cls: 'ham_wasl_silent', len: 1, span: 'ٱ', offset: 1 },
+        { cls: 'tarqeeq', len: 1, span: 'ل', offset: 5 },
+      ],
+    })
   })
 
-  it('keeps the end span for the ayah number', () => {
-    expect(sanitizeTajweedHtml('نَ <span class=end>١</span>')).toBe('نَ <span class="end">١</span>')
-  })
-
-  it('escapes disallowed tags and strips dangerous attributes', () => {
-    const input = '<script>alert(1)</script><tajweed class="ghunnah" onclick="x()">a</tajweed>'
-    expect(sanitizeTajweedHtml(input)).toBe('&lt;script&gt;alert(1)&lt;/script&gt;<tajweed class="ghunnah">a</tajweed>')
-  })
-
-  it('rejects invalid class values and non-end spans', () => {
-    expect(sanitizeTajweedHtml('<tajweed class="evil onclick">x</tajweed>')).toBe(
-      '&lt;tajweed class=&quot;evil onclick&quot;&gt;x</tajweed>',
-    )
-    expect(sanitizeTajweedHtml('<span class="other">x</span>')).toBe('&lt;span class=&quot;other&quot;&gt;x</span>')
-  })
-
-  it('leaves plain text untouched', () => {
-    expect(sanitizeTajweedHtml('بِسۡمِ ٱللَّهِ')).toBe('بِسۡمِ ٱللَّهِ')
-  })
-})
-
-describe('extractTajweedClasses', () => {
-  it('returns unique classes without the end marker', () => {
-    const html =
-      '<tajweed class=ghunnah>مّ</tajweed><tajweed class="madda_obligatory">ا</tajweed><tajweed class=ghunnah>ن</tajweed> <span class=end>١</span>'
-    expect(extractTajweedClasses(html)).toEqual(['ghunnah', 'madda_obligatory'])
-  })
-
-  it('returns an empty list when there are no tajweed tags', () => {
-    expect(extractTajweedClasses('نَصٌّ')).toEqual([])
-  })
-})
-
-describe('extractTajweedExamples', () => {
-  it('keeps the first inner text per class', () => {
-    const html =
-      '<tajweed class=ghunnah>مّ</tajweed>َ <tajweed class="ghunnah">نّ</tajweed><tajweed class=madda_obligatory>َا</tajweed>'
-    expect(extractTajweedExamples(html)).toEqual({ ghunnah: 'مّ', madda_obligatory: 'َا' })
-  })
-
-  it('returns an empty object when there are no tajweed tags', () => {
-    expect(extractTajweedExamples('نَصٌّ')).toEqual({})
+  it('returns safe defaults for malformed payloads', () => {
+    expect(mapAyahResponse(null)).toEqual({ surahNumber: 0, ayahNumber: 0, words: [] })
+    expect(mapAyahResponse({ data: { words: 'bukan array' } }).words).toEqual([])
   })
 })
 
-describe('describeTajwidClass', () => {
-  it('returns Indonesian name and description from the dictionary', () => {
-    expect(describeTajwidClass('ghunnah')).toEqual(TAJWID_DICTIONARY.ghunnah)
-    expect(describeTajwidClass('ghunnah').name).toBe('Ghunnah')
-    expect(describeTajwidClass('qalaqah').name).toBe('Qalqalah')
+describe('groupRules', () => {
+  it('groups repeated rules and counts them', () => {
+    const grouped = groupRules([
+      { cls: 'madda_normal', len: 1, span: 'ا', offset: 1 },
+      { cls: 'tafkheem', len: 1, span: 'ر', offset: 3 },
+      { cls: 'madda_normal', len: 1, span: 'ٰ', offset: 5 },
+    ])
+    expect(grouped).toHaveLength(2)
+    expect(grouped[0]).toEqual({ cls: 'madda_normal', count: 2, spans: ['ا', 'ٰ'] })
+    expect(grouped[1]).toEqual({ cls: 'tafkheem', count: 1, spans: ['ر'] })
+  })
+})
+
+describe('mapRulesResponse', () => {
+  it('maps rule_key to Indonesian name and description', () => {
+    const result = mapRulesResponse({
+      code: 200,
+      status: 'OK',
+      data: [
+        { rule_key: 'noon_ghunnah', name: 'Ghunnah Nun Tasydid', description: 'Dengung 2 harakat.' },
+        { rule_key: 'meem_ghunnah', name: 'Ghunnah Mim Tasydid', description: 'Dengung pada mim.' },
+      ],
+    })
+    expect(Object.keys(result)).toEqual(['noon_ghunnah', 'meem_ghunnah'])
+    expect(result.noon_ghunnah).toEqual({ name: 'Ghunnah Nun Tasydid', description: 'Dengung 2 harakat.' })
   })
 
-  it('falls back for unknown classes', () => {
-    const info = describeTajwidClass('rule_baru')
-    expect(info.name).toBe('rule_baru')
-    expect(info.description).toContain('Belum ada penjelasan')
+  it('returns an empty object for malformed payloads', () => {
+    expect(mapRulesResponse(null)).toEqual({})
+    expect(mapRulesResponse({ data: 'bukan array' })).toEqual({})
+  })
+})
+
+describe('describeRule', () => {
+  it('prefers names from the API over the local dictionary', () => {
+    const fromApi = { ghunnah: { name: 'Dari API', description: 'Penjelasan API' } }
+    expect(describeRule('ghunnah', fromApi)).toEqual({ name: 'Dari API', description: 'Penjelasan API' })
+  })
+
+  it('falls back to the local dictionary and then to a generic entry', () => {
+    expect(describeRule('ghunnah', {})).toEqual(TAJWID_DICTIONARY.ghunnah)
+    expect(describeRule('rule_tak_dikenal', {}).name).toBe('rule_tak_dikenal')
   })
 })

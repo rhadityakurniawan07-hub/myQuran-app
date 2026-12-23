@@ -1,4 +1,10 @@
-export type TajwidRuleInfo = { name: string; description: string }
+export type TajwidRule = { cls: string; len: number; span: string; offset: number }
+
+export type TajwidWord = { position: number; text: string; location: string; rules: TajwidRule[] }
+
+export type AyahTajwid = { surahNumber: number; ayahNumber: number; words: TajwidWord[] }
+
+export type RuleInfo = { name: string; description: string }
 
 // Normalisasi input "1:1" / " 2 : 255 " → "1:1" / "2:255"; null bila format salah
 export function parseReference(input: string): string | null {
@@ -10,67 +16,73 @@ export function parseReference(input: string): string | null {
   return `${surah}:${ayah}`
 }
 
-const CLASS_RE = /^[a-z0-9_]+$/i
-const ALLOWED_TAGS = new Set(["tajweed", "span"])
+const str = (v: unknown, fallback = "") => (typeof v === "string" ? v : fallback)
 
-const escapeHtml = (s: string) =>
-  s.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;")
+// API eksternal (qurani.ai) — validasi ringan di trust boundary
+export function mapAyahResponse(json: unknown): AyahTajwid {
+  const data = (json as { data?: { surah_number?: unknown; ayah_number?: unknown; words?: unknown } } | null)?.data
+  const words = Array.isArray(data?.words) ? (data.words as Record<string, any>[]) : []
 
-// Sanitasi HTML tajwid dari Quran.com: hanya izinkan <tajweed class="..."> dan <span class="end">
-export function sanitizeTajweedHtml(html: string): string {
-  const tagRe = /<\/?([a-z]+)([^>]*)>/gi
-  let out = ""
-  let last = 0
-  let m: RegExpExecArray | null
-  while ((m = tagRe.exec(html))) {
-    out += escapeHtml(html.slice(last, m.index))
-    last = tagRe.lastIndex
-    const full = m[0]
-    const tag = (m[1] ?? "").toLowerCase()
-    const isClosing = full.startsWith("</")
-    const classMatch = (m[2] ?? "").match(/class\s*=\s*("([^"]*)"|'([^']*)'|([^\s>]+))/i)
-    const cls = (classMatch ? (classMatch[2] ?? classMatch[3] ?? classMatch[4] ?? "") : "").toLowerCase()
-
-    const allowed =
-      ALLOWED_TAGS.has(tag) &&
-      (!isClosing ? CLASS_RE.test(cls) : true) &&
-      (tag !== "span" || (isClosing ? true : cls === "end"))
-
-    if (!allowed) {
-      out += escapeHtml(full)
-      continue
-    }
-    out += isClosing ? `</${tag}>` : `<${tag} class="${cls}">`
+  return {
+    surahNumber: typeof data?.surah_number === "number" ? data.surah_number : 0,
+    ayahNumber: typeof data?.ayah_number === "number" ? data.ayah_number : 0,
+    words: words.map((w) => ({
+      position: typeof w?.position === "number" ? w.position : 0,
+      text: str(w?.text),
+      location: str(w?.location),
+      rules: Array.isArray(w?.tajweed?.rules)
+        ? w.tajweed.rules.map((r: Record<string, any>) => ({
+            cls: str(r?.cls),
+            len: typeof r?.len === "number" ? r.len : 1,
+            span: str(r?.span),
+            offset: typeof r?.offset === "number" ? r.offset : 0,
+          }))
+        : [],
+    })),
   }
-  out += escapeHtml(html.slice(last))
+}
+
+// Kelompokkan aturan berulang dalam satu kata berdasarkan rule key
+export function groupRules(rules: TajwidRule[]): { cls: string; count: number; spans: string[] }[] {
+  const map = new Map<string, { cls: string; count: number; spans: string[] }>()
+  for (const r of rules) {
+    const g = map.get(r.cls) ?? { cls: r.cls, count: 0, spans: [] }
+    g.count++
+    g.spans.push(r.span)
+    map.set(r.cls, g)
+  }
+  return [...map.values()]
+}
+
+// Respons /v1/tajweed/rules?lang=id (41 hukum) → peta rule_key → nama & penjelasan
+export function mapRulesResponse(json: unknown): Record<string, RuleInfo> {
+  const data = (json as { data?: unknown } | null)?.data
+  if (!Array.isArray(data)) return {}
+  const out: Record<string, RuleInfo> = {}
+  for (const item of data as Record<string, any>[]) {
+    const key = str(item?.rule_key)
+    if (!key) continue
+    out[key] = {
+      name: str(item?.name, key),
+      description: str(item?.description),
+    }
+  }
   return out
 }
 
-// Semua class tajwid unik yang muncul (tanpa "end" penanda nomor ayat)
-export function extractTajweedClasses(html: string): string[] {
-  const classes = [...html.matchAll(/<(?:tajweed|span)\s+class\s*=\s*["']?([a-z0-9_]+)/gi)].map((m) =>
-    (m[1] ?? "").toLowerCase(),
-  )
-  return [...new Set(classes)].filter((c) => c && c !== "end")
-}
-
-// Contoh potongan teks Arab pertama untuk setiap class (untuk legenda)
-export function extractTajweedExamples(html: string): Record<string, string> {
-  const examples: Record<string, string> = {}
-  const re = /<tajweed\s+class\s*=\s*["']?([a-z0-9_]+)["']?\s*>([\s\S]*?)<\/tajweed>/gi
-  for (const m of html.matchAll(re)) {
-    const cls = (m[1] ?? "").toLowerCase()
-    const inner = (m[2] ?? "").replace(/<[^>]*>/g, "").trim()
-    if (cls && inner && !examples[cls]) examples[cls] = inner
-  }
-  return examples
-}
-
-// Kamus hukum tajwid Quran.com API → nama & penjelasan Bahasa Indonesia
-export const TAJWID_DICTIONARY: Record<string, TajwidRuleInfo> = {
+// Fallback kamus lokal bila API rules gagal
+export const TAJWID_DICTIONARY: Record<string, RuleInfo> = {
   ham_wasl: {
     name: "Hamzah Wasal",
     description: "Hamzah penghubung yang diucapkan saat memulai bacaan dan gugur bila disambung dengan kata sebelumnya.",
+  },
+  ham_wasl_fatha: {
+    name: "Hamzah Wasal Fathah",
+    description: "Hamzah wasal yang diucapkan dengan harakat fathah ketika memulai bacaan dari kata tersebut.",
+  },
+  ham_wasl_silent: {
+    name: "Hamzah Wasal Senyap",
+    description: "Hamzah wasal yang tidak diucapkan ketika disambungkan dengan kata sebelumnya.",
   },
   slnt: {
     name: "Huruf Senyap (Silent)",
@@ -116,13 +128,17 @@ export const TAJWID_DICTIONARY: Record<string, TajwidRuleInfo> = {
     name: "Mad Layyin",
     description: "Pemanjangan wau/ya sukun setelah fathah, terutama saat waqaf; 2–6 harakat.",
   },
-  qalaqah: {
+  qalqalah: {
     name: "Qalqalah",
     description: "Pantulan bunyi pada huruf qalqalah (ق ط ب ج د) ketika sukun atau waqaf.",
   },
   ikhafa: {
     name: "Ikhfa Haqiqi",
     description: "Nun sukun atau tanwin dibaca samar berdengung sebelum salah satu huruf ikhfa.",
+  },
+  ikhafa_noon: {
+    name: "Ikhfa Nun Sakinah",
+    description: "Nun sukun dibaca samar berdengung sebelum salah satu huruf ikhfa.",
   },
   ikhafa_shafawi: {
     name: "Ikhfa Syafawi",
@@ -178,6 +194,6 @@ export const TAJWID_DICTIONARY: Record<string, TajwidRuleInfo> = {
   },
 }
 
-export function describeTajwidClass(cls: string): TajwidRuleInfo {
-  return TAJWID_DICTIONARY[cls] ?? { name: cls, description: "Belum ada penjelasan di kamus untuk hukum ini." }
+export function describeRule(cls: string, rulesFromApi: Record<string, RuleInfo>): RuleInfo {
+  return rulesFromApi[cls] ?? TAJWID_DICTIONARY[cls] ?? { name: cls, description: "Belum ada penjelasan untuk hukum ini." }
 }

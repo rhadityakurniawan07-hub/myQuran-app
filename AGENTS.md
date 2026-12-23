@@ -9,22 +9,19 @@ Read `docs/README.md` inside that installed package first, then read the relevan
 This block is written and re-added by `turbo` before repository-scoped commands when an AI agent is detected. In the Turborepo source repository, its template is defined in `crates/turborepo-cli/src/cli/agent_guidance.rs`. Removing the managed block while updates are enabled means a later qualifying invocation will add it again. Set `"agentGuidance": true` in the root `turbo.json` or `turbo.jsonc` to opt in; this does not remove an existing block. Keep the block committed with your work to avoid an uncommitted change on the next agent invocation.
 <!-- END:turborepo-agent-rules -->
 
-## Pengambilan Data Tajwid (Quran.com API v4 / Quran Foundation)
+## Pengambilan Data Tajwid (API qurani.ai)
 
-API publik tajwid dari Quran Foundation. **TIDAK memerlukan API Key** untuk endpoint publik `api.quran.com/api/v4`.
+API publik tajwid dari qurani.ai. **TIDAK memerlukan API Key.**
 
-- **Tajwid per ayat:** `GET https://api.quran.com/api/v4/verses/by_key/{surah}:{ayah}?fields=text_uthmani_tajweed`
-  - Contoh: `https://api.quran.com/api/v4/verses/by_key/78:1?fields=text_uthmani_tajweed`
-- **Fallback per chapter** (bila field `text_uthmani_tajweed` tidak tersedia): `GET https://api.quran.com/api/v4/quran/verses/uthmani_tajweed?chapter_number={surah}`
-  - Lalu filter ayat sesuai `verse_key`.
-- **Proxy internal aplikasi:** `GET /api/tajwid/ayah/{surah}:{ayah}` di `apps/web` (cache 24 jam, menghindari CORS).
-- **Kredensial opsional (jangan hardcode):** route proxy membaca env `QURAN_API_BASE_URL` dan `QURAN_API_TOKEN` bila diisi.
-
-### Format respons & rendering
-
-- `text_uthmani_tajweed` berisi teks Arab dengan tag `<tajweed class=...>` (class sering tanpa tanda kutip).
-- Wajib sanitasi sebelum render: hanya `<tajweed class="...">` dan `<span class="end">` yang diizinkan (lihat `sanitizeTajweedHtml` di `apps/web/lib/tajwid.ts`).
-- Kamus class → nama & penjelasan Bahasa Indonesia ada di `TAJWID_DICTIONARY` (`apps/web/lib/tajwid.ts`).
+- **Base URL:** `https://api.qurani.ai/gw/qh`
+- **Tajwid per ayat:** `GET /v1/ayah/{reference}/tajweed?tajweedLevel=advanced`
+  - Format `{reference}`: `surah:ayah` (contoh: `1:1` atau `2:255`)
+- **Tajwid per kata:** `GET /v1/word/tajweed?location={surah}:{ayah}:{posisi}&level=advanced`
+  - Contoh `location`: `1:1:3`
+- **Daftar seluruh hukum (41 rule, Bahasa Indonesia):** `GET /v1/tajweed/rules?lang=id`
+- **Penjelasan satu aturan:** `GET /v1/tajweed/rules/{rule_key}?lang=id`
+  - Contoh `rule_key`: `noon_ghunnah`
+- **Proxy internal aplikasi:** `/api/tajwid/ayah/{surah}:{ayah}` dan `/api/tajwid/rules` di `apps/web` (cache 24 jam, menghindari CORS).
 
 ### Aturan penggunaan
 
