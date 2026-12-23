@@ -197,3 +197,114 @@ export const TAJWID_DICTIONARY: Record<string, RuleInfo> = {
 export function describeRule(cls: string, rulesFromApi: Record<string, RuleInfo>): RuleInfo {
   return rulesFromApi[cls] ?? TAJWID_DICTIONARY[cls] ?? { name: cls, description: "Belum ada penjelasan untuk hukum ini." }
 }
+
+// ---------------------------------------------------------------------------
+// Pengelompokan hukum per kategori (struktur mengikuti Panduan Tajwid)
+// ---------------------------------------------------------------------------
+
+export type CategoryDefinition = {
+  title: string
+  subRules: { title: string; keys: string[] }[]
+}
+
+export const TAJWID_CATEGORY_MAP: CategoryDefinition[] = [
+  {
+    title: "Hukum Nun Mati dan Tanwin",
+    subRules: [
+      { title: "Idzhar Halqi", keys: ["idzhar", "izhar", "izhar_halqi"] },
+      { title: "Idgham Bighunnah", keys: ["idgham_ghunnah", "idgham_with_ghunnah", "idgham_ghunnah_tanween"] },
+      { title: "Idgham Bilaghunnah", keys: ["idgham_without_ghunnah", "idgham_bilaghunnah", "idgham_wo_ghunnah"] },
+      { title: "Iqlab", keys: ["iqlab", "iqlab_tanween"] },
+      { title: "Ikhfa Haqiqi", keys: ["ikhfa", "ikhafa", "ikhafa_noon", "ikhafa_tanween"] },
+    ],
+  },
+  {
+    title: "Hukum Nun dan Mim Bertasydid",
+    subRules: [{ title: "Ghunnah / Tasydid", keys: ["ghunnah", "meem_ghunnah", "noon_ghunnah"] }],
+  },
+  {
+    title: "Hukum Mim Mati",
+    subRules: [
+      { title: "Ikhfa Syafawi", keys: ["ikhfa_shafawi", "ikhafa_shafawi"] },
+      { title: "Idgham Mimi / Mutamatsilain", keys: ["idgham_shafawi", "idgham_mimi"] },
+    ],
+  },
+  {
+    title: "Hukum Idgham",
+    subRules: [
+      { title: "Idgham Mutamatsilain", keys: ["idgham_mutamatsilain", "idgham_mutamatsilayn"] },
+      { title: "Idgham Mutajanisain", keys: ["idgham_mutajanisayn"] },
+      { title: "Idgham Mutaqaribayn", keys: ["idgham_mutaqaribayn"] },
+      { title: "Idgham Lainnya", keys: [] },
+    ],
+  },
+  {
+    title: "Hukum Mad",
+    subRules: [
+      { title: "Mad Thabi'i / Mad Asli", keys: ["madd_normal", "mad_thabii"] },
+      { title: "Mad Wajib Muttasil", keys: ["madda_obligatory_mottasel", "madd_obligatory_mottasel", "madda_obligatory"] },
+      { title: "Mad Jaiz Munfasil", keys: ["madda_permissible", "madd_jaiz_munfasil"] },
+      { title: "Mad Arid Lissukun", keys: ["madd_arid_lissukun", "madda_arid_lissukun"] },
+      { title: "Mad Lazim", keys: ["madda_necessary", "madd_necessary"] },
+      { title: "Mad Lainnya", keys: [] },
+    ],
+  },
+  {
+    title: "Hukum Ra",
+    subRules: [
+      { title: "Tafkhim", keys: ["tafkheem", "tafkhim"] },
+      { title: "Tarqiq", keys: ["tarqeeq", "tarqiq"] },
+    ],
+  },
+  {
+    title: "Qalqalah",
+    subRules: [{ title: "Qalqalah", keys: ["qalqalah", "qalaqah"] }],
+  },
+  {
+    title: "Bacaan Khusus / Aturan Tambahan",
+    subRules: [
+      { title: "Hamzah Wasal", keys: ["ham_wasl_silent", "ham_wasl", "ham_wasl_fatha"] },
+      { title: "Alif Lam Syamsiyah", keys: ["laam_shamsiyah"] },
+      { title: "Alif Lam Qamariyah", keys: ["laam_qamariyah"] },
+      { title: "Hukum Lainnya", keys: [] },
+    ],
+  },
+]
+
+const CATEGORY_KHUSUS = "Bacaan Khusus / Aturan Tambahan"
+
+export function categorizeRule(cls: string): { category: string; subRule: string } {
+  for (const category of TAJWID_CATEGORY_MAP) {
+    for (const subRule of category.subRules) {
+      if (subRule.keys.includes(cls)) return { category: category.title, subRule: subRule.title }
+    }
+  }
+  if (/^madd?_/.test(cls)) return { category: "Hukum Mad", subRule: "Mad Lainnya" }
+  if (cls.startsWith("idgham_")) return { category: "Hukum Idgham", subRule: "Idgham Lainnya" }
+  return { category: CATEGORY_KHUSUS, subRule: "Hukum Lainnya" }
+}
+
+export type CategorizedRule = {
+  cls: string
+  category: string
+  subRule: string
+  occurrences: { location: string; span: string }[]
+}
+
+// Kelompokkan seluruh rule pada ayat berdasarkan class unik (satu entri per hukum)
+export function categorizeAyah(words: TajwidWord[]): CategorizedRule[] {
+  const map = new Map<string, CategorizedRule>()
+  for (const word of words) {
+    for (const rule of word.rules) {
+      if (!rule.cls) continue
+      let entry = map.get(rule.cls)
+      if (!entry) {
+        const { category, subRule } = categorizeRule(rule.cls)
+        entry = { cls: rule.cls, category, subRule, occurrences: [] }
+        map.set(rule.cls, entry)
+      }
+      entry.occurrences.push({ location: word.location, span: rule.span })
+    }
+  }
+  return [...map.values()]
+}

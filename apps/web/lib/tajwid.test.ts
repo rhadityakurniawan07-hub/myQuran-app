@@ -5,6 +5,8 @@ import {
   groupRules,
   mapRulesResponse,
   describeRule,
+  categorizeRule,
+  categorizeAyah,
   TAJWID_DICTIONARY,
 } from './tajwid'
 
@@ -113,5 +115,74 @@ describe('describeRule', () => {
   it('falls back to the local dictionary and then to a generic entry', () => {
     expect(describeRule('ghunnah', {})).toEqual(TAJWID_DICTIONARY.ghunnah)
     expect(describeRule('rule_tak_dikenal', {}).name).toBe('rule_tak_dikenal')
+  })
+})
+
+describe('categorizeRule', () => {
+  it('maps nun/tanwin rules to their category', () => {
+    expect(categorizeRule('ikhafa_noon')).toEqual({ category: 'Hukum Nun Mati dan Tanwin', subRule: 'Ikhfa Haqiqi' })
+    expect(categorizeRule('idgham_wo_ghunnah')).toEqual({
+      category: 'Hukum Nun Mati dan Tanwin',
+      subRule: 'Idgham Bilaghunnah',
+    })
+  })
+
+  it('maps mim mati before generic idgham', () => {
+    expect(categorizeRule('idgham_shafawi')).toEqual({ category: 'Hukum Mim Mati', subRule: 'Idgham Mimi / Mutamatsilain' })
+  })
+
+  it('maps mad, ra, hamzah wasal and qalqalah', () => {
+    expect(categorizeRule('madd_normal')).toEqual({ category: 'Hukum Mad', subRule: "Mad Thabi'i / Mad Asli" })
+    expect(categorizeRule('madd_arid_lissukun')).toEqual({ category: 'Hukum Mad', subRule: 'Mad Arid Lissukun' })
+    expect(categorizeRule('tafkheem')).toEqual({ category: 'Hukum Ra', subRule: 'Tafkhim' })
+    expect(categorizeRule('ham_wasl_silent')).toEqual({
+      category: 'Bacaan Khusus / Aturan Tambahan',
+      subRule: 'Hamzah Wasal',
+    })
+    expect(categorizeRule('qalaqah')).toEqual({ category: 'Qalqalah', subRule: 'Qalqalah' })
+  })
+
+  it('falls back by prefix and to Bacaan Khusus', () => {
+    expect(categorizeRule('madd_silah_kubra')).toEqual({ category: 'Hukum Mad', subRule: 'Mad Lainnya' })
+    expect(categorizeRule('idgham_tak_dikenal')).toEqual({ category: 'Hukum Idgham', subRule: 'Idgham Lainnya' })
+    expect(categorizeRule('slnt_iltiqaa_sakinayn')).toEqual({
+      category: 'Bacaan Khusus / Aturan Tambahan',
+      subRule: 'Hukum Lainnya',
+    })
+  })
+})
+
+describe('categorizeAyah', () => {
+  const words = [
+    {
+      position: 1,
+      text: 'ٱللَّهِ',
+      location: '1:1:2',
+      rules: [{ cls: 'tafkheem', len: 1, span: 'ل', offset: 5 }],
+    },
+    {
+      position: 2,
+      text: 'ٱلرَّحۡمَٰنِ',
+      location: '1:1:3',
+      rules: [
+        { cls: 'tafkheem', len: 1, span: 'ر', offset: 5 },
+        { cls: 'madd_normal', len: 1, span: 'ٰ', offset: 19 },
+      ],
+    },
+  ]
+
+  it('groups occurrences by unique class', () => {
+    const result = categorizeAyah(words)
+    expect(result).toHaveLength(2)
+    const tafkhim = result.find((r) => r.cls === 'tafkheem')
+    expect(tafkhim?.category).toBe('Hukum Ra')
+    expect(tafkhim?.occurrences).toEqual([
+      { location: '1:1:2', span: 'ل' },
+      { location: '1:1:3', span: 'ر' },
+    ])
+  })
+
+  it('returns an empty list when the ayah has no rules', () => {
+    expect(categorizeAyah([{ position: 1, text: 'ا', location: '1:1:1', rules: [] }])).toEqual([])
   })
 })
