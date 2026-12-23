@@ -104,7 +104,7 @@ export const TAJWID_DICTIONARY: Record<string, TajwidRuleInfo> = {
     name: "Mad Layyin",
     description: "Pemanjangan wau/ya sukun setelah fathah, terutama saat waqaf; 2–6 harakat.",
   },
-  qalqalah: {
+  qalaqah: {
     name: "Qalqalah",
     description: "Pantulan bunyi pada huruf qalqalah (ق ط ب ج د) ketika sukun atau waqaf.",
   },

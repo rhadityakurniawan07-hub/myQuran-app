@@ -61,6 +61,7 @@ describe('describeTajwidClass', () => {
   it('returns Indonesian name and description from the dictionary', () => {
     expect(describeTajwidClass('ghunnah')).toEqual(TAJWID_DICTIONARY.ghunnah)
     expect(describeTajwidClass('ghunnah').name).toBe('Ghunnah')
+    expect(describeTajwidClass('qalaqah').name).toBe('Qalqalah')
   })
 
   it('falls back for unknown classes', () => {

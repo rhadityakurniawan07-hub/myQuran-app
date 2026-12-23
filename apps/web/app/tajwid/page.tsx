@@ -67,7 +67,7 @@ export default function TajwidPage() {
           .tajweed-text tajweed.madda_obligatory_monfasel { color: #c084fc; }
           .tajweed-text tajweed.madda_arid_lissukun { color: #2dd4bf; }
           .tajweed-text tajweed.madda_leen { color: #5eead4; }
-          .tajweed-text tajweed.qalqalah { color: #f87171; }
+          .tajweed-text tajweed.qalaqah { color: #f87171; }
           .tajweed-text tajweed.ikhafa { color: #fb923c; }
           .tajweed-text tajweed.ikhafa_shafawi { color: #fbbf24; }
           .tajweed-text tajweed.idgham_ghunnah { color: #4ade80; }
