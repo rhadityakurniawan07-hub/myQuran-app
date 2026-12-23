@@ -3,7 +3,6 @@
 import { useState } from "react"
 import Link from "next/link"
 import { ChevronLeft } from "lucide-react"
-import PanduanTajwid from "./panduan"
 import AnalisisTajwid from "./analisis"
 
 export default function TajwidPage() {
@@ -47,7 +46,11 @@ export default function TajwidPage() {
           ))}
         </div>
 
-        {tab === "panduan" ? <PanduanTajwid /> : <AnalisisTajwid />}
+        {tab === "panduan" ? (
+          <p className="text-sm text-slate-500 dark:text-slate-400">Panduan tajwid sedang tidak ditampilkan.</p>
+        ) : (
+          <AnalisisTajwid />
+        )}
       </section>
     </main>
   )
