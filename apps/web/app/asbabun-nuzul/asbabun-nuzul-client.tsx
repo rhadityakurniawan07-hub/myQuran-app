@@ -13,7 +13,7 @@ type SurahPayload = { surahNumber: number; surahName: string; totalAyat: number;
 type AyahDetail = { surahNumber: number; ayahNumber: number; surahName: string; arabicText: string; translation: string; asbab: AsbabItem[]; source: string; keyMissing?: boolean; error?: string }
 
 const sourceLabel: Record<AsbabItem["source"], string> = {
-  asbabun_nuzul: "Asbabun Nuzul (Ahmad Sanusi API)",
+  asbabun_nuzul: "Asbabun Nuzul",
   tafsir_tahlili: "Dikutip dari Tafsir Tahlili (Ahmad Sanusi API)",
   tafsir_wajiz: "Dikutip dari Tafsir Wajiz (Ahmad Sanusi API)",
   tafsir: "Dikutip dari Tafsir (Ahmad Sanusi API)",
