@@ -136,6 +136,30 @@ function TajwidIcon({ className }: { className?: string }) {
   )
 }
 
+function AsbabunNuzulIcon({ className }: { className?: string }) {
+  return (
+    <svg
+      viewBox="0 0 64 64"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.5}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+    >
+      <path d="M32 10v10" />
+      <path d="M27 16l5 5 5-5" />
+      <path d="M24 12h-2M42 12h-2M32 6v2" />
+      <path d="M32 34c-5.5-3.5-12-4-18-1.5v18c6-2.5 12.5-2 18 1.5" />
+      <path d="M32 34c5.5-3.5 12-4 18-1.5v18c-6-2.5-12.5-2-18 1.5" />
+      <path d="M32 34v18" />
+      <path d="M20 40h6M20 45h4" />
+      <path d="M38 40h6M40 45h4" />
+    </svg>
+  )
+}
+
 export default function Page() {
   return (
     <main className="min-h-screen bg-[#fdfbf7] text-gray-900 dark:bg-slate-950 dark:text-slate-100 flex flex-col items-center justify-center px-6">
@@ -174,6 +198,13 @@ export default function Page() {
             <TajwidIcon className="w-14 h-14 sm:w-16 sm:h-16" />
           </span>
           <span className="font-semibold text-base sm:text-lg">Hukum Tajwid</span>
+        </Link>
+
+        <Link href="/asbabun-nuzul" className="group flex flex-col items-center gap-4" aria-label="Buka Asbabun Nuzul">
+          <span className="w-28 h-28 sm:w-36 sm:h-36 rounded-full border border-emerald-300 dark:border-emerald-700/60 flex items-center justify-center text-emerald-700 dark:text-emerald-300 bg-white/60 dark:bg-slate-900/40 backdrop-blur-sm shadow-sm transition-all duration-200 group-hover:bg-emerald-50 dark:group-hover:bg-emerald-900/20 group-hover:-translate-y-1 group-active:scale-95">
+            <AsbabunNuzulIcon className="w-14 h-14 sm:w-16 sm:h-16" />
+          </span>
+          <span className="font-semibold text-base sm:text-lg">Asbabun Nuzul</span>
         </Link>
       </div>
     </main>
