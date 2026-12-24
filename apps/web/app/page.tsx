@@ -76,7 +76,7 @@ function MuratalIcon({ className }: { className?: string }) {
 function DoaIcon({ className }: { className?: string }) {
   return (
     <svg
-      viewBox="0 0 24 24"
+      viewBox="0 0 64 64"
       fill="none"
       stroke="currentColor"
       strokeWidth={1.5}
@@ -86,17 +86,17 @@ function DoaIcon({ className }: { className?: string }) {
       aria-hidden="true"
     >
       {/* Peci/kopiah di atas kepala */}
-      <path d="M10 5 L16 5" />
+      <path d="M26.7 13.3 L42.7 13.3" />
       {/* Kepala */}
-      <ellipse cx="13" cy="6" rx="2.5" ry="2" />
+      <ellipse cx="34.7" cy="16" rx="6.7" ry="5.3" />
       {/* Badan punggung melengkung menghadap kanan */}
-      <path d="M11 9 Q9 11 8 14" />
-      <path d="M8 14 L10 18" />
+      <path d="M29.3 24 Q24 29.3 21.3 37.3" />
+      <path d="M21.3 37.3 L26.7 48" />
       {/* Tangan berdoa di depan */}
-      <path d="M12 10 L15 15 L18 11" />
+      <path d="M32 26.7 L40 40 L48 29.3" />
       {/* Kaki bersimpuh */}
-      <path d="M7 18 L19 18" />
-      <path d="M5 20 L8 18" />
+      <path d="M18.7 48 L50.7 48" />
+      <path d="M13.3 53.3 L21.3 48" />
     </svg>
   )
 }
@@ -104,7 +104,7 @@ function DoaIcon({ className }: { className?: string }) {
 function TajwidIcon({ className }: { className?: string }) {
   return (
     <svg
-      viewBox="0 0 24 24"
+      viewBox="0 0 64 64"
       fill="none"
       stroke="currentColor"
       strokeWidth={1.5}
@@ -114,21 +114,21 @@ function TajwidIcon({ className }: { className?: string }) {
       aria-hidden="true"
     >
       {/* Simbol Arab kiri: lingkaran kecil */}
-      <circle cx="8" cy="8" r="1" />
+      <circle cx="21.3" cy="21.3" r="2.7" />
       {/* Simbol Arab tengah: garis miring */}
-      <path d="M10 10 L13 8" />
+      <path d="M26.7 26.7 L34.7 21.3" />
       {/* Simbol Arab kanan: lengkungan koma */}
-      <path d="M15 9 Q16 7 17 9" />
+      <path d="M40 24 Q42.7 18.7 45.3 24" />
       {/* Bingkai mushaf: garis horizontal atas */}
-      <path d="M5 14 L19 14" />
+      <path d="M13.3 37.3 L50.7 37.3" />
       {/* Bingkai mushaf: garis horizontal bawah */}
-      <path d="M4 20 L20 20" />
+      <path d="M10.7 53.3 L53.3 53.3" />
       {/* Garis vertikal 1 */}
-      <path d="M9 14 L9 20" />
+      <path d="M24 37.3 L24 53.3" />
       {/* Garis vertikal 2 */}
-      <path d="M12 14 L12 20" />
+      <path d="M32 37.3 L32 53.3" />
       {/* Garis vertikal 3 */}
-      <path d="M15 14 L15 20" />
+      <path d="M40 37.3 L40 53.3" />
     </svg>
   )
 }
@@ -136,7 +136,7 @@ function TajwidIcon({ className }: { className?: string }) {
 function AsbabunNuzulIcon({ className }: { className?: string }) {
   return (
     <svg
-      viewBox="0 0 24 24"
+      viewBox="0 0 64 64"
       fill="none"
       stroke="currentColor"
       strokeWidth={1.5}
@@ -146,19 +146,19 @@ function AsbabunNuzulIcon({ className }: { className?: string }) {
       aria-hidden="true"
     >
       {/* Kaligrafi atas: lengkungan awan */}
-      <path d="M9 6 Q11 5 13 6" />
+      <path d="M24 16 Q29.3 13.3 34.7 16" />
       {/* Kaligrafi tengah: guratan melengkung */}
-      <path d="M9 9 Q11 11 13 11" />
+      <path d="M24 24 Q29.3 29.3 34.7 24" />
       {/* Titik kiri */}
-      <path d="M7 10 L8 10" />
+      <path d="M18.7 26.7 L21.3 26.7" />
       {/* Titik kanan */}
-      <path d="M15 9 L16 9" />
+      <path d="M40 24 L42.7 24" />
       {/* Buku terbuka: halaman kiri */}
-      <path d="M4 16 Q6 17 12 18" />
+      <path d="M10.7 42.7 Q16 45.3 32 48" />
       {/* Buku terbuka: halaman kanan */}
-      <path d="M20 16 Q18 17 12 18" />
+      <path d="M53.3 42.7 Q48 45.3 32 48" />
       {/* Garis dasar buku */}
-      <path d="M12 18 L12 20" />
+      <path d="M32 48 L32 53.3" />
     </svg>
   )
 }
