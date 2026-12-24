@@ -335,7 +335,6 @@ export default function AnalisisTajwid() {
             )}
           </section>
 
-          <p className="text-center text-[11px] text-slate-400 dark:text-slate-500">Sumber data: API qurani.ai (qurani.ai/gw/qh)</p>
         </>
       )}
     </div>
