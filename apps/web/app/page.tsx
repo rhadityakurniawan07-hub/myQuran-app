@@ -124,16 +124,14 @@ function TajwidIcon({ className }: { className?: string }) {
       className={className}
       aria-hidden="true"
     >
-      {/* Lembar mushaf */}
-      <rect x="20" y="12" width="24" height="40" rx="4" />
-      {/* Harakat di atas baris pertama */}
-      <circle cx="28" cy="21" r="1" />
-      <circle cx="33" cy="21" r="1" />
-      <circle cx="38" cy="21" r="1" />
-      {/* Baris tulisan */}
-      <path d="M26 27h12" />
-      <path d="M26 35h12" />
-      <path d="M26 43h8" />
+      <path d="M20.5 14.5c1.4-1 3-.4 2.8 1-.1 1-1.1 1.7-2.6 1.3" />
+      <path d="M27.5 16.5l.01 0" strokeWidth={2} />
+      <path d="M31 16.5l.01 0" strokeWidth={2} />
+      <path d="M17 24.5c2.6 2.4 6.2 2.4 9 0l2.4-2c1.8-1.5 4.2-1.5 6 0l1.8 1.6c2.2 2 5.6 2 7.8-.2" />
+      <path d="M43.5 14v11" />
+      <path d="M32 36c-6-4-13.5-4.5-20-1.5v18c6.5-3 14-2.5 20 1.5" />
+      <path d="M32 36c6-4 13.5-4.5 20-1.5v18c-6.5-3-14-2.5-20 1.5" />
+      <path d="M32 36v18" />
     </svg>
   )
 }
