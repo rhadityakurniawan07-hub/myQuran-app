@@ -75,40 +75,23 @@ function MuratalIcon({ className }: { className?: string }) {
 
 function DoaIcon({ className }: { className?: string }) {
   return (
-    <svg
-      viewBox="0 0 64 64"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={1.5}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={className}
-      aria-hidden="true"
-    >
-      {/* Kepala & Peci/Kopiah */}
-      <path d="M24.5 13.5 C25.5 9.5 28 8 30.5 8 C33.2 8 34.8 10.2 34.8 13.8 C34.8 18.2 32.2 21.2 28.8 21.2 C25.8 21.2 23.5 19 24.5 13.5 Z" />
-      <path d="M24.8 13.2 L34.6 12.4" />
-
-      {/* Punggung & Badan */}
-      <path d="M24 21.5 C20.5 23.5 19.2 28 19.2 33.5 L19.2 41.5" />
-
-      {/* Kaki bersimpuh & tumit kiri */}
-      <path d="M19.2 41.5 H16.2 C14.8 41.5 14.5 43.2 15 45 C15.4 46.5 15.6 48 15.6 49.5" />
-      <path d="M15.6 49.5 H44.5 C47.5 49.5 49.5 47.5 49.5 45 C49.5 42.5 47.2 40.8 43.8 40.8 H25.5" />
-      {/* Garis lipatan kaki dalam */}
-      <path d="M27 43.2 H37" />
-
-      {/* Dada / sisi depan badan */}
-      <path d="M31.5 21.5 C32.5 26 33.5 30.5 35.5 35.5 C36.5 38 37.8 40 38.5 41" />
-
-      {/* Lengan & Tangan Berdoa */}
-      {/* Lengan belakang / dalam */}
-      <path d="M25.5 26.5 L29 30.2" />
-      {/* Lengan utama */}
-      <path d="M24.5 28 L28.5 33.2 L37.8 26.8" />
-      {/* Telapak tangan menengadah di depan */}
-      <path d="M38 26.8 L38.8 22 C39 20.2 41.2 20.2 41.3 22.2 L41.4 24.8 C43.2 24.5 44 26.5 42.8 28 C41.8 29.2 39.8 29.2 38.5 28.2" />
-    </svg>
+<svg
+  viewBox="0 0 64 64"
+  fill="none"
+  stroke="currentColor"
+  strokeWidth={1.5}
+  strokeLinecap="round"
+  strokeLinejoin="round"
+  className={className}
+  aria-hidden="true"
+>
+  {/* Sepasang telapak tangan berdoa simetris */}
+  <path d="M24 28 C24 22 28 18 32 18 C36 18 40 22 40 28" />
+  <path d="M24 28 C24 34 28 38 32 38 C36 38 40 34 40 28" />
+  <path d="M28 22 L28 34" />
+  <path d="M36 22 L36 34" />
+  <path d="M32 18 L32 38" />
+</svg>
   )
 }
 
@@ -124,14 +107,14 @@ function TajwidIcon({ className }: { className?: string }) {
       className={className}
       aria-hidden="true"
     >
-      <path d="M20.5 14.5c1.4-1 3-.4 2.8 1-.1 1-1.1 1.7-2.6 1.3" />
-      <path d="M27.5 16.5l.01 0" strokeWidth={2} />
-      <path d="M31 16.5l.01 0" strokeWidth={2} />
-      <path d="M17 24.5c2.6 2.4 6.2 2.4 9 0l2.4-2c1.8-1.5 4.2-1.5 6 0l1.8 1.6c2.2 2 5.6 2 7.8-.2" />
-      <path d="M43.5 14v11" />
-      <path d="M32 36c-6-4-13.5-4.5-20-1.5v18c6.5-3 14-2.5 20 1.5" />
-      <path d="M32 36c6-4 13.5-4.5 20-1.5v18c-6.5-3-14-2.5-20 1.5" />
-      <path d="M32 36v18" />
+      {/* Buku terbuka */}
+      <path d="M24 28 C18 28 14 32 14 38 C14 44 18 48 24 48" />
+      <path d="M40 28 C46 28 50 32 50 38 C50 44 46 48 40 48" />
+      <path d="M32 28 V48" />
+      {/* Ornamen "اقرأ" di atas buku */}
+      <path d="M28 16 L32 12 L36 16" />
+      <path d="M32 12 L32 16" />
+      <path d="M30 18 L34 18" />
     </svg>
   )
 }
@@ -148,14 +131,14 @@ function AsbabunNuzulIcon({ className }: { className?: string }) {
       className={className}
       aria-hidden="true"
     >
-      <path d="M32 10v10" />
-      <path d="M27 16l5 5 5-5" />
-      <path d="M24 12h-2M42 12h-2M32 6v2" />
-      <path d="M32 34c-5.5-3.5-12-4-18-1.5v18c6-2.5 12.5-2 18 1.5" />
-      <path d="M32 34c5.5-3.5 12-4 18-1.5v18c-6-2.5-12.5-2-18 1.5" />
-      <path d="M32 34v18" />
-      <path d="M20 40h6M20 45h4" />
-      <path d="M38 40h6M40 45h4" />
+      {/* Buku terbuka */}
+      <path d="M24 28 C18 28 14 32 14 38 C14 44 18 48 24 48" />
+      <path d="M40 28 C46 28 50 32 50 38 C50 44 46 48 40 48" />
+      <path d="M32 28 V48" />
+      {/* Sinar cahaya turun wahyu */}
+      <path d="M28 14 L30 20" />
+      <path d="M32 12 L32 20" />
+      <path d="M36 14 L34 20" />
     </svg>
   )
 }
