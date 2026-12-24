@@ -35,10 +35,10 @@ export default function AsbabunNuzulPage() {
           </svg>
 
           <p dir="rtl" className="relative mb-4 text-3xl sm:text-4xl" style={{ fontFamily: arabFont }}>
-            ????????? ??????????
+            أَسْبَابُ النُّزُولِ
           </p>
           <h1 className="relative mx-auto max-w-2xl font-serif text-3xl font-bold leading-tight sm:text-4xl">
-            Asbabun Nuzul � Sebab Turunnya Wahyu
+            Asbabun Nuzul — Sebab Turunnya Wahyu
           </h1>
           <p className="relative mx-auto mt-3 max-w-2xl text-sm leading-relaxed text-[#d2dfd3] sm:text-base">
             Telusuri riwayat sebab turunnya ayat Al-Qur&apos;an untuk memahami konteks dan hikmah di balik wahyu.
