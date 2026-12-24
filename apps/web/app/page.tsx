@@ -76,27 +76,27 @@ function MuratalIcon({ className }: { className?: string }) {
 function DoaIcon({ className }: { className?: string }) {
   return (
     <svg
-      viewBox="0 0 64 64"
+      viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth={1.5}
+      strokeWidth="1.8"
       strokeLinecap="round"
       strokeLinejoin="round"
       className={className}
       aria-hidden="true"
     >
-      {/* Peci/kopiah di kepala */}
-      <path d="M26 11 C26 9 34 9 34 11 C38 11 38 9 38 11" />
-      <path d="M26 13 L38 13" />
+      {/* Peci/kopiah di atas kepala */}
+      <path d="M10 5 L16 5" />
       {/* Kepala */}
-      <circle cx="32" cy="16" r="2.5" />
-      {/* Badan bersimpuh menghadap ke kanan */}
-      <path d="M32 19 L34 25 C36 29 34 33 32 31" />
-      <path d="M32 31 L34 39" />
-      <path d="M30 31 L28 39" />
-      {/* Tangan diangkat berdoa di depan (sisi kanan) */}
-      <path d="M34 24 C38 22 42 24 40 28" />
-      <path d="M38 22 C42 20 46 22 44 26" />
+      <ellipse cx="13" cy="6" rx="2.5" ry="2" />
+      {/* Badan punggung melengkung menghadap kanan */}
+      <path d="M11 9 Q9 11 8 14" />
+      <path d="M8 14 L10 18" />
+      {/* Tangan berdoa di depan */}
+      <path d="M12 10 L15 15 L18 11" />
+      {/* Kaki bersimpuh */}
+      <path d="M7 18 L19 18" />
+      <path d="M5 20 L8 18" />
     </svg>
   )
 }
@@ -104,25 +104,31 @@ function DoaIcon({ className }: { className?: string }) {
 function TajwidIcon({ className }: { className?: string }) {
   return (
     <svg
-      viewBox="0 0 64 64"
+      viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth={1.5}
+      strokeWidth="1.8"
       strokeLinecap="round"
       strokeLinejoin="round"
       className={className}
       aria-hidden="true"
     >
-      {/* 3 simbol Arab kecil berjajar horizontal di atas */}
-      <circle cx="26" cy="30" r="1.5" />
-      <path d="M30 28 L34 32" />
-      <path d="M36 30 C38 28 40 30 38 32" />
-      {/* Bingkai/mushaf/rak di bawah: palang horizontal + 3 garis vertikal */}
-      <path d="M24 38 L40 38" />
-      <path d="M24 48 L40 48" />
-      <path d="M28 38 L28 48" />
-      <path d="M32 38 L32 48" />
-      <path d="M36 38 L36 48" />
+      {/* Simbol Arab kiri: lingkaran kecil */}
+      <circle cx="8" cy="8" r="1" />
+      {/* Simbol Arab tengah: garis miring */}
+      <path d="M10 10 L13 8" />
+      {/* Simbol Arab kanan: lengkungan koma */}
+      <path d="M15 9 Q16 7 17 9" />
+      {/* Bingkai mushaf: garis horizontal atas */}
+      <path d="M5 14 L19 14" />
+      {/* Bingkai mushaf: garis horizontal bawah */}
+      <path d="M4 20 L20 20" />
+      {/* Garis vertikal 1 */}
+      <path d="M9 14 L9 20" />
+      {/* Garis vertikal 2 */}
+      <path d="M12 14 L12 20" />
+      {/* Garis vertikal 3 */}
+      <path d="M15 14 L15 20" />
     </svg>
   )
 }
@@ -130,25 +136,29 @@ function TajwidIcon({ className }: { className?: string }) {
 function AsbabunNuzulIcon({ className }: { className?: string }) {
   return (
     <svg
-      viewBox="0 0 64 64"
+      viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
-      strokeWidth={1.5}
+      strokeWidth="1.8"
       strokeLinecap="round"
       strokeLinejoin="round"
       className={className}
       aria-hidden="true"
     >
-      {/* Kaligrafi "اقرأ" di atas */}
-      <path d="M28 16 L30 12" />
-      <path d="M30 12 L34 14" />
-      <path d="M34 14 L32 16" />
-      <path d="M36 14 L38 12" />
-      <path d="M33 10 L34 10" />
-      {/* Buku terbuka bentuk V di bawah */}
-      <path d="M24 28 C18 28 14 32 14 38 C14 44 18 48 24 48" />
-      <path d="M40 28 C46 28 50 32 50 38 C50 44 46 48 40 48" />
-      <path d="M32 28 V48" />
+      {/* Kaligrafi atas: lengkungan awan */}
+      <path d="M9 6 Q11 5 13 6" />
+      {/* Kaligrafi tengah: guratan melengkung */}
+      <path d="M9 9 Q11 11 13 11" />
+      {/* Titik kiri */}
+      <path d="M7 10 L8 10" />
+      {/* Titik kanan */}
+      <path d="M15 9 L16 9" />
+      {/* Buku terbuka: halaman kiri */}
+      <path d="M4 16 Q6 17 12 18" />
+      {/* Buku terbuka: halaman kanan */}
+      <path d="M20 16 Q18 17 12 18" />
+      {/* Garis dasar buku */}
+      <path d="M12 18 L12 20" />
     </svg>
   )
 }
