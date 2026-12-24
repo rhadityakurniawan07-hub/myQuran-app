@@ -75,23 +75,29 @@ function MuratalIcon({ className }: { className?: string }) {
 
 function DoaIcon({ className }: { className?: string }) {
   return (
-<svg
-  viewBox="0 0 64 64"
-  fill="none"
-  stroke="currentColor"
-  strokeWidth={1.5}
-  strokeLinecap="round"
-  strokeLinejoin="round"
-  className={className}
-  aria-hidden="true"
->
-  {/* Sepasang telapak tangan berdoa simetris */}
-  <path d="M24 28 C24 22 28 18 32 18 C36 18 40 22 40 28" />
-  <path d="M24 28 C24 34 28 38 32 38 C36 38 40 34 40 28" />
-  <path d="M28 22 L28 34" />
-  <path d="M36 22 L36 34" />
-  <path d="M32 18 L32 38" />
-</svg>
+    <svg
+      viewBox="0 0 64 64"
+      fill="none"
+      stroke="currentColor"
+      strokeWidth={1.5}
+      strokeLinecap="round"
+      strokeLinejoin="round"
+      className={className}
+      aria-hidden="true"
+    >
+      {/* Peci/kopiah di kepala */}
+      <path d="M26 11 C26 9 34 9 34 11 C38 11 38 9 38 11" />
+      <path d="M26 13 L38 13" />
+      {/* Kepala */}
+      <circle cx="32" cy="16" r="2.5" />
+      {/* Badan bersimpuh menghadap ke kanan */}
+      <path d="M32 19 L34 25 C36 29 34 33 32 31" />
+      <path d="M32 31 L34 39" />
+      <path d="M30 31 L28 39" />
+      {/* Tangan diangkat berdoa di depan (sisi kanan) */}
+      <path d="M34 24 C38 22 42 24 40 28" />
+      <path d="M38 22 C42 20 46 22 44 26" />
+    </svg>
   )
 }
 
@@ -107,14 +113,16 @@ function TajwidIcon({ className }: { className?: string }) {
       className={className}
       aria-hidden="true"
     >
-      {/* Buku terbuka */}
-      <path d="M24 28 C18 28 14 32 14 38 C14 44 18 48 24 48" />
-      <path d="M40 28 C46 28 50 32 50 38 C50 44 46 48 40 48" />
-      <path d="M32 28 V48" />
-      {/* Ornamen "اقرأ" di atas buku */}
-      <path d="M28 16 L32 12 L36 16" />
-      <path d="M32 12 L32 16" />
-      <path d="M30 18 L34 18" />
+      {/* 3 simbol Arab kecil berjajar horizontal di atas */}
+      <circle cx="26" cy="30" r="1.5" />
+      <path d="M30 28 L34 32" />
+      <path d="M36 30 C38 28 40 30 38 32" />
+      {/* Bingkai/mushaf/rak di bawah: palang horizontal + 3 garis vertikal */}
+      <path d="M24 38 L40 38" />
+      <path d="M24 48 L40 48" />
+      <path d="M28 38 L28 48" />
+      <path d="M32 38 L32 48" />
+      <path d="M36 38 L36 48" />
     </svg>
   )
 }
@@ -131,14 +139,16 @@ function AsbabunNuzulIcon({ className }: { className?: string }) {
       className={className}
       aria-hidden="true"
     >
-      {/* Buku terbuka */}
+      {/* Kaligrafi "اقرأ" di atas */}
+      <path d="M28 16 L30 12" />
+      <path d="M30 12 L34 14" />
+      <path d="M34 14 L32 16" />
+      <path d="M36 14 L38 12" />
+      <path d="M33 10 L34 10" />
+      {/* Buku terbuka bentuk V di bawah */}
       <path d="M24 28 C18 28 14 32 14 38 C14 44 18 48 24 48" />
       <path d="M40 28 C46 28 50 32 50 38 C50 44 46 48 40 48" />
       <path d="M32 28 V48" />
-      {/* Sinar cahaya turun wahyu */}
-      <path d="M28 14 L30 20" />
-      <path d="M32 12 L32 20" />
-      <path d="M36 14 L34 20" />
     </svg>
   )
 }
