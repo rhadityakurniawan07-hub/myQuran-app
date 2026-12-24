@@ -241,27 +241,32 @@ export default function AsbabunNuzulClient() {
         )}
 
         {!surahLoading && surahData && surahData.ayats.length > 0 && (
-          <div className="space-y-5">
+          <div className="grid grid-cols-1 gap-4">
             {surahData.ayats.map((a) => (
-              <article key={a.ayahNumber} className="rounded-2xl border border-slate-200/80 bg-slate-50/40 p-4 sm:p-5 dark:border-slate-700/70 dark:bg-slate-950/25">
-                <div className="mb-4 flex flex-wrap items-center justify-between gap-3">
-                  <div className="flex items-center gap-3">
+              <details key={a.ayahNumber} className="group rounded-2xl border border-slate-200/80 bg-slate-50/40 dark:border-slate-700/70 dark:bg-slate-950/25">
+                <summary className="cursor-pointer list-none flex items-center justify-between gap-3 p-4 sm:p-5">
+                  <div className="flex items-center gap-3 min-w-0">
                     <span className="inline-flex h-9 min-w-9 items-center justify-center rounded-full bg-emerald-600 px-2 text-sm font-semibold text-white dark:bg-emerald-500">{a.ayahNumber}</span>
-                    <div>
+                    <div className="min-w-0">
                       <p className="text-sm font-semibold text-slate-900 dark:text-white">QS. {surahData.surahName}: {a.ayahNumber}</p>
                       <p className="text-xs text-slate-500 dark:text-slate-400">Surah {surahData.surahNumber} � Ayat {a.ayahNumber}</p>
                     </div>
                   </div>
-                  <span className="rounded-full border border-amber-300/50 bg-amber-50 px-2.5 py-1 text-[10px] font-medium text-amber-800 dark:border-amber-400/20 dark:bg-amber-400/10 dark:text-amber-200">Asbabun Nuzul</span>
-                </div>
-                {a.arabicText && (
-                  <div className="mb-4 rounded-2xl border border-amber-200/60 bg-gradient-to-b from-amber-50/70 to-white px-4 py-5 dark:border-amber-400/10 dark:from-[#16231d] dark:to-[#101a1a]">
-                    <p dir="rtl" className="text-right text-2xl leading-[2.2] text-slate-900 dark:text-slate-100 sm:text-3xl" style={{ fontFamily: arabFont }}>{a.arabicText}</p>
+                  <div className="flex items-center gap-2 shrink-0">
+                    <span className="rounded-full border border-amber-300/50 bg-amber-50 px-2.5 py-1 text-[10px] font-medium text-amber-800 dark:border-amber-400/20 dark:bg-amber-400/10 dark:text-amber-200">Asbabun Nuzul</span>
+                    <ChevronDown className="w-4 h-4 shrink-0 text-gray-400 transition-transform group-open:rotate-180" />
                   </div>
-                )}
-                {a.translation && <p className="mb-4 text-sm leading-7 text-slate-600 dark:text-slate-300"><span className="font-semibold text-slate-800 dark:text-slate-100">Terjemah: </span>{a.translation}</p>}
-                <AsbabBlock items={a.asbab} />
-              </article>
+                </summary>
+                <div className="px-4 pb-4 sm:px-5 sm:pb-5">
+                  {a.arabicText && (
+                    <div className="mb-4 rounded-2xl border border-amber-200/60 bg-gradient-to-b from-amber-50/70 to-white px-4 py-5 dark:border-amber-400/10 dark:from-[#16231d] dark:to-[#101a1a]">
+                      <p dir="rtl" className="text-right text-2xl leading-[2.2] text-slate-900 dark:text-slate-100 sm:text-3xl" style={{ fontFamily: arabFont }}>{a.arabicText}</p>
+                    </div>
+                  )}
+                  {a.translation && <p className="mb-4 text-sm leading-7 text-slate-600 dark:text-slate-300"><span className="font-semibold text-slate-800 dark:text-slate-100">Terjemah: </span>{a.translation}</p>}
+                  <AsbabBlock items={a.asbab} />
+                </div>
+              </details>
             ))}
           </div>
         )}
