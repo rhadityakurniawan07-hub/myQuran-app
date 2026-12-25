@@ -75,20 +75,54 @@ function MuratalIcon({ className }: { className?: string }) {
 
 function DoaIcon({ className }: { className?: string }) {
   return (
-    <svg
-      viewBox="0 0 24 24"
-      fill="none"
-      stroke="currentColor"
-      strokeWidth={1}
-      strokeLinecap="round"
-      strokeLinejoin="round"
-      className={className}
-      aria-hidden="true"
-    >
-      <circle cx="9.4" cy="5.6" r="2.1" />
-      <path d="M8.7 7.5C7.1 8.7 6.2 10.8 6.2 13.2c0 1.6.6 2.9 1.6 3.8.6.6 1.4.9 2.3.9h6.1a1.9 1.9 0 0 0 0-3.8h-4.4" />
-      <path d="M9.3 9.4c.5 1.9 1.4 3.2 2.5 3.6 1 .3 2.1-.2 3-1.3l.9-1" />
-      <path d="M15.7 10.7c.4-1 1.1-1.9 2-2.4.7-.4 1.3 0 1.1.7-.3 1-1.2 2-2.3 2.5-.7.3-1.2 0-1.1-.5z" />
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+      <path d="M 12.5 18.5
+                 V 5.4
+                 C 12.5 4.5 13.7 4.5 13.7 5.4
+                 V 9.8
+                 C 13.7 10.4 15.3 10.4 15.3 9.8
+                 V 4.6
+                 C 15.3 3.7 16.5 3.7 16.5 4.6
+                 V 9.8
+                 C 16.5 10.4 18.1 10.4 18.1 9.8
+                 V 5.4
+                 C 18.1 4.5 19.3 4.5 19.3 5.4
+                 V 9.8
+                 C 19.3 10.8 20.1 11.2 20.5 10.6
+                 L 20.9 10.2
+                 V 9.8
+                 C 20.9 8.9 22.1 8.9 22.1 9.8
+                 V 17.2
+                 C 22.1 19.6 20.2 20.8 16.8 20.8
+                 C 14.1 20.8 12.5 20.0 12.5 18.5
+                 Z" />
+      {/* Garis lipatan telapak tangan kanan */}
+      <path d="M 19.5 15.0 C 18.0 15.2 16.8 16.0 16.2 17.4" />
+
+      {/* Tangan Kiri (cerminan simetris) */}
+      <g transform="translate(24, 0) scale(-1, 1)">
+        <path d="M 12.5 18.5
+                  V 5.4
+                  C 12.5 4.5 13.7 4.5 13.7 5.4
+                  V 9.8
+                  C 13.7 10.4 15.3 10.4 15.3 9.8
+                  V 4.6
+                  C 15.3 3.7 16.5 3.7 16.5 4.6
+                  V 9.8
+                  C 16.5 10.4 18.1 10.4 18.1 9.8
+                  V 5.4
+                  C 18.1 4.5 19.3 4.5 19.3 5.4
+                  V 9.8
+                  C 19.3 10.8 20.1 11.2 20.5 10.6
+                  L 20.9 10.2
+                  V 9.8
+                  C 20.9 8.9 22.1 8.9 22.1 9.8
+                  V 17.2
+                  C 22.1 19.6 20.2 20.8 16.8 20.8
+                  C 14.1 20.8 12.5 20.0 12.5 18.5
+                  Z" />
+                <path d="M 19.5 15.0 C 18.0 15.2 16.8 16.0 16.2 17.4" />
+              </g>
     </svg>
   )
 }
