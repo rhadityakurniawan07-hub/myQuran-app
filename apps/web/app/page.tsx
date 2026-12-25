@@ -85,18 +85,9 @@ function DoaIcon({ className }: { className?: string }) {
       className={className}
       aria-hidden="true"
     >
-      {/* Peci/kopiah di atas kepala */}
-      <path d="M26.7 13.3 L42.7 13.3" />
-      {/* Kepala */}
-      <ellipse cx="34.7" cy="16" rx="6.7" ry="5.3" />
-      {/* Badan punggung melengkung menghadap kanan */}
-      <path d="M29.3 24 Q24 29.3 21.3 37.3" />
-      <path d="M21.3 37.3 L26.7 48" />
-      {/* Tangan berdoa di depan */}
-      <path d="M32 26.7 L40 40 L48 29.3" />
-      {/* Kaki bersimpuh */}
-      <path d="M18.7 48 L50.7 48" />
-      <path d="M13.3 53.3 L21.3 48" />
+      {/* Dua telapak tangan menengadah: jari mengarah ke atas */}
+      <path d="M14 36 L12 26 L17 20 L19 27 L25 20 L27 26 L30.5 36 Z" />
+      <path d="M50 36 L52 26 L47 20 L45 27 L39 20 L37 26 L33.5 36 Z" />
     </svg>
   )
 }
@@ -113,22 +104,23 @@ function TajwidIcon({ className }: { className?: string }) {
       className={className}
       aria-hidden="true"
     >
-      {/* Simbol Arab kiri: lingkaran kecil */}
-      <circle cx="21.3" cy="21.3" r="2.7" />
-      {/* Simbol Arab tengah: garis miring */}
-      <path d="M26.7 26.7 L34.7 21.3" />
-      {/* Simbol Arab kanan: lengkungan koma */}
-      <path d="M40 24 Q42.7 18.7 45.3 24" />
-      {/* Bingkai mushaf: garis horizontal atas */}
-      <path d="M13.3 37.3 L50.7 37.3" />
-      {/* Bingkai mushaf: garis horizontal bawah */}
-      <path d="M10.7 53.3 L53.3 53.3" />
-      {/* Garis vertikal 1 */}
-      <path d="M24 37.3 L24 53.3" />
-      {/* Garis vertikal 2 */}
-      <path d="M32 37.3 L32 53.3" />
-      {/* Garis vertikal 3 */}
-      <path d="M40 37.3 L40 53.3" />
+      {/* Buku terbuka: halaman kiri */}
+      <path d="M14 22 L32 22 L32 44 Q24 48 14 44 Z" />
+      {/* Buku terbuka: halaman kanan */}
+      <path d="M32 22 L50 22 L50 44 Q40 48 32 44 Z" />
+      {/* Garis teks halaman kiri */}
+      <path d="M16 32 L26 32" />
+      <path d="M16 37 L24 37" />
+      {/* Garis teks halaman kanan */}
+      <path d="M36 32 L46 32" />
+      <path d="M36 37 L44 37" />
+      {/* Garis pen */}
+      <path d="M14 52 L46 52" />
+      <path
+        d="M46 52 L52 52 L49 58 Z"
+        fill="currentColor"
+        stroke="none"
+      />
     </svg>
   )
 }
@@ -145,20 +137,12 @@ function AsbabunNuzulIcon({ className }: { className?: string }) {
       className={className}
       aria-hidden="true"
     >
-      {/* Kaligrafi atas: lengkungan awan */}
-      <path d="M24 16 Q29.3 13.3 34.7 16" />
-      {/* Kaligrafi tengah: guratan melengkung */}
-      <path d="M24 24 Q29.3 29.3 34.7 24" />
-      {/* Titik kiri */}
-      <path d="M18.7 26.7 L21.3 26.7" />
-      {/* Titik kanan */}
-      <path d="M40 24 L42.7 24" />
-      {/* Buku terbuka: halaman kiri */}
-      <path d="M10.7 42.7 Q16 45.3 32 48" />
-      {/* Buku terbuka: halaman kanan */}
-      <path d="M53.3 42.7 Q48 45.3 32 48" />
-      {/* Garis dasar buku */}
-      <path d="M32 48 L32 53.3" />
+      {/* Buku */}
+      <path d="M16 38 L48 38 L48 50 L16 50 Z" />
+      {/* Rantai lampu (lentera) */}
+      <path d="M32 6 V14" />
+      <path d="M26 14 L38 14 L36 28 L28 28 Z" />
+      <path d="M32 28 L35 36 L29 36 Z" />
     </svg>
   )
 }
