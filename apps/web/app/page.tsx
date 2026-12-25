@@ -76,7 +76,7 @@ function MuratalIcon({ className }: { className?: string }) {
 function DoaIcon({ className }: { className?: string }) {
   return (
     <svg
-      viewBox="0 0 64 64"
+      viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
       strokeWidth={1.5}
@@ -85,9 +85,11 @@ function DoaIcon({ className }: { className?: string }) {
       className={className}
       aria-hidden="true"
     >
-      {/* Dua telapak tangan menengadah: jari mengarah ke atas */}
-      <path d="M14 36 L12 26 L17 20 L19 27 L25 20 L27 26 L30.5 36 Z" />
-      <path d="M50 36 L52 26 L47 20 L45 27 L39 20 L37 26 L33.5 36 Z" />
+      <path d="M12 14V4a2 2 0 0 0-4 0v3c0 1.5-1 3-1 4v1c0 1-.667 1.667-1 2l-3.5 3.5" />
+      <path d="M12 4a2 2 0 0 1 4 0v3c0 1.5 1 3 1 4v1c0 1 .667 1.667 1 2l3.5 3.5" />
+      <path d="m17.5 21.5-4.328-4.328A4 4 0 0 1 12 14.343a4 4 0 0 1-1.172 2.829L6.5 21.5" />
+      <path d="m2 17 5 5" />
+      <path d="m22 17-5 5" />
     </svg>
   )
 }
@@ -95,7 +97,7 @@ function DoaIcon({ className }: { className?: string }) {
 function TajwidIcon({ className }: { className?: string }) {
   return (
     <svg
-      viewBox="0 0 64 64"
+      viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
       strokeWidth={1.5}
@@ -104,23 +106,12 @@ function TajwidIcon({ className }: { className?: string }) {
       className={className}
       aria-hidden="true"
     >
-      {/* Buku terbuka: halaman kiri */}
-      <path d="M14 22 L32 22 L32 44 Q24 48 14 44 Z" />
-      {/* Buku terbuka: halaman kanan */}
-      <path d="M32 22 L50 22 L50 44 Q40 48 32 44 Z" />
-      {/* Garis teks halaman kiri */}
-      <path d="M16 32 L26 32" />
-      <path d="M16 37 L24 37" />
-      {/* Garis teks halaman kanan */}
-      <path d="M36 32 L46 32" />
-      <path d="M36 37 L44 37" />
-      {/* Garis pen */}
-      <path d="M14 52 L46 52" />
-      <path
-        d="M46 52 L52 52 L49 58 Z"
-        fill="currentColor"
-        stroke="none"
-      />
+      <path d="M12 5v16" />
+      <path d="M16 13h2" />
+      <path d="M16 9h2" />
+      <path d="M20.001 19A2 2 0 0 0 22 17V5a2 2 0 0 0-1.999-2L16 3.002A5 5 0 0 0 12 5a5 5 0 0 0-4-2H4a2 2 0 0 0-2 2v12a2 2 0 0 0 1.999 2H8a5 5 0 0 1 4 2 5 5 0 0 1 4-2z" />
+      <path d="M6 13h2" />
+      <path d="M6 9h2" />
     </svg>
   )
 }
@@ -128,7 +119,7 @@ function TajwidIcon({ className }: { className?: string }) {
 function AsbabunNuzulIcon({ className }: { className?: string }) {
   return (
     <svg
-      viewBox="0 0 64 64"
+      viewBox="0 0 24 24"
       fill="none"
       stroke="currentColor"
       strokeWidth={1.5}
@@ -137,12 +128,10 @@ function AsbabunNuzulIcon({ className }: { className?: string }) {
       className={className}
       aria-hidden="true"
     >
-      {/* Buku */}
-      <path d="M16 38 L48 38 L48 50 L16 50 Z" />
-      {/* Rantai lampu (lentera) */}
-      <path d="M32 6 V14" />
-      <path d="M26 14 L38 14 L36 28 L28 28 Z" />
-      <path d="M32 28 L35 36 L29 36 Z" />
+      <path d="M15 12h-5" />
+      <path d="M15 8h-5" />
+      <path d="M19 17V5a2 2 0 0 0-2-2H4" />
+      <path d="M8 21h12a2 2 0 0 0 2-2v-1a1 1 0 0 0-1-1H11a1 1 0 0 0-1 1v1a2 2 0 1 1-4 0V5a2 2 0 1 0-4 0v2a1 1 0 0 0 1 1h3" />
     </svg>
   )
 }
