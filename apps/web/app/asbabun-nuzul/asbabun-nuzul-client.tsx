@@ -187,7 +187,7 @@ export default function AsbabunNuzulClient() {
               {!ayahData.keyMissing && !ayahData.error && surahData?.surahNumber === ayahData.surahNumber && surahData.ayats.length > 0 && (
                 <div className="mt-3 flex flex-wrap gap-2">
                   <span className="mr-1 text-xs text-slate-500 dark:text-slate-400">Ayat dengan konteks di surah ini:</span>
-                  {surahData.ayats.slice(0, 24).map((a) => (
+                  {surahData.ayats.map((a) => (
                     <button key={a.ayahNumber} onClick={() => void searchAyah(`${ayahData.surahNumber}:${a.ayahNumber}`)} className="rounded-full border border-emerald-200 bg-white px-2.5 py-1 text-[11px] font-medium text-emerald-700 hover:bg-emerald-50 dark:border-emerald-500/20 dark:bg-slate-800 dark:text-emerald-300 dark:hover:bg-emerald-500/10">
                       {ayahData.surahNumber}:{a.ayahNumber}
                     </button>
