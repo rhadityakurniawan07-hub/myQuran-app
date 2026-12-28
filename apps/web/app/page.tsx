@@ -111,6 +111,9 @@ export default function Page() {
                   <span className={`w-14 h-14 sm:w-16 sm:h-16 rounded-full border flex items-center justify-center ${isActive ? "border-emerald-400 bg-emerald-50 dark:bg-emerald-900/30 shadow-[0_0_20px_rgba(16,185,129,0.5)]" : "border-emerald-300/40 bg-white/60 dark:bg-slate-900/40"}`}>
                     <Icon className="w-7 h-7 sm:w-8 sm:h-8" />
                   </span>
+                  <span className={`text-xs sm:text-sm mt-1 whitespace-nowrap ${isActive ? "font-semibold opacity-100" : "opacity-70"}`}>
+                    {item.label}
+                  </span>
                 </Link>
               </div>
             )
