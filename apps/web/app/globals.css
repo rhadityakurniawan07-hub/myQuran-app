@@ -6,25 +6,25 @@
 
 @layer base {
   :root {
-    --background: 222.2 84% 4.9%;
+    --background: 198 60% 4%;
     --foreground: 210 40% 98%;
-    --card: 222.2 84% 4.9%;
+    --card: 198 55% 6%;
     --card-foreground: 210 40% 98%;
-    --popover: 222.2 84% 4.9%;
+    --popover: 198 55% 6%;
     --popover-foreground: 210 40% 98%;
-    --primary: 152 76% 41%;
+    --primary: 160 84% 39%;
     --primary-foreground: 0 0% 100%;
-    --secondary: 217.2 32.6% 17.5%;
+    --secondary: 200 30% 12%;
     --secondary-foreground: 210 40% 98%;
-    --muted: 217.2 32.6% 17.5%;
-    --muted-foreground: 215 20.2% 65.1%;
-    --accent: 217.2 32.6% 17.5%;
+    --muted: 200 25% 14%;
+    --muted-foreground: 215 20% 65%;
+    --accent: 200 30% 14%;
     --accent-foreground: 210 40% 98%;
     --destructive: 0 62.8% 30.6%;
     --destructive-foreground: 210 40% 98%;
-    --border: 217.2 32.6% 17.5%;
-    --input: 217.2 32.6% 17.5%;
-    --ring: 152 76% 41%;
+    --border: 200 25% 18%;
+    --input: 200 25% 18%;
+    --ring: 160 84% 39%;
     --radius: 0.75rem;
   }
 }
@@ -34,7 +34,8 @@
     @apply border-border;
   }
   body {
-    @apply bg-background text-foreground;
+    @apply bg-[#040b10] text-foreground;
+    font-family: var(--font-sans-ui), 'Plus Jakarta Sans', system-ui, sans-serif;
   }
 }
 
@@ -43,5 +44,8 @@
     font-family: "Amiri", "Traditional Arabic", serif;
     direction: rtl;
     text-align: right;
+  }
+  .font-display-serif {
+    font-family: var(--font-serif-display), 'Playfair Display', Georgia, serif;
   }
 }

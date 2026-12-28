@@ -1,137 +1,249 @@
-"use client"
-import { useState, useRef } from "react"
-import Link from "next/link"
+﻿"use client"
+import { useState } from "react"
+import { useRouter } from "next/navigation"
 
 const ITEMS = [
-  { label: "Al-Qur'an", href: "/quran" },
-  { label: "Dzikir", href: "/zikir" },
-  { label: "Muratal", href: "/murottal" },
-  { label: "Doa", href: "/doa" },
-  { label: "Hukum Tajwid", href: "/tajwid" },
-  { label: "Asbabun Nuzul", href: "/asbabun-nuzul" },
-  { label: "Hadis", href: "/hadith" },
-]
+  { label: "Al-Qur'an", href: "/quran", icon: "quran" },
+  { label: "Dzikir", href: "/zikir", icon: "tasbih" },
+  { label: "Murattal", href: "/murottal", icon: "murattal" },
+  { label: "Doa", href: "/doa", icon: "doa" },
+  { label: "Hukum Tajwid", href: "/tajwid", icon: "tajwid" },
+  { label: "Asbabun Nuzul", href: "/asbabun-nuzul", icon: "asbab" },
+  { label: "Hadis", href: "/hadith", icon: "hadis" },
+] as const
 
 const STEP = 360 / ITEMS.length
+// positions: index 0 at 12:00, then clockwise. Our ITEMS order is arranged so visual matches spec
+// spec clockwise from 12: Dzikir(active), Murattal, Doa, Hukum Tajwid, Asbabun Nuzul, Hadis, Al-Qur'an
+const ORDER = [1, 2, 3, 4, 5, 6, 0] // maps slot (0=top, clockwise) -> ITEMS index
+const SLOT_OF: number[] = Array(7).fill(0)
+ORDER.forEach((itemIdx, slot) => { SLOT_OF[itemIdx] = slot })
 
-function QuranIcon({ className }: { className?: string }) {
+function NodeIcon({ name, active }: { name: string; active: boolean }) {
+  const c = active ? "#6ee7b7" : "#9fb0bd"
+  const sw = 1.5
+  const common = { fill: "none", stroke: c, strokeWidth: sw, strokeLinecap: "round" as const, strokeLinejoin: "round" as const }
   return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
-      <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
-      <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
-      <path d="M8 7h8" />
-      <path d="M8 11h8" />
-      <path d="M8 15h5" />
+    <svg viewBox="0 0 24 24" className="w-6 h-6 sm:w-7 sm:h-7" aria-hidden="true">
+      {name === "quran" && (<><path {...common} d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" /><path {...common} d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" /><path {...common} d="M8 7h8M8 11h8M8 15h5" /></>)}
+      {name === "tasbih" && (() => { const beads: [number,number][] = [[12,3.5],[15.3,4.8],[17.2,7.6],[17.5,11],[15.8,14],[13,15.8],[9.8,15.5],[7.2,13.2],[6.2,10],[7,6.8],[9.2,4.5]]; return <g>{beads.map(([cx,cy],i)=><circle key={i} cx={cx} cy={cy} r={1.3} fill="none" stroke={c} strokeWidth={1.3}/>)}<circle cx="11.2" cy="18.2" r={1.3} fill="none" stroke={c} strokeWidth={1.3}/><path d="M10.5 16.5l.5 1" stroke={c} strokeWidth={1.2} strokeLinecap="round"/><path d="M11.2 19.6v1.6m-1 .3h2" stroke={c} strokeWidth={1.1} strokeLinecap="round"/></g> })()}
+      {name === "murattal" && (<><path {...common} d="M11 5 6 9H2v6h4l5 4V5z" /><path {...common} d="M15 9a4 4 0 0 1 0 6" /><path {...common} d="M18.5 6.5a7 7 0 0 1 0 11" /></>)}
+      {name === "doa" && (<><path {...common} d="M12 5v14" /><path {...common} d="M8 8c0-1.7 1.8-3 4-3s4 1.3 4 3" /><path {...common} d="M7 19h10" /></>)}
+      {name === "tajwid" && (<><path {...common} d="M4 6h16M4 12h16M4 18h9" /><path {...common} d="m17 15 2 2 2-2M19 17v-4" /></>)}
+      {name === "asbab" && (<><path {...common} d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" /><path {...common} d="M14 2v6h6M12 11v6M9 14h6" /></>)}
+      {name === "hadis" && (<><path {...common} d="M5 3h12a2 2 0 0 1 2 2v14l-3-2-3 2-3-2-3 2V5a2 2 0 0 1 2-2z" /><path {...common} d="M8 8h6M8 12h5" /></>)}
     </svg>
   )
 }
-function TasbihIcon({ className }: { className?: string }) {
-  const beads: [number, number][] = [[45, 26], [43, 32.5], [38.5, 37], [32, 39], [25.5, 37], [20.7, 32.5], [19, 26], [20.7, 19.5], [25.5, 15], [32, 13], [38.5, 15], [43, 19.5]]
+
+function Mandala() {
+  // geometric octagram/circle rings behind nodes
+  const r1 = 118
+  const r2 = 86
+  const r3 = 150
+  const pts = (r: number) => Array.from({ length: 8 }, (_, i) => { const a = (Math.PI / 4) * i - Math.PI / 2; return [200 + r * Math.cos(a), 200 + r * Math.sin(a)] })
+  const outer = pts(r1)
+  const inner = pts(r2)
+  const poly = (p: number[][]) => p.map(x => x.join(",")).join(" ")
   return (
-    <svg viewBox="0 0 64 64" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" className={className} aria-hidden="true">
-      {beads.map(([cx, cy], i) => (<circle key={i} cx={cx} cy={cy} r={2} />))}
-      <circle cx="32" cy="43" r="2.5" />
+    <svg viewBox="0 0 400 400" className="absolute inset-0 w-full h-full" aria-hidden="true">
+      <defs>
+        <filter id="glowG" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3" result="b" /><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        <filter id="glowA" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3" result="b" /><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
+        <radialGradient id="centerGlow" cx="50%" cy="45%" r="50%">
+          <stop offset="0%" stopColor="#10b981" stopOpacity="0.22" />
+          <stop offset="60%" stopColor="#059669" stopOpacity="0.08" />
+          <stop offset="100%" stopColor="#059669" stopOpacity="0" />
+        </radialGradient>
+      </defs>
+      <circle cx="200" cy="200" r="155" fill="url(#centerGlow)" />
+      {/* outer ring */}
+      <circle cx="200" cy="200" r="150" fill="none" stroke="#1a3a3a" strokeWidth="0.8" />
+      <circle cx="200" cy="200" r="86" fill="none" stroke="#1a3a3a" strokeWidth="0.8" />
+      {/* octagram squares */}
+      <polygon points={poly(outer)} fill="none" stroke="#1f4a45" strokeWidth="0.8" />
+      <polygon points={poly(pts(r1).map(([x,y],i)=>{ const a=(Math.PI/4)*i - Math.PI/2 + Math.PI/8; return [200+r1*Math.cos(a),200+r1*Math.sin(a)] }))} fill="none" stroke="#1f4a45" strokeWidth="0.8" />
+      <polygon points={poly(inner)} fill="none" stroke="#1f4a45" strokeWidth="0.7" />
+      {/* spokes */}
+      {outer.map(([x,y],i)=> <line key={i} x1={200} y1={200} x2={x} y2={y} stroke="#183a3a" strokeWidth="0.6" />)}
+      {/* left emerald glow arc (top-left to bottom-left) */}
+      <g filter="url(#glowG)">
+        <path d="M 200 50 A 150 150 0 0 0 70 290" fill="none" stroke="#34d399" strokeWidth="1.2" strokeOpacity="0.7" />
+        <path d="M 200 82 A 118 118 0 0 0 98 272" fill="none" stroke="#34d399" strokeWidth="0.8" strokeOpacity="0.45" />
+      </g>
+      {/* right gold glow arc (top-right to bottom-right) */}
+      <g filter="url(#glowA)">
+        <path d="M 200 50 A 150 150 0 0 1 330 290" fill="none" stroke="#f59e0b" strokeWidth="1.2" strokeOpacity="0.7" />
+        <path d="M 200 82 A 118 118 0 0 1 302 272" fill="none" stroke="#fbbf24" strokeWidth="0.8" strokeOpacity="0.45" />
+      </g>
+      {/* small node diamonds on the ring for each slot */}
+      {Array.from({length:8},(_,i)=>{ const a=(Math.PI/4)*i - Math.PI/2; const x=200+150*Math.cos(a); const y=200+150*Math.sin(a); const gold = i===1||i===2||i===3; const col = gold?"#f59e0b":"#34d399"; return <g key={i} transform={`translate(${x},${y}) rotate(${i*45})`}><rect x={-3} y={-3} width={6} height={6} fill="none" stroke={col} strokeWidth="0.8" opacity="0.9"/><rect x={-1.2} y={-1.2} width={2.4} height={2.4} fill={col} opacity="0.8"/></g> })}
+      {/* inner star accent */}
+      <polygon points={poly(pts(52).map(([x,y],i)=>{ const a=(Math.PI/4)*i - Math.PI/2 + Math.PI/8; return [200+28*Math.cos(a),200+28*Math.sin(a)] as [number,number]}))} fill="none" stroke="#1f6a5a" strokeWidth="0.6" opacity="0.7" />
+      <polygon points={poly(Array.from({length:8},(_,i)=>{const a=(Math.PI/4)*i-Math.PI/2; return [200+52*Math.cos(a),200+52*Math.sin(a)] as [number,number]}))} fill="none" stroke="#1f6a5a" strokeWidth="0.6" opacity="0.7" />
     </svg>
   )
 }
-function MuratalIcon({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
-      <path d="M11 5L6 9H2v6h4l5 4V5z" />
-      <path d="M15.5 8.5a5 5 0 0 1 0 7" />
-      <path d="M18 6a8 8 0 0 1 0 12" />
-    </svg>
-  )
-}
-function DoaIcon({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth="1.3" strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
-      <path d="M12 6v12" />
-    </svg>
-  )
-}
-function TajwidIcon({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
-      <path d="M4 6h16" />
-      <path d="M4 12h16" />
-      <path d="M4 18h10" />
-      <path d="M18 16l2 2 2-2" />
-    </svg>
-  )
-}
-function AsbabunNuzulIcon({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
-      <path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z" />
-      <polyline points="14 2 14 8 20 8" />
-      <path d="M12 11v6" />
-      <path d="M9 14h6" />
-    </svg>
-  )
-}
-function HadithIcon({ className }: { className?: string }) {
-  return (
-    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
-      <path d="M4 4h16v16H4z" />
-      <path d="M8 8h8" />
-      <path d="M8 12h8" />
-      <path d="M8 16h5" />
-    </svg>
-  )
-}
-const ICONS = [QuranIcon, TasbihIcon, MuratalIcon, DoaIcon, TajwidIcon, AsbabunNuzulIcon, HadithIcon] as const
 
 export default function Page() {
-  const [activeIndex, setActiveIndex] = useState(0)
-  const wheelRef = useRef<HTMLDivElement>(null)
-
-  const rotate = (dir: number) => setActiveIndex(i => (i + dir + ITEMS.length) % ITEMS.length)
-
-  const handleKey = (e: React.KeyboardEvent) => {
-    if (e.key === "ArrowLeft") rotate(-1)
-    if (e.key === "ArrowRight") rotate(1)
+  const [active, setActive] = useState(1) // Dzikir
+  const router = useRouter()
+  const rotate = (dir: number) => setActive((i) => (i + dir + ITEMS.length) % ITEMS.length)
+  const onNodeClick = (idx: number) => {
+    const item = ITEMS[idx]
+    if (!item) return
+    if (idx === active) router.push(item.href)
+    else setActive(idx)
   }
 
+  // radial layout: radius in percent of container
+  const radius = 42 // percent
   return (
-    <main className="min-h-screen bg-[#fdfbf7] text-gray-900 dark:bg-slate-950 dark:text-slate-100 flex flex-col items-center justify-center px-6">
-      <h1 className="mb-10 font-serif text-xl font-bold">Pendamping Ibadah</h1>
-      <div ref={wheelRef} tabIndex={0} onKeyDown={handleKey} className="relative w-72 h-72 sm:w-96 sm:h-96 outline-none mx-auto">
-        <div
-          className="absolute inset-0 transition-transform duration-300 ease-out"
-          style={{ transform: `rotate(${-activeIndex * STEP}deg)` }}
-        >
-          {ITEMS.map((item, i) => {
-            const Icon = ICONS[i] as any
-            const angle = i * STEP
-            const isActive = i === activeIndex
-            return (
-              <div
-                key={item.href}
-                className="absolute left-1/2 top-1/2"
-                style={{ transform: `translate(-50%, -50%) rotate(${angle}deg) translateY(-140px) rotate(${-angle + activeIndex * STEP}deg)` }}
-              >
-                <Link
-                  href={isActive ? item.href : "#"}
-                  onClick={e => { if (!isActive) { e.preventDefault(); setActiveIndex(i) } }}
-                  className={`flex flex-col items-center gap-1 transition-all ${isActive ? "scale-125 text-emerald-600 dark:text-emerald-300" : "scale-90 opacity-60"}`}
-                >
-                  <span className={`w-14 h-14 sm:w-16 sm:h-16 rounded-full border flex items-center justify-center ${isActive ? "border-emerald-400 bg-emerald-50 dark:bg-emerald-900/30 shadow-[0_0_20px_rgba(16,185,129,0.5)]" : "border-emerald-300/40 bg-white/60 dark:bg-slate-900/40"}`}>
-                    <Icon className="w-7 h-7 sm:w-8 sm:h-8" />
-                  </span>
-                  <span className={`text-xs sm:text-sm mt-1 whitespace-nowrap ${isActive ? "font-semibold opacity-100" : "opacity-70"}`}>
-                    {item.label}
-                  </span>
-                </Link>
+    <main className="relative min-h-[calc(100vh-56px)] overflow-hidden bg-[#040b10] text-white flex items-center justify-center px-4 py-6">
+      {/* background gradient */}
+      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_55%_at_50%_35%,#0a2a2a_0%,#07181e_35%,#040b10_75%)]" />
+      {/* islamic arabesque pattern */}
+      <svg className="pointer-events-none absolute inset-0 w-full h-full opacity-[0.13]" aria-hidden="true">
+        <defs>
+          <pattern id="arab" x="0" y="0" width="120" height="120" patternUnits="userSpaceOnUse">
+            <g fill="none" stroke="#34d399" strokeWidth="0.8">
+              <circle cx="60" cy="60" r="28" />
+              <circle cx="60" cy="60" r="12" />
+              <path d="M60 32 L88 60 L60 88 L32 60 Z" />
+              <path d="M60 0 L72 12 L60 24 L48 12 Z M120 60 L108 72 L96 60 L108 48 Z M60 120 L48 108 L60 96 L72 108 Z M0 60 L12 48 L24 60 L12 72 Z" />
+              <path d="M32 32 Q60 48 88 32 Q72 60 88 88 Q60 72 32 88 Q48 60 32 32 Z" />
+            </g>
+          </pattern>
+          <radialGradient id="patFade" cx="50%" cy="35%" r="60%">
+            <stop offset="0%" stopColor="white" stopOpacity="1" />
+            <stop offset="100%" stopColor="white" stopOpacity="0" />
+          </radialGradient>
+          <mask id="patMask"><rect width="100%" height="100%" fill="url(#patFade)" /></mask>
+        </defs>
+        <rect width="100%" height="100%" fill="url(#arab)" mask="url(#patMask)" />
+      </svg>
+      {/* bottom corner ornaments */}
+      <svg className="pointer-events-none absolute left-0 bottom-0 w-56 h-56 sm:w-72 sm:h-72 opacity-40" viewBox="0 0 200 200" fill="none" stroke="#5f7f8f" strokeWidth="0.8" aria-hidden="true">
+        <path d="M-10 200 L60 130 L60 80 L100 40 L140 80 L140 130 L200 200" />
+        <path d="M-10 170 L50 110 L50 80 L100 30 L150 80 L150 110 L210 170" />
+        <path d="M20 200 L60 160 L100 200 L140 160 L180 200" />
+        <path d="M60 130 L100 90 L140 130 L100 170 Z" />
+        <circle cx="100" cy="130" r="18" />
+        <path d="M100 40 L100 10 M60 80 L30 80 M140 80 L170 80" />
+      </svg>
+      <svg className="pointer-events-none absolute right-0 bottom-0 w-56 h-56 sm:w-72 sm:h-72 opacity-40 scale-x-[-1]" viewBox="0 0 200 200" fill="none" stroke="#5f7f8f" strokeWidth="0.8" aria-hidden="true">
+        <path d="M-10 200 L60 130 L60 80 L100 40 L140 80 L140 130 L200 200" />
+        <path d="M-10 170 L50 110 L50 80 L100 30 L150 80 L150 110 L210 170" />
+        <path d="M20 200 L60 160 L100 200 L140 160 L180 200" />
+        <path d="M60 130 L100 90 L140 130 L100 170 Z" />
+        <circle cx="100" cy="130" r="18" />
+        <path d="M100 40 L100 10 M60 80 L30 80 M140 80 L170 80" />
+      </svg>
+
+      {/* mihrab */}
+      <div className="relative w-full max-w-[760px] mx-auto">
+        <div className="relative mx-auto w-full max-w-[620px] min-h-[660px] sm:min-h-[740px] pt-10 sm:pt-12 pb-10 px-6">
+          {/* arch frame */}
+          <svg className="absolute inset-0 w-full h-full" viewBox="0 0 620 760" preserveAspectRatio="none" aria-hidden="true">
+            <defs>
+              <linearGradient id="archFill" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="#0d2a30" />
+                <stop offset="45%" stopColor="#081a20" />
+                <stop offset="100%" stopColor="#061217" />
+              </linearGradient>
+              <linearGradient id="archFill2" x1="0" y1="0" x2="0" y2="1">
+                <stop offset="0%" stopColor="#0f3338" />
+                <stop offset="100%" stopColor="#08181d" />
+              </linearGradient>
+              <filter id="archGlow" x="-5%" y="-2%" width="110%" height="106%">
+                <feGaussianBlur stdDeviation="6" result="b" />
+                <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+              <filter id="innerGlow" x="-10%" y="-5%" width="120%" height="110%">
+                <feGaussianBlur stdDeviation="10" result="b" />
+                <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
+              </filter>
+            </defs>
+            {/* outer glow */}
+            <path d="M70 760 L70 300 Q70 170 170 120 Q230 95 270 70 L310 30 L350 70 Q390 95 450 120 Q550 170 550 300 L550 760 Z" fill="none" stroke="#1a5a55" strokeWidth="2" opacity="0.35" filter="url(#archGlow)" />
+            {/* outer frame */}
+            <path d="M52 760 L52 295 Q52 155 160 102 Q225 76 272 48 L310 12 L348 48 Q395 76 460 102 Q568 155 568 295 L568 760 Z" fill="#0b2228" stroke="#1f4d52" strokeWidth="2.5" />
+            {/* mid frame */}
+            <path d="M72 760 L72 302 Q72 175 172 124 Q232 100 274 74 L310 38 L346 74 Q388 100 448 124 Q548 175 548 302 L548 760 Z" fill="url(#archFill2)" stroke="#2a6a66" strokeWidth="1.5" />
+            {/* inner frame */}
+            <path d="M92 760 L92 310 Q92 195 185 145 Q242 122 280 96 L310 64 L340 96 Q378 122 435 145 Q528 195 528 310 L528 760 Z" fill="url(#archFill)" stroke="#3a8a7a" strokeWidth="1" opacity="0.9" />
+            {/* inner edge highlight */}
+            <path d="M104 760 L104 316 Q104 208 192 160 Q246 138 284 112 L310 84 L336 112 Q374 138 428 160 Q516 208 516 316 L516 760 Z" fill="none" stroke="#5fd4b8" strokeWidth="0.8" opacity="0.35" />
+            {/* inner ambient glow */}
+            <ellipse cx="310" cy="360" rx="170" ry="200" fill="#10b981" opacity="0.04" filter="url(#innerGlow)" />
+            {/* top ornament */}
+            <g transform="translate(310,58)" fill="none" stroke="#5fd4b8" strokeWidth="0.9" opacity="0.7">
+              <path d="M0-28 L8-14 L24-14 L11-4 L16 12 L0 2 L-16 12 L-11-4 L-24-14 L-8-14 Z" />
+              <circle cx="0" cy="-4" r="4" />
+            </g>
+            {/* stepped shoulder details */}
+            <g stroke="#4db6a0" strokeWidth="0.8" fill="none" opacity="0.45">
+              <path d="M120 300 L120 260 L150 230" /><path d="M500 300 L500 260 L470 230" />
+              <path d="M135 290 L135 262 L160 240" /><path d="M485 290 L485 262 L460 240" />
+            </g>
+          </svg>
+
+          {/* content */}
+          <div className="relative z-10 flex flex-col items-center">
+            <h1 className="font-serif text-[22px] sm:text-[28px] font-bold tracking-wide text-white mt-6 sm:mt-10 mb-2 text-center font-display-serif">
+              Pendamping Ibadah
+            </h1>
+
+            <div className="relative w-[300px] h-[300px] sm:w-[400px] sm:h-[400px] mt-4 sm:mt-6">
+              <Mandala />
+              {ITEMS.map((item, i) => {
+                const slot = SLOT_OF[i] ?? 0
+                const angle = (slot * STEP - 90) * (Math.PI / 180)
+                const left = 50 + radius * Math.cos(angle)
+                const top = 50 + radius * Math.sin(angle)
+                const isActive = i === active
+                return (
+                  <button
+                    key={item.label}
+                    onClick={() => onNodeClick(i)}
+                    className="absolute flex flex-col items-center gap-2 outline-none"
+                    style={{ left: `${left}%`, top: `${top}%`, transform: "translate(-50%, -50%)" }}
+                    aria-label={item.label}
+                    aria-current={isActive ? "true" : undefined}
+                  >
+                    <span
+                      className={[
+                        "flex items-center justify-center rounded-full border transition-all duration-300",
+                        isActive
+                          ? "w-16 h-16 sm:w-[76px] sm:h-[76px] border-[#34d399] bg-[#0d2a24] text-[#6ee7b7] shadow-[0_0_0_2px_rgba(52,211,153,0.15),0_0_28px_rgba(16,185,129,0.55),0_0_60px_rgba(16,185,129,0.2)]"
+                          : "w-[54px] h-[54px] sm:w-[64px] sm:h-[64px] border-[#26454d] bg-[#08161c]/90 text-[#8fa3ad] hover:border-[#3a6a6a] hover:text-[#c7d6dd]",
+                      ].join(" ")}
+                    >
+                      <NodeIcon name={item.icon} active={isActive} />
+                    </span>
+                    <span className={`text-[11px] sm:text-[13px] whitespace-nowrap tracking-wide transition-colors duration-300 ${isActive ? "text-[#34d399] font-semibold" : "text-[#9ca3af] font-medium"}`}>
+                      {item.label}
+                    </span>
+                  </button>
+                )
+              })}
+              {/* center soft glow */}
+              <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-24 h-24 rounded-full bg-emerald-500/10 blur-2xl pointer-events-none" />
+            </div>
+
+            <div className="mt-6 sm:mt-8 flex flex-col items-center gap-4">
+              <p className="text-[15px] sm:text-base font-semibold text-white tracking-wide">{ITEMS[active]?.label}</p>
+              <div className="flex items-center gap-2">
+                <button onClick={() => rotate(-1)} aria-label="Sebelumnya" className="w-8 h-8 rounded-[6px] bg-[#0a161f] border border-[#1f333f] text-[#cbd5e1] flex items-center justify-center hover:bg-[#12232f] hover:border-[#2f4a59] transition-colors">
+                  <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="m15 18-6-6 6-6"/></svg>
+                </button>
+                <button onClick={() => rotate(1)} aria-label="Berikutnya" className="w-8 h-8 rounded-[6px] bg-[#0a161f] border border-[#1f333f] text-[#cbd5e1] flex items-center justify-center hover:bg-[#12232f] hover:border-[#2f4a59] transition-colors">
+                  <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="m9 18 6-6-6-6"/></svg>
+                </button>
               </div>
-            )
-          })}
+            </div>
+          </div>
         </div>
-      </div>
-      <p className="mt-6 font-semibold text-lg">{ITEMS[activeIndex]!.label}</p>
-      <div className="flex gap-4 mt-4">
-        <button onClick={() => rotate(-1)} className="px-4 py-2 rounded-lg border">‹</button>
-        <button onClick={() => rotate(1)} className="px-4 py-2 rounded-lg border">›</button>
       </div>
     </main>
   )
