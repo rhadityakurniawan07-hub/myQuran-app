@@ -1,4 +1,4 @@
-const BASE = "https://api-hadis-indonesia.vercel.app"
+const BASE = "https://hadisbooks.vercel.app"
 const TIMEOUT = 10000
 const cache = new Map<string, unknown>()
 
@@ -30,52 +30,53 @@ async function fetchJson(url: string): Promise<any> {
 }
 
 export async function ping() {
-  const json = await fetchJson(`${BASE}/ping`)
-  return json?.status === "ok"
+  try {
+    const json = await fetchJson(`${BASE}/books`)
+    return Array.isArray(json?.data)
+  } catch {
+    return false
+  }
 }
 
-export type Perawi = { name: string; slug: string; total: number; id: number }
+export type Perawi = { name: string; slug: string; total: number; id: string }
 export async function listPerawi(): Promise<Perawi[]> {
-  const json = await fetchJson(`${BASE}/hadith`)
+  const json = await fetchJson(`${BASE}/books`)
   const arr = Array.isArray(json?.data) ? json.data : []
-  return arr.map((p: any) => ({ name: p.name, slug: p.slug, total: p.total, id: p.id }))
+  return arr.map((p: any) => ({ name: p.name, slug: p.id, total: p.available, id: p.id }))
 }
 
-export async function listHadis(perawi: string, page = 1, limit = 20) {
-  const json = await fetchJson(`${BASE}/hadith/${perawi}?page=${page}&limit=${limit}`)
-  const items = Array.isArray(json?.data?.items) ? json.data.items : []
-  return { items, pagination: json?.data?.pagination ?? null }
+export type ListResult = { items: any[]; total: number }
+export async function listHadis(slug: string, start: number, limit = 20): Promise<ListResult> {
+  const end = start + limit - 1
+  const json = await fetchJson(`${BASE}/books/${slug}?range=${start}-${end}`)
+  const items = Array.isArray(json?.data) ? json.data : []
+  return { items, total: json?.total ?? 0 }
 }
 
-export async function getHadis(perawi: string, nomor: number): Promise<Hadis> {
-  const json = await fetchJson(`${BASE}/hadith/${perawi}/${nomor}`)
-  const c = json?.data?.contents
-  if (!c) return null
-  return { number: c.number, arab: c.arab, terjemahan: c.id ?? c.terjemahan ?? "" }
+export async function getHadis(slug: string, nomor: number): Promise<Hadis> {
+  const json = await fetchJson(`${BASE}/books/${slug}/${nomor}`)
+  const d = json?.data
+  if (!d) return null
+  return { number: d.number, arab: d.arab, terjemahan: d.id ?? "" }
 }
 
 export async function listBooks() {
-  const json = await fetchJson(`${BASE}/books`)
-  return json?.data ?? json
+  return listPerawi()
 }
 
 export async function rangeBook(kitab: string, start: number, end: number) {
-  const json = await fetchJson(`${BASE}/books/${kitab}/range/${start}-${end}`)
-  return json?.data ?? json
+  const json = await fetchJson(`${BASE}/books/${kitab}?range=${start}-${end}`)
+  return json?.data ?? null
 }
 
-export async function randomBook(kitab: string) {
-  const json = await fetchJson(`${BASE}/books/${kitab}/random`)
-  return json?.data ?? json
+export async function randomBook(_kitab: string) {
+  return null
 }
 
 export async function randomGlobal() {
-  const json = await fetchJson(`${BASE}/random`)
-  return json?.data ?? json
+  return null
 }
 
-export async function search(q: string, kitab?: string) {
-  const url = `${BASE}/api/search?q=${encodeURIComponent(q)}${kitab ? `&book=${encodeURIComponent(kitab)}` : ""}`
-  const json = await fetchJson(url)
-  return json?.data ?? json
+export async function search(_q: string, _kitab?: string) {
+  return []
 }
