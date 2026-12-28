@@ -88,7 +88,7 @@ export default function Page() {
   return (
     <main className="min-h-screen bg-[#fdfbf7] text-gray-900 dark:bg-slate-950 dark:text-slate-100 flex flex-col items-center justify-center px-6">
       <h1 className="mb-10 font-serif text-xl font-bold">Pendamping Ibadah</h1>
-      <div ref={wheelRef} tabIndex={0} onKeyDown={handleKey} className="relative w-72 h-72 sm:w-96 sm:h-96 outline-none">
+      <div ref={wheelRef} tabIndex={0} onKeyDown={handleKey} className="relative w-72 h-72 sm:w-96 sm:h-96 outline-none mx-auto">
         <div
           className="absolute inset-0 transition-transform duration-300 ease-out"
           style={{ transform: `rotate(${-activeIndex * STEP}deg)` }}
@@ -101,7 +101,7 @@ export default function Page() {
               <div
                 key={item.href}
                 className="absolute left-1/2 top-1/2"
-                style={{ transform: `rotate(${angle}deg) translateY(-140px) rotate(${-angle + activeIndex * STEP}deg)` }}
+                style={{ transform: `translate(-50%, -50%) rotate(${angle}deg) translateY(-140px) rotate(${-angle + activeIndex * STEP}deg)` }}
               >
                 <Link
                   href={isActive ? item.href : "#"}
