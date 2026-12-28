@@ -169,6 +169,17 @@ function AsbabunNuzulIcon({ className }: { className?: string }) {
   )
 }
 
+function HadithIcon({ className }: { className?: string }) {
+  return (
+    <svg viewBox="0 0 24 24" fill="none" stroke="currentColor" strokeWidth={1.5} strokeLinecap="round" strokeLinejoin="round" className={className} aria-hidden="true">
+      <path d="M4 19.5A2.5 2.5 0 0 1 6.5 17H20" />
+      <path d="M6.5 2H20v20H6.5A2.5 2.5 0 0 1 4 19.5v-15A2.5 2.5 0 0 1 6.5 2z" />
+      <path d="M8 7h8" />
+      <path d="M8 11h8" />
+    </svg>
+  )
+}
+
 export default function Page() {
   return (
     <main className="min-h-screen bg-[#fdfbf7] text-gray-900 dark:bg-slate-950 dark:text-slate-100 flex flex-col items-center justify-center px-6">
@@ -214,6 +225,12 @@ export default function Page() {
             <AsbabunNuzulIcon className="w-14 h-14 sm:w-16 sm:h-16" />
           </span>
           <span className="font-semibold text-base sm:text-lg">Asbabun Nuzul</span>
+        </Link>
+        <Link href="/hadith" className="group flex flex-col items-center gap-4" aria-label="Buka Hadis">
+          <span className="w-28 h-28 sm:w-36 sm:h-36 rounded-full border border-emerald-300 dark:border-emerald-700/60 flex items-center justify-center text-emerald-700 dark:text-emerald-300 bg-white/60 dark:bg-slate-900/40 backdrop-blur-sm shadow-sm transition-all duration-200 group-hover:bg-emerald-50 dark:group-hover:bg-emerald-900/20 group-hover:-translate-y-1 group-active:scale-95">
+            <HadithIcon className="w-14 h-14 sm:w-16 sm:h-16" />
+          </span>
+          <span className="font-semibold text-base sm:text-lg">Hadis</span>
         </Link>
       </div>
     </main>
