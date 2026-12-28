@@ -24,7 +24,10 @@ export default function HadithPage() {
       await ping()
       const p = await listPerawi()
       setPerawi(p)
-      if (p.length && !kitab) setKitab(p[0]!.slug)
+      if (p.length && !kitab) {
+        setKitab(p[0]!.slug)
+        setTotalAvailable(p[0]!.total)
+      }
     } catch {
       setError("Gagal memuat perawi. Coba lagi.")
     } finally {
@@ -53,7 +56,6 @@ export default function HadithPage() {
       .then(r => {
         if (cancelled) return
         setItems(r.items)
-        if (r.total) setTotalAvailable(r.total)
       })
       .catch(() => {
         if (cancelled) return
