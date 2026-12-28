@@ -272,7 +272,7 @@ export default function AsbabunNuzulClient() {
         )}
       </section>
 
-      <p className="text-center text-[11px] text-slate-400 dark:text-slate-500">Sumber data: API Ahmad Sanusi (ahmadsanusi.com) � teks ayat/terjemah: Quran.com</p>
+
     </div>
   )
 }
