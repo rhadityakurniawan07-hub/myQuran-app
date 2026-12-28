@@ -23,6 +23,8 @@ export default function HadithPage() {
       const p = await listPerawi()
       setPerawi(p)
       if (p.length) setSelected(p[0]!.slug)
+    const found = p.find(x => x.slug === (p[0]!.slug))
+    if (found) setTotal(found.total)
     } catch {
       setError("Gagal memuat perawi. Coba lagi.")
     } finally {
@@ -34,6 +36,8 @@ export default function HadithPage() {
 
   useEffect(() => {
     if (!selected) return
+    const found = perawi.find(x => x.slug === selected)
+    if (found) setTotal(found.total)
     setLoading(true)
     setDetail(null)
     setError(null)
