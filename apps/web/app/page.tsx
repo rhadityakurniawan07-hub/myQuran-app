@@ -17,105 +17,82 @@ const ORDER = [1, 2, 3, 4, 5, 6, 0]
 const SLOT_OF: number[] = Array(7).fill(0)
 ORDER.forEach((itemIdx, slot) => { SLOT_OF[itemIdx] = slot })
 
-function TasbihIcon() {
+function NodeIcon({ name, active }: { name: string; active: boolean }) {
+  const common = { fill: "none", stroke: "currentColor", strokeWidth: 1.6, strokeLinecap: "round" as const, strokeLinejoin: "round" as const }
   return (
-    <svg viewBox="0 0 48 48" className="w-[22px] h-[22px] sm:w-6 sm:h-6" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <circle cx="24" cy="24" r="14" />
-      {Array.from({ length: 12 }).map((_, i) => {
-        const a = (i / 12) * Math.PI * 2 - Math.PI / 2
-        const x = 24 + 14 * Math.cos(a)
-        const y = 24 + 14 * Math.sin(a)
-        return <circle key={i} cx={x} cy={y} r="1.6" />
-      })}
-      <path d="M24 38v6" />
-      <circle cx="24" cy="44" r="1.6" />
+    <svg viewBox="0 0 24 24" className="w-[22px] h-[22px] sm:w-6 sm:h-6" aria-hidden="true">
+      {name === "dzikir" && (
+        <g {...common}>
+          <ellipse cx="12" cy="8" rx="5" ry="6" />
+          <circle cx="12" cy="2" r="0.7" />
+          <circle cx="12" cy="5" r="0.7" />
+          <circle cx="12" cy="8" r="0.7" />
+          <circle cx="12" cy="11" r="0.7" />
+          <circle cx="12" cy="14" r="0.7" />
+          <path d="M12 16v6" />
+        </g>
+      )}
+      {name === "murattal" && (
+        <g {...common}>
+          <path d="M4 12a8 8 0 0 1 16 0" />
+          <rect x="2.5" y="12" width="3.2" height="5.5" rx="1.2" />
+          <rect x="18.3" y="12" width="3.2" height="5.5" rx="1.2" />
+          <path d="M9 11v5" />
+          <path d="M12 9.5v8" />
+          <path d="M15 11v5" />
+        </g>
+      )}
+      {name === "doa" && (
+        <g {...common}>
+          <path d="M6 20.5h12" />
+          <path d="M12 20.5V18" />
+          <path d="M12 17.8c-1.8 0-3.2-.6-4.2-1.6C6.4 15 5.6 13 5.2 10.8c-.1-.6.3-1.1.9-1.2.6-.1 1.1.2 1.3.8l.8 2.1c.2-1.8.8-3.8 1.8-5.4.3-.5.9-.7 1.4-.4.5.3.7.9.5 1.4L11 10" />
+          <path d="M12 17.8c1.8 0 3.2-.6 4.2-1.6 1.4-1.4 2.2-3.4 2.6-5.6.1-.6-.3-1.1-.9-1.2-.6-.1-1.1.2-1.3.8l-.8 2.1c-.2-1.8-.8-3.8-1.8-5.3-.3-.5-.9-.7-1.4-.4-.5.3-.7.9-.5 1.4L13 10" />
+          <path d="M10.2 10.2 11 7.2c.2-.7.8-1.1 1.5-.9.6.2 1 .8.9 1.3l-.4 2.5" />
+        </g>
+      )}
+      {name === "tajwid" && (
+        <g {...common}>
+          <path d="M8 6c-1.5 0-2.5 1-2.5 2.5 0 1.2.7 2 1.8 2.4-1.6.4-2.8 1.7-2.8 3.4 0 2 1.6 3.7 4 3.7 2 0 3.2-1 3.8-2.4" />
+          <path d="M13 7.5c1-.8 2.2-1.3 3.5-1.3 2.5 0 4 1.6 4 3.5 0 1.5-.8 2.6-2.2 3.2 1.6.5 2.7 1.8 2.7 3.6 0 2.2-1.8 4-4.5 4-1.5 0-2.8-.5-3.8-1.5" />
+          <path d="M9.5 4.5h2" />
+          <circle cx="10.5" cy="2.8" r="0.5" fill="currentColor" stroke="none" />
+          <path d="M16 19.5c.8.6 1.8 1 2.8 1" />
+          <path d="M19.5 17.5l1 1" />
+        </g>
+      )}
+      {name === "asbab" && (
+        <g {...common}>
+          <path d="M12 19V7" />
+          <path d="M3 18.5c2.2-1.5 5-1.5 7-.2l2 1.2 2-1.2c2-1.3 4.8-1.3 7 .2" />
+          <path d="M3 7.5c2.2-1.5 5-1.5 7-.2L12 8.5l2-1.2c2-1.3 4.8-1.3 7 .2V18.5" />
+          <path d="M3 7.5v11" />
+          <path d="M12 3.5v2.5" />
+          <path d="M10.8 4.8h2.4" />
+        </g>
+      )}
+      {name === "hadis" && (
+        <g {...common}>
+          <path d="M5 4.5h14v15H5z" />
+          <path d="M7.5 4.5v15" />
+          <path d="M10.5 10.5a3 3 0 0 1 6 0v4h-6z" />
+          <path d="M10.5 14.5h6" />
+          <circle cx="13.5" cy="11.2" r="1.2" />
+          <path d="M13.5 9.2v.8M13.5 12.4v.8M12.1 11.2h-.8M15.7 11.2h-.8" />
+        </g>
+      )}
+      {name === "quran" && (
+        <g {...common}>
+          <path d="M12 7.5 9.5 5.5H3.5v10H9.5L12 17.5l2.5-2H20.5v-10H14.5z" />
+          <path d="M12 7.5v10" />
+          <path d="M7 9h2.5M7 11.5h2" />
+          <path d="M15 9h2.5M15 11.5h2" />
+          <path d="M4.5 17.5 2.5 20.5h19l-2-3" />
+          <path d="M7 20.5 9 17.5M17 20.5 15 17.5" />
+        </g>
+      )}
     </svg>
   )
-}
-
-function QuranIcon() {
-  return (
-    <svg viewBox="0 0 48 48" className="w-[22px] h-[22px] sm:w-6 sm:h-6" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M6 14c0-2 1.5-3 3.5-3H22c1.5 0 2 .8 2 2v18c0-1.2-.5-2-2-2H9.5C7.5 29 6 30 6 32V14z" />
-      <path d="M42 14c0-2-1.5-3-3.5-3H26c-1.5 0-2 .8-2 2v18c0-1.2.5-2 2-2h12.5c2 0 3.5 1 3.5 3V14z" />
-      <path d="M24 13v18" />
-      <path d="M14 22h6M14 25h4M30 22h6M30 25h4" />
-      <path d="M10 33l-6 6h14l-4-6M38 33l6 6H30l4-6" />
-    </svg>
-  )
-}
-
-function MurattalIcon() {
-  return (
-    <svg viewBox="0 0 48 48" className="w-[22px] h-[22px] sm:w-6 sm:h-6" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M10 20a14 14 0 0 1 28 0" />
-      <rect x="6" y="20" width="6" height="12" rx="2" />
-      <rect x="36" y="20" width="6" height="12" rx="2" />
-      <path d="M20 24v8M24 20v16M28 24v8M16 26v4M32 26v4" />
-    </svg>
-  )
-}
-
-function HadisIcon() {
-  return (
-    <svg viewBox="0 0 48 48" className="w-[22px] h-[22px] sm:w-6 sm:h-6" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <rect x="10" y="8" width="22" height="28" rx="2" />
-      <path d="M10 8v28" />
-      <path d="M16 16c2-2 6-2 8 0" />
-      <circle cx="20" cy="20" r="1.2" />
-      <path d="M14 30h12M14 33h8" />
-      <rect x="14" y="36" width="22" height="4" rx="1" />
-      <path d="M20 32v4" />
-    </svg>
-  )
-}
-
-function DoaIcon() {
-  return (
-    <svg viewBox="0 0 48 48" className="w-[22px] h-[22px] sm:w-6 sm:h-6" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M16 40V30c0-2-1-3-2.5-4L10 24c-1-.8-1.2-2-.4-2.8.8-.8 2-.6 2.8.3l3 3.2c.4-3 1.4-6 2.6-8 .4-.7 1.2-1 1.9-.6.7.4.9 1.2.6 1.9l-1.2 2.6" />
-      <path d="M32 40V30c0-2 1-3 2.5-4L38 24c1-.8 1.2-2 .4-2.8-.8-.8-2-.6-2.8.3l-3 3.2c-.4-3-1.4-6-2.6-8-.4-.7-1.2-1-1.9-.6-.7.4-.9 1.2-.6 1.9l1.2 2.6" />
-      <path d="M24 30v-6" />
-    </svg>
-  )
-}
-
-function AsbabIcon() {
-  return (
-    <svg viewBox="0 0 48 48" className="w-[22px] h-[22px] sm:w-6 sm:h-6" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M8 34c3-2 7-2 10 0l6 3 6-3c3-2 7-2 10 0" />
-      <path d="M8 16c3-2 7-2 10 0l6 3 6-3c3-2 7-2 10 0v18" />
-      <path d="M8 16v18" />
-      <path d="M24 8v6" />
-      <path d="M21 11l3-3 3 3" />
-      <path d="M18 12h12" opacity="0.6" />
-    </svg>
-  )
-}
-
-function TajwidIcon() {
-  return (
-    <svg viewBox="0 0 48 48" className="w-[22px] h-[22px] sm:w-6 sm:h-6" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round" aria-hidden="true">
-      <path d="M8 26c2-6 6-10 10-10 2 0 3 1 3 2.5 0 1.2-.8 2-2 2.2" />
-      <path d="M14 12c1.5-2 3.5-3 5.5-3 3 0 4.5 2 4.5 4.5 0 1.8-1 3-2.8 3.5" />
-      <circle cx="13" cy="9" r="0.8" fill="currentColor" stroke="none" />
-      <path d="M30 34v-14M34 36v-18M38 32v-10M42 30v-6" />
-    </svg>
-  )
-}
-
-function NodeIcon({ name }: { name: string; active: boolean }) {
-  const map: Record<string, JSX.Element> = {
-    dzikir: <TasbihIcon />,
-    tasbih: <TasbihIcon />,
-    quran: <QuranIcon />,
-    murattal: <MurattalIcon />,
-    doa: <DoaIcon />,
-    tajwid: <TajwidIcon />,
-    asbab: <AsbabIcon />,
-    hadis: <HadisIcon />,
-  }
-  return map[name] ?? null
 }
 
 function Mandala() {
