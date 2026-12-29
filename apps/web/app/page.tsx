@@ -28,13 +28,16 @@ const ICON_COMMON = {
 function TasbihIcon() {
   return (
     <svg viewBox="0 0 24 24" className="w-[22px] h-[22px] sm:w-6 sm:h-6" {...ICON_COMMON} aria-hidden="true">
-      <circle cx="12" cy="10" r="5" />
-      <circle cx="15.8" cy="12" r="0.5" />
-      <circle cx="12" cy="14.5" r="0.5" />
-      <circle cx="8.2" cy="12" r="0.5" />
-      <circle cx="12" cy="5.5" r="0.5" />
-      <path d="M12 15.5 V19.5" />
-      <line x1="11" x2="13" y1="19.5" y2="19.5" />
+      <circle cx="12" cy="9" r="4" />
+      {[
+        [16, 10.2], [15.2, 13], [12, 14.2], [8.8, 13], [8, 10.2],
+        [9.2, 6.8], [12, 6], [14.8, 6.8],
+      ].map(([x, y], i) => (
+        <circle key={i} cx={x} cy={y} r="0.5" />
+      ))}
+      <path d="M12 13 V19" />
+      <line x1="11" x2="13" y1="19" y2="19" />
+      <path d="M11.5 18.2 L12 19.5 L12.5 18.2" />
     </svg>
   )
 }
@@ -42,14 +45,15 @@ function TasbihIcon() {
 function MurattalIcon() {
   return (
     <svg viewBox="0 0 24 24" className="w-[22px] h-[22px] sm:w-6 sm:h-6" {...ICON_COMMON} aria-hidden="true">
-      <path d="M7 11 Q12 6 17 11" />
-      <line x1="7" y1="11" x2="7" y2="13.5" />
-      <line x1="17" y1="11" x2="17" y2="13.5" />
+      <path d="M7 11 Q12 5 17 11" />
+      <line x1="7" y1="11" x2="7" y2="14" />
+      <line x1="17" y1="11" x2="17" y2="14" />
       <circle cx="7" cy="16" r="2.5" />
       <circle cx="17" cy="16" r="2.5" />
-      <line x1="11" y1="16" x2="11" y2="12" />
-      <line x1="12" y1="16" x2="12" y2="9" />
-      <line x1="13" y1="16" x2="13" y2="12" />
+      <line x1="10" y1="18" x2="10" y2="14" />
+      <line x1="12" y1="18" x2="12" y2="10" />
+      <line x1="14" y1="18" x2="14" y2="14" />
+      <line x1="16" y1="18" x2="16" y2="14" />
     </svg>
   )
 }
@@ -57,14 +61,10 @@ function MurattalIcon() {
 function DoaIcon() {
   return (
     <svg viewBox="0 0 24 24" className="w-[22px] h-[22px] sm:w-6 sm:h-6" {...ICON_COMMON} aria-hidden="true">
-      <path d="M8 20 Q7 14 8 10" />
-      <path d="M8 10 Q11 10 11 14" />
-      <path d="M11 14 Q12 20 11 20" />
+      <path d="M7 20 Q7 14 8 10 Q9 10 9 14 Q10 20 9 20" />
       <path d="M8.5 10 L8.5 7" />
       <path d="M9.5 10 L9.5 7" />
-      <path d="M16 20 Q17 14 16 10" />
-      <path d="M16 10 Q13 10 13 14" />
-      <path d="M13 14 Q12 20 13 20" />
+      <path d="M16 20 Q17 14 15 10 Q14 10 14 14 Q15 20 15 20" />
       <path d="M15.5 10 L15.5 7" />
       <path d="M14.5 10 L14.5 7" />
     </svg>
@@ -74,10 +74,12 @@ function DoaIcon() {
 function TajwidIcon() {
   return (
     <svg viewBox="0 0 24 24" className="w-[22px] h-[22px] sm:w-6 sm:h-6" {...ICON_COMMON} aria-hidden="true">
-      <path d="M7 16 Q6 12 9 10 Q11 8 13 12 Q14 14 12 16" />
-      <circle cx="8" cy="9" r="0.5" fill="currentColor" stroke="none" />
-      <path d="M9 10 Q9.5 8 10 10" />
-      <path d="M15 18 Q16 16 17 18 Q18 20 19 18" />
+      <path d="M7 10 Q5 14 7 18 Q9 14 7 10" />
+      <circle cx="6" cy="8" r="0.5" fill="currentColor" stroke="none" />
+      <path d="M16 16 Q16 20 17 20 Q18 16 17 16" />
+      <line x1="17" y1="16" x2="17" y2="20" />
+      <line x1="18.5" y1="17" x2="18.5" y2="20" />
+      <line x1="20" y1="17" x2="20" y2="20" />
     </svg>
   )
 }
@@ -85,15 +87,14 @@ function TajwidIcon() {
 function AsbabIcon() {
   return (
     <svg viewBox="0 0 24 24" className="w-[22px] h-[22px] sm:w-6 sm:h-6" {...ICON_COMMON} aria-hidden="true">
-      <path d="M7 8 Q5 14 7 20" />
-      <path d="M7 8 Q12 8 12 14" />
-      <path d="M12 14 Q7 20 7 20" />
-      <path d="M17 8 Q19 14 17 20" />
-      <path d="M17 8 Q12 8 12 14" />
-      <path d="M12 14 Q17 20 17 20" />
-      <path d="M12 8 V14" />
-      <path d="M12 5 V3" />
-      <path d="M11 4 L13 4" />
+      <path d="M7 10 Q5 16 8 20 Q12 20 12 14" />
+      <path d="M17 10 Q19 16 16 20 Q12 20 12 14" />
+      <path d="M12 14 V10" />
+      <line x1="12" x2="12" y1="6" y2="3" />
+      <line x1="10" x2="10" y1="7" y2="5" />
+      <line x1="14" x2="14" y1="7" y2="5" />
+      <line x1="8" x2="8" y1="8" y2="6" />
+      <line x1="16" x2="16" y1="8" y2="6" />
     </svg>
   )
 }
@@ -101,10 +102,10 @@ function AsbabIcon() {
 function HadisIcon() {
   return (
     <svg viewBox="0 0 24 24" className="w-[22px] h-[22px] sm:w-6 sm:h-6" {...ICON_COMMON} aria-hidden="true">
-      <rect x="7" y="6" width="10" height="14" rx="1" />
-      <path d="M7 6 V20" />
-      <path d="M12 10 Q10 12 12 14 Q14 12 12 10" />
-      <circle cx="12" cy="13" r="0.6" fill="currentColor" stroke="none" />
+      <rect x="8" y="6" width="8" height="14" rx="0.5" />
+      <path d="M8 6 V20" />
+      <path d="M12 10 Q10 13 12 16 Q14 13 12 10" />
+      <circle cx="12" cy="13" r="0.5" fill="currentColor" stroke="none" />
     </svg>
   )
 }
@@ -112,15 +113,12 @@ function HadisIcon() {
 function QuranIcon() {
   return (
     <svg viewBox="0 0 24 24" className="w-[22px] h-[22px] sm:w-6 sm:h-6" {...ICON_COMMON} aria-hidden="true">
-      <path d="M8 7 Q6 14 8 20" />
-      <path d="M8 7 Q12 7 12 14" />
-      <path d="M12 14 Q8 20 8 20" />
-      <path d="M16 7 Q18 14 16 20" />
-      <path d="M16 7 Q12 7 12 14" />
-      <path d="M12 14 Q16 20 16 20" />
+      <path d="M8 7 Q6 14 8 20 Q12 20 12 14 Q8 7 8 7" />
+      <path d="M16 7 Q18 14 16 20 Q12 20 12 14 Q16 7 16 7" />
       <path d="M12 7 V14" />
-      <path d="M7 20 L12 23 L17 20" />
-      <path d="M7 23 L12 20 L17 23" />
+      <path d="M8 20 L12 23 L16 20" />
+      <path d="M12 23 L16 20" />
+      <path d="M12 19 Q12 22 8 20 Q12 18 12 19 Q12 18 16 20 Q12 22 12 19" />
     </svg>
   )
 }
