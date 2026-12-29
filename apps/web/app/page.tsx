@@ -13,14 +13,12 @@ const ITEMS = [
 ] as const
 
 const STEP = 360 / ITEMS.length
-// positions: index 0 at 12:00, then clockwise. Our ITEMS order is arranged so visual matches spec
-// spec clockwise from 12: Dzikir(active), Murattal, Doa, Hukum Tajwid, Asbabun Nuzul, Hadis, Al-Qur'an
-const ORDER = [1, 2, 3, 4, 5, 6, 0] // maps slot (0=top, clockwise) -> ITEMS index
+const ORDER = [1, 2, 3, 4, 5, 6, 0]
 const SLOT_OF: number[] = Array(7).fill(0)
 ORDER.forEach((itemIdx, slot) => { SLOT_OF[itemIdx] = slot })
 
 function NodeIcon({ name, active }: { name: string; active: boolean }) {
-  const c = active ? "#6ee7b7" : "#9fb0bd"
+  const c = active ? "var(--home-node-active-icon)" : "var(--home-node-icon)"
   const sw = 1.5
   const common = { fill: "none", stroke: c, strokeWidth: sw, strokeLinecap: "round" as const, strokeLinejoin: "round" as const }
   return (
@@ -37,56 +35,51 @@ function NodeIcon({ name, active }: { name: string; active: boolean }) {
 }
 
 function Mandala() {
-  // geometric octagram/circle rings behind nodes
   const r1 = 118
   const r2 = 86
-  const r3 = 150
-  const pts = (r: number) => Array.from({ length: 8 }, (_, i) => { const a = (Math.PI / 4) * i - Math.PI / 2; return [200 + r * Math.cos(a), 200 + r * Math.sin(a)] })
+  const pts = (r: number) => Array.from({ length: 8 }, (_, i) => { const a = (Math.PI / 4) * i - Math.PI / 2; return [200 + r * Math.cos(a), 200 + r * Math.sin(a)] as [number, number] })
   const outer = pts(r1)
   const inner = pts(r2)
-  const poly = (p: number[][]) => p.map(x => x.join(",")).join(" ")
+  const poly = (p: [number, number][]) => p.map(x => x.join(",")).join(" ")
+  const ring = "var(--home-mandala-ring)"
+  const shape = "var(--home-mandala-shape)"
+  const spoke = "var(--home-mandala-spoke)"
+  const accent = "var(--home-mandala-accent)"
   return (
     <svg viewBox="0 0 400 400" className="absolute inset-0 w-full h-full" aria-hidden="true">
       <defs>
         <filter id="glowG" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3" result="b" /><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
         <filter id="glowA" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3" result="b" /><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
         <radialGradient id="centerGlow" cx="50%" cy="45%" r="50%">
-          <stop offset="0%" stopColor="#10b981" stopOpacity="0.22" />
-          <stop offset="60%" stopColor="#059669" stopOpacity="0.08" />
+          <stop offset="0%" stopColor="#10b981" stopOpacity="0.25" />
+          <stop offset="60%" stopColor="#059669" stopOpacity="0.10" />
           <stop offset="100%" stopColor="#059669" stopOpacity="0" />
         </radialGradient>
       </defs>
       <circle cx="200" cy="200" r="155" fill="url(#centerGlow)" />
-      {/* outer ring */}
-      <circle cx="200" cy="200" r="150" fill="none" stroke="#1a3a3a" strokeWidth="0.8" />
-      <circle cx="200" cy="200" r="86" fill="none" stroke="#1a3a3a" strokeWidth="0.8" />
-      {/* octagram squares */}
-      <polygon points={poly(outer)} fill="none" stroke="#1f4a45" strokeWidth="0.8" />
-      <polygon points={poly(pts(r1).map(([x,y],i)=>{ const a=(Math.PI/4)*i - Math.PI/2 + Math.PI/8; return [200+r1*Math.cos(a),200+r1*Math.sin(a)] }))} fill="none" stroke="#1f4a45" strokeWidth="0.8" />
-      <polygon points={poly(inner)} fill="none" stroke="#1f4a45" strokeWidth="0.7" />
-      {/* spokes */}
-      {outer.map(([x,y],i)=> <line key={i} x1={200} y1={200} x2={x} y2={y} stroke="#183a3a" strokeWidth="0.6" />)}
-      {/* left emerald glow arc (top-left to bottom-left) */}
+      <circle cx="200" cy="200" r="150" fill="none" stroke={ring} strokeWidth="0.8" />
+      <circle cx="200" cy="200" r="86" fill="none" stroke={ring} strokeWidth="0.8" />
+      <polygon points={poly(outer)} fill="none" stroke={shape} strokeWidth="0.8" />
+      <polygon points={poly(pts(r1).map(([x,y],i)=>{ const a=(Math.PI/4)*i - Math.PI/2 + Math.PI/8; return [200+r1*Math.cos(a),200+r1*Math.sin(a)] as [number,number] }))} fill="none" stroke={shape} strokeWidth="0.8" />
+      <polygon points={poly(inner)} fill="none" stroke={shape} strokeWidth="0.7" />
+      {outer.map(([x,y],i)=> <line key={i} x1={200} y1={200} x2={x} y2={y} stroke={spoke} strokeWidth="0.6" />)}
       <g filter="url(#glowG)">
-        <path d="M 200 50 A 150 150 0 0 0 70 290" fill="none" stroke="#34d399" strokeWidth="1.2" strokeOpacity="0.7" />
-        <path d="M 200 82 A 118 118 0 0 0 98 272" fill="none" stroke="#34d399" strokeWidth="0.8" strokeOpacity="0.45" />
+        <path d="M 200 50 A 150 150 0 0 0 70 290" fill="none" stroke="var(--home-glow-left)" strokeWidth="1.2" strokeOpacity="0.75" />
+        <path d="M 200 82 A 118 118 0 0 0 98 272" fill="none" stroke="var(--home-glow-left)" strokeWidth="0.8" strokeOpacity="0.5" />
       </g>
-      {/* right gold glow arc (top-right to bottom-right) */}
       <g filter="url(#glowA)">
-        <path d="M 200 50 A 150 150 0 0 1 330 290" fill="none" stroke="#f59e0b" strokeWidth="1.2" strokeOpacity="0.7" />
-        <path d="M 200 82 A 118 118 0 0 1 302 272" fill="none" stroke="#fbbf24" strokeWidth="0.8" strokeOpacity="0.45" />
+        <path d="M 200 50 A 150 150 0 0 1 330 290" fill="none" stroke="var(--home-glow-right)" strokeWidth="1.2" strokeOpacity="0.75" />
+        <path d="M 200 82 A 118 118 0 0 1 302 272" fill="none" stroke="var(--home-glow-right-soft)" strokeWidth="0.8" strokeOpacity="0.5" />
       </g>
-      {/* small node diamonds on the ring for each slot */}
-      {Array.from({length:8},(_,i)=>{ const a=(Math.PI/4)*i - Math.PI/2; const x=200+150*Math.cos(a); const y=200+150*Math.sin(a); const gold = i===1||i===2||i===3; const col = gold?"#f59e0b":"#34d399"; return <g key={i} transform={`translate(${x},${y}) rotate(${i*45})`}><rect x={-3} y={-3} width={6} height={6} fill="none" stroke={col} strokeWidth="0.8" opacity="0.9"/><rect x={-1.2} y={-1.2} width={2.4} height={2.4} fill={col} opacity="0.8"/></g> })}
-      {/* inner star accent */}
-      <polygon points={poly(pts(52).map(([x,y],i)=>{ const a=(Math.PI/4)*i - Math.PI/2 + Math.PI/8; return [200+28*Math.cos(a),200+28*Math.sin(a)] as [number,number]}))} fill="none" stroke="#1f6a5a" strokeWidth="0.6" opacity="0.7" />
-      <polygon points={poly(Array.from({length:8},(_,i)=>{const a=(Math.PI/4)*i-Math.PI/2; return [200+52*Math.cos(a),200+52*Math.sin(a)] as [number,number]}))} fill="none" stroke="#1f6a5a" strokeWidth="0.6" opacity="0.7" />
+      {Array.from({length:8},(_,i)=>{ const a=(Math.PI/4)*i - Math.PI/2; const x=200+150*Math.cos(a); const y=200+150*Math.sin(a); const gold = i===1||i===2||i===3; const col = gold?"var(--home-glow-right)":"var(--home-glow-left)"; return <g key={i} transform={`translate(${x},${y}) rotate(${i*45})`}><rect x={-3} y={-3} width={6} height={6} fill="none" stroke={col} strokeWidth="0.8" opacity="0.9"/><rect x={-1.2} y={-1.2} width={2.4} height={2.4} fill={col} opacity="0.8"/></g> })}
+      <polygon points={poly(pts(52).map(([x,y],i)=>{ const a=(Math.PI/4)*i - Math.PI/2 + Math.PI/8; return [200+28*Math.cos(a),200+28*Math.sin(a)] as [number,number]}))} fill="none" stroke={accent} strokeWidth="0.6" opacity="0.8" />
+      <polygon points={poly(Array.from({length:8},(_,i)=>{const a=(Math.PI/4)*i-Math.PI/2; return [200+52*Math.cos(a),200+52*Math.sin(a)] as [number,number]}))} fill="none" stroke={accent} strokeWidth="0.6" opacity="0.8" />
     </svg>
   )
 }
 
 export default function Page() {
-  const [active, setActive] = useState(1) // Dzikir
+  const [active, setActive] = useState(1)
   const router = useRouter()
   const rotate = (dir: number) => setActive((i) => (i + dir + ITEMS.length) % ITEMS.length)
   const onNodeClick = (idx: number) => {
@@ -96,17 +89,14 @@ export default function Page() {
     else setActive(idx)
   }
 
-  // radial layout: radius in percent of container
-  const radius = 42 // percent
+  const radius = 42
   return (
-    <main className="relative min-h-[calc(100vh-56px)] overflow-hidden bg-[#040b10] text-white flex items-center justify-center px-4 py-6">
-      {/* background gradient */}
-      <div className="pointer-events-none absolute inset-0 bg-[radial-gradient(ellipse_70%_55%_at_50%_35%,#0a2a2a_0%,#07181e_35%,#040b10_75%)]" />
-      {/* islamic arabesque pattern */}
-      <svg className="pointer-events-none absolute inset-0 w-full h-full opacity-[0.13]" aria-hidden="true">
+    <main className="relative min-h-[calc(100vh-56px)] overflow-hidden flex items-center justify-center px-4 py-6 transition-colors duration-300" style={{ background: "var(--home-bg-to)", color: "var(--home-fg)" }}>
+      <div className="pointer-events-none absolute inset-0 transition-all duration-300" style={{ background: "radial-gradient(ellipse 70% 55% at 50% 35%, var(--home-bg-from) 0%, var(--home-bg-mid) 35%, var(--home-bg-to) 75%)" }} />
+      <svg className="pointer-events-none absolute inset-0 w-full h-full transition-opacity duration-300" style={{ opacity: "var(--home-pattern-opacity)" }} aria-hidden="true">
         <defs>
           <pattern id="arab" x="0" y="0" width="120" height="120" patternUnits="userSpaceOnUse">
-            <g fill="none" stroke="#34d399" strokeWidth="0.8">
+            <g fill="none" stroke="var(--home-pattern)" strokeWidth="0.8">
               <circle cx="60" cy="60" r="28" />
               <circle cx="60" cy="60" r="12" />
               <path d="M60 32 L88 60 L60 88 L32 60 Z" />
@@ -122,8 +112,7 @@ export default function Page() {
         </defs>
         <rect width="100%" height="100%" fill="url(#arab)" mask="url(#patMask)" />
       </svg>
-      {/* bottom corner ornaments */}
-      <svg className="pointer-events-none absolute left-0 bottom-0 w-56 h-56 sm:w-72 sm:h-72 opacity-40" viewBox="0 0 200 200" fill="none" stroke="#5f7f8f" strokeWidth="0.8" aria-hidden="true">
+      <svg className="pointer-events-none absolute left-0 bottom-0 w-56 h-56 sm:w-72 sm:h-72 opacity-40" viewBox="0 0 200 200" fill="none" style={{ color: "var(--home-ornament)" }} stroke="currentColor" strokeWidth="0.8" aria-hidden="true">
         <path d="M-10 200 L60 130 L60 80 L100 40 L140 80 L140 130 L200 200" />
         <path d="M-10 170 L50 110 L50 80 L100 30 L150 80 L150 110 L210 170" />
         <path d="M20 200 L60 160 L100 200 L140 160 L180 200" />
@@ -131,7 +120,7 @@ export default function Page() {
         <circle cx="100" cy="130" r="18" />
         <path d="M100 40 L100 10 M60 80 L30 80 M140 80 L170 80" />
       </svg>
-      <svg className="pointer-events-none absolute right-0 bottom-0 w-56 h-56 sm:w-72 sm:h-72 opacity-40 scale-x-[-1]" viewBox="0 0 200 200" fill="none" stroke="#5f7f8f" strokeWidth="0.8" aria-hidden="true">
+      <svg className="pointer-events-none absolute right-0 bottom-0 w-56 h-56 sm:w-72 sm:h-72 opacity-40 scale-x-[-1]" viewBox="0 0 200 200" fill="none" style={{ color: "var(--home-ornament)" }} stroke="currentColor" strokeWidth="0.8" aria-hidden="true">
         <path d="M-10 200 L60 130 L60 80 L100 40 L140 80 L140 130 L200 200" />
         <path d="M-10 170 L50 110 L50 80 L100 30 L150 80 L150 110 L210 170" />
         <path d="M20 200 L60 160 L100 200 L140 160 L180 200" />
@@ -140,20 +129,18 @@ export default function Page() {
         <path d="M100 40 L100 10 M60 80 L30 80 M140 80 L170 80" />
       </svg>
 
-      {/* mihrab */}
       <div className="relative w-full max-w-[760px] mx-auto">
         <div className="relative mx-auto w-full max-w-[620px] min-h-[660px] sm:min-h-[740px] pt-10 sm:pt-12 pb-10 px-6">
-          {/* arch frame */}
           <svg className="absolute inset-0 w-full h-full" viewBox="0 0 620 760" preserveAspectRatio="none" aria-hidden="true">
             <defs>
               <linearGradient id="archFill" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#0d2a30" />
-                <stop offset="45%" stopColor="#081a20" />
-                <stop offset="100%" stopColor="#061217" />
+                <stop offset="0%" stopColor="var(--home-arch-fill-top)" />
+                <stop offset="45%" stopColor="var(--home-arch-fill-mid)" />
+                <stop offset="100%" stopColor="var(--home-arch-fill-bot)" />
               </linearGradient>
               <linearGradient id="archFill2" x1="0" y1="0" x2="0" y2="1">
-                <stop offset="0%" stopColor="#0f3338" />
-                <stop offset="100%" stopColor="#08181d" />
+                <stop offset="0%" stopColor="var(--home-arch-fill2-top)" />
+                <stop offset="100%" stopColor="var(--home-arch-fill2-bot)" />
               </linearGradient>
               <filter id="archGlow" x="-5%" y="-2%" width="110%" height="106%">
                 <feGaussianBlur stdDeviation="6" result="b" />
@@ -164,33 +151,24 @@ export default function Page() {
                 <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
               </filter>
             </defs>
-            {/* outer glow */}
-            <path d="M70 760 L70 300 Q70 170 170 120 Q230 95 270 70 L310 30 L350 70 Q390 95 450 120 Q550 170 550 300 L550 760 Z" fill="none" stroke="#1a5a55" strokeWidth="2" opacity="0.35" filter="url(#archGlow)" />
-            {/* outer frame */}
-            <path d="M52 760 L52 295 Q52 155 160 102 Q225 76 272 48 L310 12 L348 48 Q395 76 460 102 Q568 155 568 295 L568 760 Z" fill="#0b2228" stroke="#1f4d52" strokeWidth="2.5" />
-            {/* mid frame */}
-            <path d="M72 760 L72 302 Q72 175 172 124 Q232 100 274 74 L310 38 L346 74 Q388 100 448 124 Q548 175 548 302 L548 760 Z" fill="url(#archFill2)" stroke="#2a6a66" strokeWidth="1.5" />
-            {/* inner frame */}
-            <path d="M92 760 L92 310 Q92 195 185 145 Q242 122 280 96 L310 64 L340 96 Q378 122 435 145 Q528 195 528 310 L528 760 Z" fill="url(#archFill)" stroke="#3a8a7a" strokeWidth="1" opacity="0.9" />
-            {/* inner edge highlight */}
-            <path d="M104 760 L104 316 Q104 208 192 160 Q246 138 284 112 L310 84 L336 112 Q374 138 428 160 Q516 208 516 316 L516 760 Z" fill="none" stroke="#5fd4b8" strokeWidth="0.8" opacity="0.35" />
-            {/* inner ambient glow */}
-            <ellipse cx="310" cy="360" rx="170" ry="200" fill="#10b981" opacity="0.04" filter="url(#innerGlow)" />
-            {/* top ornament */}
-            <g transform="translate(310,58)" fill="none" stroke="#5fd4b8" strokeWidth="0.9" opacity="0.7">
+            <path d="M70 760 L70 300 Q70 170 170 120 Q230 95 270 70 L310 30 L350 70 Q390 95 450 120 Q550 170 550 300 L550 760 Z" fill="none" stroke="var(--home-arch-glow)" strokeWidth="2" opacity="0.45" filter="url(#archGlow)" />
+            <path d="M52 760 L52 295 Q52 155 160 102 Q225 76 272 48 L310 12 L348 48 Q395 76 460 102 Q568 155 568 295 L568 760 Z" fill="var(--home-arch-outer)" stroke="var(--home-arch-outer-stroke)" strokeWidth="2.5" />
+            <path d="M72 760 L72 302 Q72 175 172 124 Q232 100 274 74 L310 38 L346 74 Q388 100 448 124 Q548 175 548 302 L548 760 Z" fill="url(#archFill2)" stroke="var(--home-arch-mid-stroke)" strokeWidth="1.5" />
+            <path d="M92 760 L92 310 Q92 195 185 145 Q242 122 280 96 L310 64 L340 96 Q378 122 435 145 Q528 195 528 310 L528 760 Z" fill="url(#archFill)" stroke="var(--home-arch-inner-stroke)" strokeWidth="1" opacity="0.95" />
+            <path d="M104 760 L104 316 Q104 208 192 160 Q246 138 284 112 L310 84 L336 112 Q374 138 428 160 Q516 208 516 316 L516 760 Z" fill="none" stroke="var(--home-arch-edge)" strokeWidth="0.8" opacity="0.45" />
+            <ellipse cx="310" cy="360" rx="170" ry="200" fill="var(--home-arch-ambient)" opacity="0.05" filter="url(#innerGlow)" />
+            <g transform="translate(310,58)" fill="none" stroke="var(--home-arch-top)" strokeWidth="0.9" opacity="0.8">
               <path d="M0-28 L8-14 L24-14 L11-4 L16 12 L0 2 L-16 12 L-11-4 L-24-14 L-8-14 Z" />
               <circle cx="0" cy="-4" r="4" />
             </g>
-            {/* stepped shoulder details */}
-            <g stroke="#4db6a0" strokeWidth="0.8" fill="none" opacity="0.45">
+            <g stroke="var(--home-arch-edge)" strokeWidth="0.8" fill="none" opacity="0.45">
               <path d="M120 300 L120 260 L150 230" /><path d="M500 300 L500 260 L470 230" />
               <path d="M135 290 L135 262 L160 240" /><path d="M485 290 L485 262 L460 240" />
             </g>
           </svg>
 
-          {/* content */}
           <div className="relative z-10 flex flex-col items-center">
-            <h1 className="font-serif text-[22px] sm:text-[28px] font-bold tracking-wide text-white mt-6 sm:mt-10 mb-2 text-center font-display-serif">
+            <h1 className="font-serif text-[22px] sm:text-[28px] font-bold tracking-wide mt-6 sm:mt-10 mb-2 text-center font-display-serif transition-colors duration-300" style={{ color: "var(--home-title)" }}>
               Pendamping Ibadah
             </h1>
 
@@ -212,32 +190,38 @@ export default function Page() {
                     aria-current={isActive ? "true" : undefined}
                   >
                     <span
-                      className={[
-                        "flex items-center justify-center rounded-full border transition-all duration-300",
-                        isActive
-                          ? "w-16 h-16 sm:w-[76px] sm:h-[76px] border-[#34d399] bg-[#0d2a24] text-[#6ee7b7] shadow-[0_0_0_2px_rgba(52,211,153,0.15),0_0_28px_rgba(16,185,129,0.55),0_0_60px_rgba(16,185,129,0.2)]"
-                          : "w-[54px] h-[54px] sm:w-[64px] sm:h-[64px] border-[#26454d] bg-[#08161c]/90 text-[#8fa3ad] hover:border-[#3a6a6a] hover:text-[#c7d6dd]",
-                      ].join(" ")}
+                      className="flex items-center justify-center rounded-full border transition-all duration-300"
+                      style={isActive ? {
+                        width: "clamp(64px, 9vw, 76px)", height: "clamp(64px, 9vw, 76px)",
+                        borderColor: "var(--home-node-active-border)", background: "var(--home-node-active-bg)",
+                        boxShadow: "var(--home-node-active-shadow)", color: "var(--home-node-active-icon)"
+                      } : {
+                        width: "clamp(54px, 8vw, 64px)", height: "clamp(54px, 8vw, 64px)",
+                        borderColor: "var(--home-node-border)", background: "var(--home-node-bg)", color: "var(--home-node-icon)"
+                      }}
                     >
                       <NodeIcon name={item.icon} active={isActive} />
                     </span>
-                    <span className={`text-[11px] sm:text-[13px] whitespace-nowrap tracking-wide transition-colors duration-300 ${isActive ? "text-[#34d399] font-semibold" : "text-[#9ca3af] font-medium"}`}>
+                    <span className="text-[11px] sm:text-[13px] whitespace-nowrap tracking-wide transition-colors duration-300" style={{ color: isActive ? "var(--home-node-active-label)" : "var(--home-node-label)", fontWeight: isActive ? 600 : 500 }}>
                       {item.label}
                     </span>
                   </button>
                 )
               })}
-              {/* center soft glow */}
-              <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-24 h-24 rounded-full bg-emerald-500/10 blur-2xl pointer-events-none" />
+              <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-24 h-24 rounded-full blur-2xl pointer-events-none transition-colors duration-300" style={{ background: "var(--home-center-glow)" }} />
             </div>
 
             <div className="mt-6 sm:mt-8 flex flex-col items-center gap-4">
-              <p className="text-[15px] sm:text-base font-semibold text-white tracking-wide">{ITEMS[active]?.label}</p>
+              <p className="text-[15px] sm:text-base font-semibold tracking-wide transition-colors duration-300" style={{ color: "var(--home-title)" }}>{ITEMS[active]?.label}</p>
               <div className="flex items-center gap-2">
-                <button onClick={() => rotate(-1)} aria-label="Sebelumnya" className="w-8 h-8 rounded-[6px] bg-[#0a161f] border border-[#1f333f] text-[#cbd5e1] flex items-center justify-center hover:bg-[#12232f] hover:border-[#2f4a59] transition-colors">
+                <button onClick={() => rotate(-1)} aria-label="Sebelumnya" className="w-8 h-8 rounded-[6px] border flex items-center justify-center transition-all duration-300 cursor-pointer" style={{ background: "var(--home-nav-bg)", borderColor: "var(--home-nav-border)", color: "var(--home-nav-icon)" }}
+                  onMouseEnter={e => { e.currentTarget.style.background = "var(--home-nav-hover)"; e.currentTarget.style.borderColor = "var(--home-nav-hover-border)" }}
+                  onMouseLeave={e => { e.currentTarget.style.background = "var(--home-nav-bg)"; e.currentTarget.style.borderColor = "var(--home-nav-border)" }}>
                   <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="m15 18-6-6 6-6"/></svg>
                 </button>
-                <button onClick={() => rotate(1)} aria-label="Berikutnya" className="w-8 h-8 rounded-[6px] bg-[#0a161f] border border-[#1f333f] text-[#cbd5e1] flex items-center justify-center hover:bg-[#12232f] hover:border-[#2f4a59] transition-colors">
+                <button onClick={() => rotate(1)} aria-label="Berikutnya" className="w-8 h-8 rounded-[6px] border flex items-center justify-center transition-all duration-300 cursor-pointer" style={{ background: "var(--home-nav-bg)", borderColor: "var(--home-nav-border)", color: "var(--home-nav-icon)" }}
+                  onMouseEnter={e => { e.currentTarget.style.background = "var(--home-nav-hover)"; e.currentTarget.style.borderColor = "var(--home-nav-hover-border)" }}
+                  onMouseLeave={e => { e.currentTarget.style.background = "var(--home-nav-bg)"; e.currentTarget.style.borderColor = "var(--home-nav-border)" }}>
                   <svg viewBox="0 0 24 24" className="w-4 h-4" fill="none" stroke="currentColor" strokeWidth="1.8" strokeLinecap="round" strokeLinejoin="round"><path d="m9 18 6-6-6-6"/></svg>
                 </button>
               </div>

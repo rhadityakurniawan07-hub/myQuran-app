@@ -25,13 +25,12 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{
             __html: `
               (function() {
-                const saved = localStorage.getItem("myquran-theme")
-                const dark = saved ? saved === "dark" : true
-                if (dark) {
-                  document.documentElement.classList.add("dark")
-                } else {
-                  document.documentElement.classList.remove("dark")
-                }
+                var saved = localStorage.getItem("myquran-theme");
+                var theme = saved === "light" ? "light" : "dark";
+                var dark = theme === "dark";
+                document.documentElement.classList.toggle("dark", dark);
+                document.documentElement.classList.toggle("light-mode", !dark);
+                document.documentElement.setAttribute("data-theme", theme);
               })();
             `,
           }}
