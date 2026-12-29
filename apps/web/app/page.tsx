@@ -21,7 +21,7 @@ function NodeIcon({ name, active }: { name: string; active: boolean }) {
   const common = { fill: "none", stroke: "currentColor", strokeWidth: 1.6, strokeLinecap: "round" as const, strokeLinejoin: "round" as const }
   return (
     <svg viewBox="0 0 24 24" className="w-[22px] h-[22px] sm:w-6 sm:h-6" aria-hidden="true">
-      {name === "tasbih" && (
+      {name === "dzikir" && (
         <g {...common}>
           <ellipse cx="12" cy="8" rx="5" ry="6" />
           <circle cx="12" cy="2" r="0.7" />
