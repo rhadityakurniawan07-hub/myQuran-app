@@ -27,92 +27,89 @@ const ICON_COMMON = {
 
 function TasbihIcon() {
   return (
-    <svg viewBox="0 0 24 24" className="w-[22px] h-[22px] sm:w-6 sm:h-6" {...ICON_COMMON} aria-hidden="true">
-      <circle cx="12" cy="9" r="4" />
-      {[
-        [16, 10.2], [15.2, 13], [12, 14.2], [8.8, 13], [8, 10.2],
-        [9.2, 6.8], [12, 6], [14.8, 6.8],
-      ].map(([x, y], i) => (
-        <circle key={i} cx={x} cy={y} r="0.5" />
-      ))}
-      <path d="M12 13 V19" />
-      <line x1="11" x2="13" y1="19" y2="19" />
-      <path d="M11.5 18.2 L12 19.5 L12.5 18.2" />
+    <svg viewBox="0 0 24 24" className="w-8 h-8" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M9.2 15.8C7.1 14.3 6 12.1 6 9.8C6 6.4 8.7 3.5 12 3.5C15.3 3.5 18 6.4 18 9.8C18 12.1 16.9 14.3 14.8 15.8" strokeDasharray="0.1 2.2" strokeWidth="2.1" />
+      <path d="M9.2 15.8C7.1 14.3 6 12.1 6 9.8C6 6.4 8.7 3.5 12 3.5C15.3 3.5 18 6.4 18 9.8C18 12.1 16.9 14.3 14.8 15.8" strokeWidth="0.7" opacity="0.35" />
+      <circle cx="12" cy="16.8" r="1.1" fill="currentColor" />
+      <path d="M12 18v3.2" />
+      <path d="M10.8 21.2L12 19.8l1.2 1.4" />
     </svg>
   )
 }
 
 function MurattalIcon() {
   return (
-    <svg viewBox="0 0 24 24" className="w-[22px] h-[22px] sm:w-6 sm:h-6" {...ICON_COMMON} aria-hidden="true">
-      <path d="M7 11 Q12 5 17 11" />
-      <line x1="7" y1="11" x2="7" y2="14" />
-      <line x1="17" y1="11" x2="17" y2="14" />
-      <circle cx="7" cy="16" r="2.5" />
-      <circle cx="17" cy="16" r="2.5" />
-      <line x1="10" y1="18" x2="10" y2="14" />
-      <line x1="12" y1="18" x2="12" y2="10" />
-      <line x1="14" y1="18" x2="14" y2="14" />
-      <line x1="16" y1="18" x2="16" y2="14" />
+    <svg viewBox="0 0 24 24" className="w-8 h-8" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M4.5 14v-2a7.5 7.5 0 0 1 15 0v2" />
+      <rect x="3" y="13.5" width="3" height="5" rx="1.2" />
+      <rect x="18" y="13.5" width="3" height="5" rx="1.2" />
+      <path d="M9 13.5v3" />
+      <path d="M11 11.5v7" />
+      <path d="M13 12.5v5" />
+      <path d="M15 13.5v3" />
     </svg>
   )
 }
 
 function DoaIcon() {
   return (
-    <svg viewBox="0 0 24 24" className="w-[22px] h-[22px] sm:w-6 sm:h-6" {...ICON_COMMON} aria-hidden="true">
-      <path d="M7 20 Q7 14 8 10 Q9 10 9 14 Q10 20 9 20" />
-      <path d="M8.5 10 L8.5 7" />
-      <path d="M9.5 10 L9.5 7" />
-      <path d="M16 20 Q17 14 15 10 Q14 10 14 14 Q15 20 15 20" />
-      <path d="M15.5 10 L15.5 7" />
-      <path d="M14.5 10 L14.5 7" />
+    <svg viewBox="0 0 24 24" className="w-8 h-8" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M11.6 19.5v-6.2c0-1-.8-1.8-1.8-1.5l-2 .6c-.8.2-1.3.9-1.3 1.7v4.4c0 .6.4 1 1 1h4.1Z" />
+      <path d="M7.5 12V6.5a.85.85 0 0 1 1.7 0V10.5" />
+      <path d="M9.2 10.5V5.5a.85.85 0 0 1 1.7 0v5.3" />
+      <path d="M10.9 10.8V6a.85.85 0 0 1 1.7 0v6.8" />
+      <path d="M12.4 19.5v-6.2c0-1 .8-1.8 1.8-1.5l2 .6c.8.2 1.3.9 1.3 1.7v4.4c0 .6-.4 1-1 1h-4.1Z" />
+      <path d="M16.5 12V6.5a.85.85 0 0 0-1.7 0V10.5" />
+      <path d="M14.8 10.5V5.5a.85.85 0 0 0-1.7 0v5.3" />
+      <path d="M13.1 10.8V6a.85.85 0 0 0-1.7 0v6.8" />
     </svg>
   )
 }
 
 function TajwidIcon() {
   return (
-    <svg viewBox="0 0 24 24" className="w-[22px] h-[22px] sm:w-6 sm:h-6" {...ICON_COMMON} aria-hidden="true">
-      <path d="M7 10 Q5 14 7 18 Q9 14 7 10" />
-      <circle cx="6" cy="8" r="0.5" fill="currentColor" stroke="none" />
-      <path d="M16 16 Q16 20 17 20 Q18 16 17 16" />
-      <line x1="17" y1="16" x2="17" y2="20" />
-      <line x1="18.5" y1="17" x2="18.5" y2="20" />
-      <line x1="20" y1="17" x2="20" y2="20" />
+    <svg viewBox="0 0 24 24" className="w-8 h-8" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M4 8.5c1.5-2 4-2 5.2 0 .8 1.3-.5 2.5-2 1.8" />
+      <path d="M4.5 12.5c2.2 1.8 5.2 2 7.5.5" />
+      <circle cx="6.5" cy="5.2" r="0.8" fill="currentColor" stroke="none" />
+      <circle cx="9.2" cy="5.2" r="0.8" fill="currentColor" stroke="none" />
+      <path d="M14 10v4" />
+      <path d="M16.5 8.5v7" />
+      <path d="M19 10.5v3" />
+      <path d="M21 11.5v1" />
     </svg>
   )
 }
 
 function AsbabIcon() {
   return (
-    <svg viewBox="0 0 24 24" className="w-[22px] h-[22px] sm:w-6 sm:h-6" {...ICON_COMMON} aria-hidden="true">
-      <path d="M7 10 Q5 16 8 20 Q12 20 12 14" />
-      <path d="M17 10 Q19 16 16 20 Q12 20 12 14" />
-      <path d="M12 14 V10" />
-      <line x1="12" x2="12" y1="6" y2="3" />
-      <line x1="10" x2="10" y1="7" y2="5" />
-      <line x1="14" x2="14" y1="7" y2="5" />
-      <line x1="8" x2="8" y1="8" y2="6" />
-      <line x1="16" x2="16" y1="8" y2="6" />
+    <svg viewBox="0 0 24 24" className="w-8 h-8" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M3.5 14c2.5-1 6-.8 8.5 1 2.5-1.8 6-2 8.5-1v5c-2.5-1-6-.8-8.5 1-2.5-1.8-6-2-8.5-1v-5Z" />
+      <path d="M12 15v5" />
+      <path d="M12 3.5v3.5" />
+      <path d="M8.2 5l1.6 2.8" />
+      <path d="M15.8 5l-1.6 2.8" />
+      <path d="M5.2 8l2.3 1.8" />
+      <path d="M18.8 8l-2.3 1.8" />
     </svg>
   )
 }
 
 function HadisIcon() {
   return (
-    <svg viewBox="0 0 24 24" className="w-[22px] h-[22px] sm:w-6 sm:h-6" {...ICON_COMMON} aria-hidden="true">
-      <rect x="8" y="6" width="8" height="14" rx="0.5" />
-      <path d="M8 6 V20" />
-      <path d="M12 10 Q10 13 12 16 Q14 13 12 10" />
-      <circle cx="12" cy="13" r="0.5" fill="currentColor" stroke="none" />
+    <svg viewBox="0 0 24 24" className="w-8 h-8" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
+      <path d="M6 4.5h10.5A1.5 1.5 0 0 1 18 6v13a1.5 1.5 0 0 1-1.5 1.5H6V4.5Z" />
+      <path d="M8.5 4.5v16" />
+      <path d="M8.5 19.5c0-.8.7-1.5 1.5-1.5H18" />
+      <path d="M11 14.5v-4a2 2 0 0 1 4 0v4" />
+      <path d="M10.5 14.5h5" />
     </svg>
   )
 }
 
 function QuranIcon() {
   return (
-    <svg viewBox="0 0 24 24" className="w-[22px] h-[22px] sm:w-6 sm:h-6" {...ICON_COMMON} aria-hidden="true">
+    <svg viewBox="0 0 24 24" className="w-8 h-8" fill="none" stroke="currentColor" strokeWidth="1.6" strokeLinecap="round" strokeLinejoin="round">
       <path d="M8 7 Q6 14 8 20 Q12 20 12 14 Q8 7 8 7" />
       <path d="M16 7 Q18 14 16 20 Q12 20 12 14 Q16 7 16 7" />
       <path d="M12 7 V14" />
@@ -292,15 +289,14 @@ export default function Page() {
                     aria-label={item.label}
                     aria-current={isActive ? "true" : undefined}
                   >
-                    <span
-                      className="flex items-center justify-center rounded-full border transition-all duration-300"
+<span
+                      className="flex items-center justify-center rounded-full border w-14 h-14 transition-all duration-300"
                       style={isActive ? {
-                        width: "clamp(64px, 9vw, 76px)", height: "clamp(64px, 9vw, 76px)",
-                        borderColor: "var(--home-node-active-border)", background: "var(--home-node-active-bg)",
-                        boxShadow: "var(--home-node-active-shadow)", color: "var(--home-node-active-icon)"
+                        borderColor: "emerald-400/70", background: "emerald-950/70",
+                        color: "emerald-400", boxShadow: "0 0 20px rgba(52,211,153,0.35)"
                       } : {
-                        width: "clamp(54px, 8vw, 64px)", height: "clamp(54px, 8vw, 64px)",
-                        borderColor: "var(--home-node-border)", background: "var(--home-node-bg)", color: "var(--home-node-icon)"
+                        borderColor: "white/10", background: "#0b1a16/80",
+                        color: "slate-200/85"
                       }}
                     >
                       <NodeIcon name={item.icon} active={isActive} />
