@@ -97,15 +97,22 @@ const PALETTES: Record<"dark" | "light", {
 // Angles: 90° (top/12), 150° (top-left/10), 210° (bottom-left/8),
 //         270° (bottom/7), 330° (bottom-right/4), 30° (top-right/2)
 // ============================================================
-const ORBIT_POSITIONS = [
-  { left: "50%", top: "20%", deg: 90 },     // 12 o'clock - Dzikir
-  { left: "42%", top: "32%", deg: 150 },    // 10 o'clock - Al-Qur'an
-  { left: "58%", top: "32%", deg: 30 },     // 2 o'clock - Murattal
-  { left: "42%", top: "68%", deg: 210 },    // 8 o'clock - Hadis
-  { left: "50%", top: "80%", deg: 270 },    // 7 o'clock - Asbabun Nuzul
-  { left: "58%", top: "68%", deg: 330 },    // 4 o'clock - Doa
-  { left: "42%", top: "68%", deg: 300 },    // 5 o'clock - Hukum Tajwid
-]
+// Orbit degree positions for 7 menu items (clock positions)
+// Using cos/sin calculated positions with radius 180px for adequate spacing
+const ORBIT_DEGREES = [90, 210, 30, 330, 150, 270, 300]
+
+// Hitung posisi orbit dengan cos/sin (dijalankan di render)
+const orbitPositions: Array<{ left: string; top: string; deg: number }> = []
+ORBIT_DEGREES.forEach((deg) => {
+  const rad = (deg * Math.PI) / 180
+  const x = Math.cos(rad) * 180
+  const y = Math.sin(rad) * 180
+  orbitPositions.push({
+    left: (50 + (x / 180) * 45).toFixed(1) + "%",
+    top: (50 + (y / 180) * 45).toFixed(1) + "%",
+    deg: deg
+  })
+})
 
 // ============================================================
 // MENU ITEMS WITH ICON DESCRIPTIONS
@@ -204,18 +211,15 @@ export default function HomePage() {
             <div className="space-y-6">
 
               {/* Judul utama dengan ornamen emas */}
-              <h1 className="text-5xl md:text-6xl lg:text-7xl font-medium tracking-[0.9em] uppercase text-[var(--gold)] leading-none">
+              <h1 className="text-[clamp(2rem,4vw,3.5rem)] font-medium leading-[1.05] uppercase text-[var(--gold)] tracking-normal">
                 PENDAMPING IBADAH
               </h1>
 
-              {/* Ornamen garis emas di bawah judul */}
-              <div className="mt-2 flex items-baseline">
-                <div className="w-24 border-t border-gold/40" />
-                <div className="w-24 border-t border-gold/40 opacity-80" />
-              </div>
+              {/* Garis pemisah tipis emas di bawah judul */}
+              <div className="mt-1.5 h-0.5 w-full bg-gold/15" />
 
               {/* Subtitle */}
-              <p className="text-lg md:text-xl text-white/70 tracking-wider">
+              <p className="text-lg leading-relaxed text-white/70 tracking-wide">
                 Your Worship Companion
               </p>
 
@@ -290,7 +294,7 @@ export default function HomePage() {
 
               {/* Menu Items in Orbit */}
               {MENU_ITEMS.map((item, index) => {
-                const pos = ORBIT_POSITIONS[index]!
+                const pos = orbitPositions[index]!
                 const isActive = index === activeIndex
 
                 // Calculate transform based on position
