@@ -31,101 +31,125 @@
 
 @layer base {
   :root {
-    --home-bg-from: #0a2a2a;
-    --home-bg-mid: #07181e;
-    --home-bg-to: #040b10;
-    --home-fg: #ffffff;
-    --home-muted: #9ca3af;
-    --home-title: #ffffff;
-    --home-pattern: #34d399;
-    --home-pattern-opacity: 0.13;
-    --home-ornament: #5f7f8f;
-    --home-arch-outer: #0b2228;
-    --home-arch-outer-stroke: #1f4d52;
-    --home-arch-mid-stroke: #2a6a66;
-    --home-arch-inner-stroke: #3a8a7a;
-    --home-arch-edge: #5fd4b8;
-    --home-arch-glow: #1a5a55;
-    --home-arch-top: #5fd4b8;
-    --home-arch-fill-top: #0d2a30;
-    --home-arch-fill-mid: #081a20;
-    --home-arch-fill-bot: #061217;
-    --home-arch-fill2-top: #0f3338;
-    --home-arch-fill2-bot: #08181d;
-    --home-mandala-ring: #1a3a3a;
-    --home-mandala-shape: #1f4a45;
-    --home-mandala-spoke: #183a3a;
-    --home-mandala-accent: #1f6a5a;
-    --home-node-bg: rgba(8, 22, 28, 0.9);
-    --home-node-border: #26454d;
-    --home-node-icon: #cbd5e1;
-    --home-node-label: #9ca3af;
-    --home-node-hover-border: #3a6a6a;
-    --home-node-hover-text: #e2e8f0;
-    --home-node-active-bg: #0d2a24;
+    --home-bg-from: #12463b;
+    --home-bg-mid: #08261f;
+    --home-bg-to: #03120f;
+    --home-fg: #f8fafc;
+    --home-muted: #9db5aa;
+    --home-title: #f7f1e3;
+    --home-pattern: #5eead4;
+    --home-pattern-opacity: 0.06;
+    --home-ornament: #3a6b5e;
+    --home-arch-outer: #061c17;
+    --home-arch-outer-stroke: #1d4a3e;
+    --home-arch-mid-stroke: #2c6a5a;
+    --home-arch-inner-stroke: #3f8d75;
+    --home-arch-edge: #7fe7c4;
+    --home-arch-glow: #0f766e;
+    --home-arch-top: #efc47a;
+    --home-arch-fill-top: #0c2d25;
+    --home-arch-fill-mid: #071e18;
+    --home-arch-fill-bot: #041410;
+    --home-arch-fill2-top: #103a2f;
+    --home-arch-fill2-bot: #08231c;
+    --home-arch-rim-teal: #5eead4;
+    --home-arch-rim-gold: #e8c47c;
+    --home-arch-shadow: rgba(0, 0, 0, 0.5);
+    --home-arch-ambient-opacity: 0.16;
+    --home-mandala-ring: #24564a;
+    --home-mandala-shape: #3b8c74;
+    --home-mandala-spoke: #1f4a3f;
+    --home-mandala-accent: #e8c47c;
+    --home-mandala-glow-1: rgba(232, 196, 124, 0.25);
+    --home-mandala-glow-2: rgba(45, 212, 191, 0.18);
+    --home-mandala-center: #2dd4bf;
+    --home-node-bg: rgba(5, 24, 20, 0.82);
+    --home-node-border: rgba(94, 234, 212, 0.22);
+    --home-node-icon: #d8f3ec;
+    --home-node-label: #9fb3aa;
+    --home-node-hover-border: rgba(232, 196, 124, 0.55);
+    --home-node-hover-text: #f8fafc;
+    --home-node-shadow: 0 8px 22px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
+    --home-node-halo: radial-gradient(circle, rgba(52, 211, 153, 0.2) 0%, rgba(52, 211, 153, 0.07) 45%, transparent 70%);
+    --home-node-active-bg: #0b3a30;
     --home-node-active-border: #34d399;
-    --home-node-active-icon: #34d399;
-    --home-node-active-label: #34d399;
-    --home-node-active-shadow: 0 0 0 2px rgba(52,211,153,0.15),0 0 28px rgba(16,185,129,0.55),0 0 60px rgba(16,185,129,0.2);
-    --home-center-glow: rgba(16,185,129,0.10);
-    --home-nav-bg: #0a161f;
-    --home-nav-border: #1f333f;
+    --home-node-active-icon: #6ee7b7;
+    --home-node-active-label: #6ee7b7;
+    --home-node-active-shadow: 0 0 0 1px rgba(52, 211, 153, 0.45), 0 0 24px rgba(52, 211, 153, 0.5), 0 0 55px rgba(16, 185, 129, 0.25);
+    --home-node-active-halo: radial-gradient(circle, rgba(52, 211, 153, 0.65) 0%, rgba(16, 185, 129, 0.3) 45%, transparent 72%);
+    --home-center-glow: rgba(45, 212, 191, 0.16);
+    --home-nav-bg: #071c17;
+    --home-nav-border: #1d443a;
     --home-nav-icon: #cbd5e1;
-    --home-nav-hover: #12232f;
-    --home-nav-hover-border: #2f4a59;
-    --home-arch-ambient: #10b981;
+    --home-nav-hover: #0d2d25;
+    --home-nav-hover-border: #3a7a68;
+    --home-arch-ambient: #2dd4bf;
     --home-glow-left: #34d399;
-    --home-glow-right: #f59e0b;
-    --home-glow-right-soft: #fbbf24;
+    --home-glow-right: #e8c47c;
+    --home-glow-right-soft: #f3d9a0;
+    --home-sparkle-opacity: 1;
+    --home-sparkle: #f7e7bd;
   }
   .light-mode,
   [data-theme="light"] {
-    --home-bg-from: #e6efed;
-    --home-bg-mid: #eef5f3;
-    --home-bg-to: #f4f7f6;
-    --home-fg: #0f172a;
-    --home-muted: #475569;
-    --home-title: #0f172a;
-    --home-pattern: #0d9488;
-    --home-pattern-opacity: 0.12;
-    --home-ornament: #7fa6a0;
-    --home-arch-outer: #cbdad6;
-    --home-arch-outer-stroke: #94b8b0;
-    --home-arch-mid-stroke: #94b8b0;
-    --home-arch-inner-stroke: #7fb5a5;
-    --home-arch-edge: #6fbfa8;
-    --home-arch-glow: rgba(16,185,129,0.25);
-    --home-arch-top: #059669;
-    --home-arch-fill-top: #eef5f3;
-    --home-arch-fill-mid: #e6efed;
-    --home-arch-fill-bot: #dcebe7;
-    --home-arch-fill2-top: #dcebe7;
-    --home-arch-fill2-bot: #cfe2dc;
-    --home-mandala-ring: #b7d6cf;
-    --home-mandala-shape: #9fc9be;
-    --home-mandala-spoke: #b9d8d1;
-    --home-mandala-accent: #8fc5b6;
-    --home-node-bg: #ffffff;
-    --home-node-border: #cbd5e1;
-    --home-node-icon: #475569;
-    --home-node-label: #334155;
-    --home-node-hover-border: #94b8b0;
-    --home-node-hover-text: #0f172a;
-    --home-node-active-bg: #064e3b;
+    --home-bg-from: #fffdf7;
+    --home-bg-mid: #f8f5ec;
+    --home-bg-to: #f1eee4;
+    --home-fg: #1f2e29;
+    --home-muted: #61766e;
+    --home-title: #23342e;
+    --home-pattern: #7aa99c;
+    --home-pattern-opacity: 0.1;
+    --home-ornament: #b7c9be;
+    --home-arch-outer: #e9e3d4;
+    --home-arch-outer-stroke: #c9bfa8;
+    --home-arch-mid-stroke: #b8d4c9;
+    --home-arch-inner-stroke: #8ec3b1;
+    --home-arch-edge: #5da993;
+    --home-arch-glow: rgba(16, 185, 129, 0.22);
+    --home-arch-top: #c39a4d;
+    --home-arch-fill-top: #fffef9;
+    --home-arch-fill-mid: #f8f4e9;
+    --home-arch-fill-bot: #ece6d7;
+    --home-arch-fill2-top: #f4f0e4;
+    --home-arch-fill2-bot: #e6e0d1;
+    --home-arch-rim-teal: #5da993;
+    --home-arch-rim-gold: #d2ac62;
+    --home-arch-shadow: rgba(100, 88, 58, 0.12);
+    --home-arch-ambient-opacity: 0.1;
+    --home-mandala-ring: #bcd8ce;
+    --home-mandala-shape: #98cbbb;
+    --home-mandala-spoke: #c9dcd4;
+    --home-mandala-accent: #c8a65e;
+    --home-mandala-glow-1: rgba(210, 172, 98, 0.2);
+    --home-mandala-glow-2: rgba(94, 176, 153, 0.16);
+    --home-mandala-center: #5fb7a0;
+    --home-node-bg: rgba(255, 255, 252, 0.92);
+    --home-node-border: rgba(145, 176, 164, 0.35);
+    --home-node-icon: #3f5a52;
+    --home-node-label: #52675f;
+    --home-node-hover-border: rgba(197, 155, 74, 0.55);
+    --home-node-hover-text: #1f2e29;
+    --home-node-shadow: 0 8px 24px rgba(84, 98, 84, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.9);
+    --home-node-halo: radial-gradient(circle, rgba(102, 194, 166, 0.26) 0%, rgba(102, 194, 166, 0.08) 48%, transparent 70%);
+    --home-node-active-bg: #0b5e4d;
     --home-node-active-border: #10b981;
-    --home-node-active-icon: #34d399;
-    --home-node-active-label: #059669;
-    --home-node-active-shadow: 0 0 0 2px rgba(16,185,129,0.18),0 0 24px rgba(16,185,129,0.35),0 0 50px rgba(16,185,129,0.15);
-    --home-center-glow: rgba(16,185,129,0.16);
-    --home-nav-bg: #ffffff;
-    --home-nav-border: #cbd5e1;
-    --home-nav-icon: #0f172a;
-    --home-nav-hover: #e2e8f0;
-    --home-nav-hover-border: #94a3b8;
-    --home-arch-ambient: #10b981;
-    --home-glow-left: #059669;
-    --home-glow-right: #d97706;
-    --home-glow-right-soft: #d97706;
+    --home-node-active-icon: #d1fae5;
+    --home-node-active-label: #0f766e;
+    --home-node-active-shadow: 0 0 0 2px rgba(16, 185, 129, 0.18), 0 0 26px rgba(16, 185, 129, 0.38), 0 0 55px rgba(16, 185, 129, 0.16);
+    --home-node-active-halo: radial-gradient(circle, rgba(52, 211, 153, 0.52) 0%, rgba(16, 185, 129, 0.22) 48%, transparent 72%);
+    --home-center-glow: rgba(45, 212, 191, 0.12);
+    --home-nav-bg: #fffefb;
+    --home-nav-border: #d8d2c3;
+    --home-nav-icon: #24352f;
+    --home-nav-hover: #f1ece0;
+    --home-nav-hover-border: #c5b89a;
+    --home-arch-ambient: #34d399;
+    --home-glow-left: #2f9d80;
+    --home-glow-right: #c8a65e;
+    --home-glow-right-soft: #e2c88f;
+    --home-sparkle-opacity: 0;
+    --home-sparkle: #d9b872;
   }
   * {
     @apply border-border;
@@ -138,6 +162,17 @@
   .light-mode body {
     background-color: #f4f7f6;
   }
+}
+
+@keyframes home-sparkle {
+  0%, 100% { opacity: 0.25; }
+  50% { opacity: 1; }
+}
+.home-sparkle {
+  animation: home-sparkle 3.6s ease-in-out infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .home-sparkle { animation: none; opacity: 0.75; }
 }
 
 @layer utilities {

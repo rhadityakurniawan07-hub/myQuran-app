@@ -17,6 +17,15 @@ const ORDER = [1, 2, 3, 4, 5, 6, 0]
 const SLOT_OF: number[] = Array(7).fill(0)
 ORDER.forEach((itemIdx, slot) => { SLOT_OF[itemIdx] = slot })
 
+const ARCH_SPARKLES: [number, number, number][] = [
+  [104, 124, 4], [516, 124, 4], [54, 300, 4], [566, 300, 4],
+  [112, 520, 3], [508, 520, 3], [200, 72, 2], [420, 72, 2],
+]
+const ARCH_SPARKLE_CIRCLES: [number, number, number][] = [
+  [128, 160, 1.2], [492, 160, 1.2], [36, 400, 1.2], [584, 400, 1.2],
+  [142, 584, 1.2], [478, 584, 1.2], [310, 36, 1.3], [300, 214, 1],
+]
+
 const ICON_COMMON = {
   fill: "none",
   stroke: "currentColor",
@@ -134,45 +143,58 @@ function NodeIcon({ name, active }: { name: string; active: boolean }) {
 }
 
 function Mandala() {
-  const r1 = 118
-  const r2 = 86
-  const pts = (r: number) => Array.from({ length: 8 }, (_, i) => { const a = (Math.PI / 4) * i - Math.PI / 2; return [200 + r * Math.cos(a), 200 + r * Math.sin(a)] as [number, number] })
-  const outer = pts(r1)
-  const inner = pts(r2)
-  const poly = (p: [number, number][]) => p.map(x => x.join(",")).join(" ")
-  const ring = "var(--home-mandala-ring)"
-  const shape = "var(--home-mandala-shape)"
-  const spoke = "var(--home-mandala-spoke)"
-  const accent = "var(--home-mandala-accent)"
+  const c = 200
+  const poly = (pts: [number, number][]) => pts.map((p) => p.join(",")).join(" ")
+  const square = (r: number, rot = 0) =>
+    Array.from({ length: 4 }, (_, i) => {
+      const a = (Math.PI / 4) * i + rot - Math.PI / 2
+      return [c + r * Math.cos(a), c + r * Math.sin(a)] as [number, number]
+    })
+  const orbit = 168
   return (
-    <svg viewBox="0 0 400 400" className="absolute inset-0 w-full h-full" aria-hidden="true">
+    <svg viewBox="0 0 400 400" className="absolute inset-0 w-full h-full z-0" aria-hidden="true">
       <defs>
-        <filter id="glowG" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3" result="b" /><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-        <filter id="glowA" x="-20%" y="-20%" width="140%" height="140%"><feGaussianBlur stdDeviation="3" result="b" /><feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge></filter>
-        <radialGradient id="centerGlow" cx="50%" cy="45%" r="50%">
-          <stop offset="0%" stopColor="#10b981" stopOpacity="0.25" />
-          <stop offset="60%" stopColor="#059669" stopOpacity="0.10" />
-          <stop offset="100%" stopColor="#059669" stopOpacity="0" />
+        <radialGradient id="mandalaGlow" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stopColor="var(--home-mandala-center)" stopOpacity="0.7" />
+          <stop offset="34%" stopColor="var(--home-mandala-glow-1)" stopOpacity="0.55" />
+          <stop offset="68%" stopColor="var(--home-mandala-glow-2)" stopOpacity="0.4" />
+          <stop offset="100%" stopColor="var(--home-mandala-glow-2)" stopOpacity="0" />
         </radialGradient>
+        <radialGradient id="mandalaCore" cx="50%" cy="50%" r="50%">
+          <stop offset="0%" stopColor="var(--home-mandala-center)" stopOpacity="0.8" />
+          <stop offset="100%" stopColor="var(--home-mandala-center)" stopOpacity="0" />
+        </radialGradient>
+        <filter id="mandalaGlowFilter" x="-20%" y="-20%" width="140%" height="140%">
+          <feGaussianBlur stdDeviation="3.2" result="b" />
+          <feMerge><feMergeNode in="b" /><feMergeNode in="SourceGraphic" /></feMerge>
+        </filter>
       </defs>
-      <circle cx="200" cy="200" r="155" fill="url(#centerGlow)" />
-      <circle cx="200" cy="200" r="150" fill="none" stroke={ring} strokeWidth="0.8" />
-      <circle cx="200" cy="200" r="86" fill="none" stroke={ring} strokeWidth="0.8" />
-      <polygon points={poly(outer)} fill="none" stroke={shape} strokeWidth="0.8" />
-      <polygon points={poly(pts(r1).map(([x,y],i)=>{ const a=(Math.PI/4)*i - Math.PI/2 + Math.PI/8; return [200+r1*Math.cos(a),200+r1*Math.sin(a)] as [number,number] }))} fill="none" stroke={shape} strokeWidth="0.8" />
-      <polygon points={poly(inner)} fill="none" stroke={shape} strokeWidth="0.7" />
-      {outer.map(([x,y],i)=> <line key={i} x1={200} y1={200} x2={x} y2={y} stroke={spoke} strokeWidth="0.6" />)}
-      <g filter="url(#glowG)">
-        <path d="M 200 50 A 150 150 0 0 0 70 290" fill="none" stroke="var(--home-glow-left)" strokeWidth="1.2" strokeOpacity="0.75" />
-        <path d="M 200 82 A 118 118 0 0 0 98 272" fill="none" stroke="var(--home-glow-left)" strokeWidth="0.8" strokeOpacity="0.5" />
+      <circle cx={c} cy={c} r="196" fill="url(#mandalaGlow)" />
+      <g fill="none" stroke="var(--home-mandala-ring)">
+        <circle cx={c} cy={c} r={orbit} strokeWidth="0.8" opacity="0.55" />
+        <circle cx={c} cy={c} r="150" strokeWidth="0.55" opacity="0.35" strokeDasharray="1 5" />
+        <circle cx={c} cy={c} r="112" strokeWidth="0.6" opacity="0.4" />
+        <circle cx={c} cy={c} r="84" strokeWidth="0.75" opacity="0.5" />
       </g>
-      <g filter="url(#glowA)">
-        <path d="M 200 50 A 150 150 0 0 1 330 290" fill="none" stroke="var(--home-glow-right)" strokeWidth="1.2" strokeOpacity="0.75" />
-        <path d="M 200 82 A 118 118 0 0 1 302 272" fill="none" stroke="var(--home-glow-right-soft)" strokeWidth="0.8" strokeOpacity="0.5" />
+      <g filter="url(#mandalaGlowFilter)">
+        <path d={`M ${c} 32 A ${orbit} ${orbit} 0 0 0 84 315`} fill="none" stroke="var(--home-glow-left)" strokeWidth="1.1" strokeOpacity="0.7" />
+        <path d={`M ${c} 32 A ${orbit} ${orbit} 0 0 1 316 315`} fill="none" stroke="var(--home-glow-right)" strokeWidth="1.1" strokeOpacity="0.7" />
       </g>
-      {Array.from({length:8},(_,i)=>{ const a=(Math.PI/4)*i - Math.PI/2; const x=200+150*Math.cos(a); const y=200+150*Math.sin(a); const gold = i===1||i===2||i===3; const col = gold?"var(--home-glow-right)":"var(--home-glow-left)"; return <g key={i} transform={`translate(${x},${y}) rotate(${i*45})`}><rect x={-3} y={-3} width={6} height={6} fill="none" stroke={col} strokeWidth="0.8" opacity="0.9"/><rect x={-1.2} y={-1.2} width={2.4} height={2.4} fill={col} opacity="0.8"/></g> })}
-      <polygon points={poly(pts(52).map(([x,y],i)=>{ const a=(Math.PI/4)*i - Math.PI/2 + Math.PI/8; return [200+28*Math.cos(a),200+28*Math.sin(a)] as [number,number]}))} fill="none" stroke={accent} strokeWidth="0.6" opacity="0.8" />
-      <polygon points={poly(Array.from({length:8},(_,i)=>{const a=(Math.PI/4)*i-Math.PI/2; return [200+52*Math.cos(a),200+52*Math.sin(a)] as [number,number]}))} fill="none" stroke={accent} strokeWidth="0.6" opacity="0.8" />
+      <g stroke="var(--home-mandala-spoke)" strokeWidth="0.6" opacity="0.4">
+        {Array.from({ length: 8 }, (_, i) => {
+          const a = (Math.PI / 4) * i
+          return <line key={i} x1={c + 62 * Math.cos(a)} y1={c + 62 * Math.sin(a)} x2={c + 150 * Math.cos(a)} y2={c + 150 * Math.sin(a)} />
+        })}
+      </g>
+      <g filter="url(#mandalaGlowFilter)">
+        <polygon points={poly(square(58, 0))} fill="none" stroke="var(--home-mandala-accent)" strokeWidth="1" opacity="0.85" />
+        <polygon points={poly(square(58, Math.PI / 4))} fill="none" stroke="var(--home-mandala-shape)" strokeWidth="1" opacity="0.9" />
+        <polygon points={poly(square(44, 0))} fill="none" stroke="var(--home-mandala-accent)" strokeWidth="0.75" opacity="0.65" />
+        <polygon points={poly(square(44, Math.PI / 4))} fill="var(--home-mandala-center)" fillOpacity="0.08" stroke="var(--home-mandala-shape)" strokeWidth="0.75" opacity="0.85" />
+      </g>
+      <circle cx={c} cy={c} r="26" fill="url(#mandalaCore)" />
+      <circle cx={c} cy={c} r="10" fill="none" stroke="var(--home-mandala-accent)" strokeWidth="0.8" opacity="0.9" />
+      <circle cx={c} cy={c} r="3" fill="var(--home-mandala-center)" opacity="0.9" />
     </svg>
   )
 }
@@ -191,16 +213,16 @@ export default function Page() {
   const radius = 42
   return (
     <main className="relative min-h-[calc(100vh-56px)] overflow-hidden flex items-center justify-center px-4 py-6 transition-colors duration-300" style={{ background: "var(--home-bg-to)", color: "var(--home-fg)" }}>
-      <div className="pointer-events-none absolute inset-0 transition-all duration-300" style={{ background: "radial-gradient(ellipse 70% 55% at 50% 35%, var(--home-bg-from) 0%, var(--home-bg-mid) 35%, var(--home-bg-to) 75%)" }} />
-      <svg className="pointer-events-none absolute inset-0 w-full h-full transition-opacity duration-300" style={{ opacity: "var(--home-pattern-opacity)" }} aria-hidden="true">
+      <div className="pointer-events-none absolute inset-0 z-0 transition-all duration-300" style={{ background: "radial-gradient(ellipse 70% 55% at 50% 35%, var(--home-bg-from) 0%, var(--home-bg-mid) 35%, var(--home-bg-to) 75%)" }} />
+      <svg className="pointer-events-none absolute inset-0 z-0 w-full h-full transition-opacity duration-300" style={{ opacity: "var(--home-pattern-opacity)" }} aria-hidden="true">
         <defs>
           <pattern id="arab" x="0" y="0" width="120" height="120" patternUnits="userSpaceOnUse">
             <g fill="none" stroke="var(--home-pattern)" strokeWidth="0.8">
-              <circle cx="60" cy="60" r="28" />
-              <circle cx="60" cy="60" r="12" />
-              <path d="M60 32 L88 60 L60 88 L32 60 Z" />
-              <path d="M60 0 L72 12 L60 24 L48 12 Z M120 60 L108 72 L96 60 L108 48 Z M60 120 L48 108 L60 96 L72 108 Z M0 60 L12 48 L24 60 L12 72 Z" />
-              <path d="M32 32 Q60 48 88 32 Q72 60 88 88 Q60 72 32 88 Q48 60 32 32 Z" />
+              <rect x="48" y="48" width="64" height="64" />
+              <rect x="48" y="48" width="64" height="64" transform="rotate(45 80 80)" />
+              <circle cx="80" cy="80" r="43" />
+              <circle cx="80" cy="80" r="9" />
+              <path d="M80 0 L88 8 L80 16 L72 8 Z M160 80 L152 88 L144 80 L152 72 Z M80 160 L72 152 L80 144 L88 152 Z M0 80 L8 72 L16 80 L8 88 Z" />
             </g>
           </pattern>
           <radialGradient id="patFade" cx="50%" cy="35%" r="60%">
@@ -211,7 +233,7 @@ export default function Page() {
         </defs>
         <rect width="100%" height="100%" fill="url(#arab)" mask="url(#patMask)" />
       </svg>
-      <svg className="pointer-events-none absolute left-0 bottom-0 w-56 h-56 sm:w-72 sm:h-72 opacity-40" viewBox="0 0 200 200" fill="none" style={{ color: "var(--home-ornament)" }} stroke="currentColor" strokeWidth="0.8" aria-hidden="true">
+      <svg className="pointer-events-none absolute left-0 bottom-0 z-0 w-56 h-56 sm:w-72 sm:h-72 opacity-40" viewBox="0 0 200 200" fill="none" style={{ color: "var(--home-ornament)" }} stroke="currentColor" strokeWidth="0.8" aria-hidden="true">
         <path d="M-10 200 L60 130 L60 80 L100 40 L140 80 L140 130 L200 200" />
         <path d="M-10 170 L50 110 L50 80 L100 30 L150 80 L150 110 L210 170" />
         <path d="M20 200 L60 160 L100 200 L140 160 L180 200" />
@@ -219,7 +241,7 @@ export default function Page() {
         <circle cx="100" cy="130" r="18" />
         <path d="M100 40 L100 10 M60 80 L30 80 M140 80 L170 80" />
       </svg>
-      <svg className="pointer-events-none absolute right-0 bottom-0 w-56 h-56 sm:w-72 sm:h-72 opacity-40 scale-x-[-1]" viewBox="0 0 200 200" fill="none" style={{ color: "var(--home-ornament)" }} stroke="currentColor" strokeWidth="0.8" aria-hidden="true">
+      <svg className="pointer-events-none absolute right-0 bottom-0 z-0 w-56 h-56 sm:w-72 sm:h-72 opacity-40 scale-x-[-1]" viewBox="0 0 200 200" fill="none" style={{ color: "var(--home-ornament)" }} stroke="currentColor" strokeWidth="0.8" aria-hidden="true">
         <path d="M-10 200 L60 130 L60 80 L100 40 L140 80 L140 130 L200 200" />
         <path d="M-10 170 L50 110 L50 80 L100 30 L150 80 L150 110 L210 170" />
         <path d="M20 200 L60 160 L100 200 L140 160 L180 200" />
@@ -230,7 +252,7 @@ export default function Page() {
 
       <div className="relative w-full max-w-[760px] mx-auto">
         <div className="relative mx-auto w-full max-w-[620px] min-h-[660px] sm:min-h-[740px] pt-10 sm:pt-12 pb-10 px-6">
-          <svg className="absolute inset-0 w-full h-full" viewBox="0 0 620 760" preserveAspectRatio="none" aria-hidden="true">
+          <svg className="absolute inset-0 w-full h-full z-0" viewBox="0 0 620 760" preserveAspectRatio="none" aria-hidden="true">
             <defs>
               <linearGradient id="archFill" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0%" stopColor="var(--home-arch-fill-top)" />
@@ -241,6 +263,11 @@ export default function Page() {
                 <stop offset="0%" stopColor="var(--home-arch-fill2-top)" />
                 <stop offset="100%" stopColor="var(--home-arch-fill2-bot)" />
               </linearGradient>
+              <linearGradient id="archRim" x1="0" y1="0" x2="1" y2="0">
+                <stop offset="0%" stopColor="var(--home-arch-rim-teal)" />
+                <stop offset="48%" stopColor="var(--home-arch-edge)" />
+                <stop offset="100%" stopColor="var(--home-arch-rim-gold)" />
+              </linearGradient>
               <filter id="archGlow" x="-5%" y="-2%" width="110%" height="106%">
                 <feGaussianBlur stdDeviation="6" result="b" />
                 <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
@@ -249,13 +276,19 @@ export default function Page() {
                 <feGaussianBlur stdDeviation="10" result="b" />
                 <feMerge><feMergeNode in="b"/><feMergeNode in="SourceGraphic"/></feMerge>
               </filter>
+              <filter id="archShadow" x="-10%" y="-5%" width="120%" height="110%">
+                <feGaussianBlur stdDeviation="8" />
+              </filter>
             </defs>
-            <path d="M70 760 L70 300 Q70 170 170 120 Q230 95 270 70 L310 30 L350 70 Q390 95 450 120 Q550 170 550 300 L550 760 Z" fill="none" stroke="var(--home-arch-glow)" strokeWidth="2" opacity="0.45" filter="url(#archGlow)" />
-            <path d="M52 760 L52 295 Q52 155 160 102 Q225 76 272 48 L310 12 L348 48 Q395 76 460 102 Q568 155 568 295 L568 760 Z" fill="var(--home-arch-outer)" stroke="var(--home-arch-outer-stroke)" strokeWidth="2.5" />
-            <path d="M72 760 L72 302 Q72 175 172 124 Q232 100 274 74 L310 38 L346 74 Q388 100 448 124 Q548 175 548 302 L548 760 Z" fill="url(#archFill2)" stroke="var(--home-arch-mid-stroke)" strokeWidth="1.5" />
+            <path d="M68 764 L68 299 Q68 172 168 120 Q230 92 274 64 L310 26" fill="var(--home-arch-shadow)" filter="url(#archShadow)" />
+            <path d="M70 760 L70 300 Q70 170 170 120 Q230 95 270 70 L310 30 L350 70 Q390 95 450 120 Q550 170 550 300 L550 760 Z" fill="none" stroke="url(#archRim)" strokeWidth="2.4" opacity="0.8" filter="url(#archGlow)" />
+            <path d="M52 760 L52 295 Q52 155 160 102 Q225 76 272 48 L310 12 L348 48 Q395 76 460 102 Q568 155 568 295 L568 760 Z" fill="var(--home-arch-fill-top)" stroke="var(--home-arch-outer-stroke)" strokeWidth="2.5" />
+            <path d="M72 760 L72 302 Q72 175 172 124 Q232 100 274 74 L310 38 L346 74 Q388 95 448 124 Q548 175 548 302 L548 760 Z" fill="url(#archFill2)" stroke="var(--home-arch-mid-stroke)" strokeWidth="1.5" />
             <path d="M92 760 L92 310 Q92 195 185 145 Q242 122 280 96 L310 64 L340 96 Q378 122 435 145 Q528 195 528 310 L528 760 Z" fill="url(#archFill)" stroke="var(--home-arch-inner-stroke)" strokeWidth="1" opacity="0.95" />
             <path d="M104 760 L104 316 Q104 208 192 160 Q246 138 284 112 L310 84 L336 112 Q374 138 428 160 Q516 208 516 316 L516 760 Z" fill="none" stroke="var(--home-arch-edge)" strokeWidth="0.8" opacity="0.45" />
-            <ellipse cx="310" cy="360" rx="170" ry="200" fill="var(--home-arch-ambient)" opacity="0.05" filter="url(#innerGlow)" />
+            <path d="M60 760 L60 297 Q60 159 164 105 Q228 80 274 52 L310 18" fill="none" stroke="var(--home-arch-rim-teal)" strokeWidth="1.2" opacity="0.5" />
+            <path d="M560 760 L560 297 Q560 159 456 105 Q392 80 346 52 L310 18" fill="none" stroke="var(--home-arch-rim-gold)" strokeWidth="1.2" opacity="0.55" />
+            <ellipse cx="310" cy="360" rx="170" ry="200" fill="var(--home-arch-ambient)" style={{ opacity: "var(--home-arch-ambient-opacity)" }} filter="url(#innerGlow)" />
             <g transform="translate(310,58)" fill="none" stroke="var(--home-arch-top)" strokeWidth="0.9" opacity="0.8">
               <path d="M0-28 L8-14 L24-14 L11-4 L16 12 L0 2 L-16 12 L-11-4 L-24-14 L-8-14 Z" />
               <circle cx="0" cy="-4" r="4" />
@@ -263,6 +296,21 @@ export default function Page() {
             <g stroke="var(--home-arch-edge)" strokeWidth="0.8" fill="none" opacity="0.45">
               <path d="M120 300 L120 260 L150 230" /><path d="M500 300 L500 260 L470 230" />
               <path d="M135 290 L135 262 L160 240" /><path d="M485 290 L485 262 L460 240" />
+            </g>
+            <g style={{ opacity: "var(--home-sparkle-opacity)" }} fill="var(--home-sparkle)">
+              {ARCH_SPARKLES.map(([x, y, s], i) => {
+                const neg = -s
+                return (
+                  <g key={`spark-${i}`} transform={`translate(${x} ${y})`}>
+                    <g className="home-sparkle" style={{ animationDelay: `${i * 0.4}s` }}>
+                      <path d={`M0 ${neg} L${s * 0.24} ${neg * 0.24} L${s} 0 L${s * 0.24} ${s * 0.24} L0 ${s} L${neg * 0.24} ${s * 0.24} L${neg} 0 L${neg * 0.24} ${neg * 0.24} Z`} />
+                    </g>
+                  </g>
+                )
+              })}
+              {ARCH_SPARKLE_CIRCLES.map(([x, y, r], i) => (
+                <circle key={`spark-circle-${i}`} cx={x} cy={y} r={r} className="home-sparkle" style={{ animationDelay: `${i * 0.5 + 0.2}s` }} />
+              ))}
             </g>
           </svg>
 
@@ -283,30 +331,40 @@ export default function Page() {
                   <button
                     key={item.label}
                     onClick={() => onNodeClick(i)}
-                    className="absolute flex flex-col items-center gap-2 outline-none"
+                    className="absolute flex flex-col items-center gap-2 outline-none z-10"
                     style={{ left: `${left}%`, top: `${top}%`, transform: "translate(-50%, -50%)" }}
                     aria-label={item.label}
                     aria-current={isActive ? "true" : undefined}
                   >
-<span
-                      className="flex items-center justify-center rounded-full border w-14 h-14 transition-all duration-300"
-                      style={isActive ? {
-                        borderColor: "emerald-400/70", background: "emerald-950/70",
-                        color: "emerald-400", boxShadow: "0 0 20px rgba(52,211,153,0.35)"
-                      } : {
-                        borderColor: "white/10", background: "#0b1a16/80",
-                        color: "slate-200/85"
+                  <span className="relative flex items-center justify-center w-14 h-14">
+                    <span
+                      aria-hidden="true"
+                      className="pointer-events-none absolute -inset-3 rounded-full transition-all duration-300"
+                      style={{
+                        background: isActive ? "var(--home-node-active-halo)" : "var(--home-node-halo)",
+                        filter: isActive ? "blur(8px)" : "blur(6px)",
+                        opacity: isActive ? 1 : 0.7,
+                      }}
+                    />
+                    <span
+                      className="relative flex items-center justify-center rounded-full border w-14 h-14 transition-all duration-300"
+                      style={{
+                        background: isActive ? "var(--home-node-active-bg)" : "var(--home-node-bg)",
+                        borderColor: isActive ? "var(--home-node-active-border)" : "var(--home-node-border)",
+                        color: isActive ? "var(--home-node-active-icon)" : "var(--home-node-icon)",
+                        boxShadow: isActive ? "var(--home-node-active-shadow)" : "var(--home-node-shadow)",
                       }}
                     >
                       <NodeIcon name={item.icon} active={isActive} />
                     </span>
+                  </span>
                     <span className="text-[11px] sm:text-[13px] whitespace-nowrap tracking-wide transition-colors duration-300" style={{ color: isActive ? "var(--home-node-active-label)" : "var(--home-node-label)", fontWeight: isActive ? 600 : 500 }}>
                       {item.label}
                     </span>
                   </button>
                 )
               })}
-              <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-24 h-24 rounded-full blur-2xl pointer-events-none transition-colors duration-300" style={{ background: "var(--home-center-glow)" }} />
+              <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 z-0 w-24 h-24 rounded-full blur-2xl pointer-events-none transition-colors duration-300" style={{ background: "var(--home-center-glow)" }} />
             </div>
 
             <div className="mt-6 sm:mt-8 flex flex-col items-center gap-4">
