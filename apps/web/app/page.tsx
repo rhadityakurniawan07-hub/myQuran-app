@@ -313,18 +313,18 @@ export default function Page() {
                     aria-current={isActive ? "true" : undefined}
                   >
 <span
-                      className="flex items-center justify-center rounded-full border w-14 h-14 transition-all duration-300"
+                      className="flex items-center justify-center rounded-full border w-12 h-12 transition-all duration-300"
                       style={isActive ? {
                         borderColor: "emerald-400/70", background: "emerald-950/70",
-                        color: "emerald-400", boxShadow: "0 0 20px rgba(52,211,153,0.35)"
+                        color: "emerald-400", boxShadow: "0 0 16px rgba(52,211,153,0.3)"
                       } : {
-                        borderColor: "white/10", background: "#0b1a16/80",
+                        borderColor: "#e2e8f0/20", background: "#0f172a/80",
                         color: "slate-200/85"
                       }}
                     >
                       <NodeIcon name={item.icon} active={isActive} />
                     </span>
-                    <span className="text-[11px] sm:text-[13px] whitespace-nowrap tracking-wide transition-colors duration-300" style={{ color: isActive ? "var(--home-node-active-label)" : "var(--home-node-label)", fontWeight: isActive ? 600 : 500 }}>
+                    <span className="text-[10px] sm:text-[12px] whitespace-nowrap tracking-wide transition-colors duration-300" style={{ color: isActive ? "var(--home-node-active-label)" : "var(--home-node-label)", fontWeight: isActive ? 600 : 500 }}>
                       {item.label}
                     </span>
                   </button>
