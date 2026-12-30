@@ -1,0 +1,43 @@
+TUGAS: Ganti HANYA tampilan latar belakang (backdrop) pada halaman "Pendamping Ibadah" agar sama persis dengan desain referensi mihrab Islami 3D yang diberikan. 
+
+ATURAN & BATASAN MUTLAK:
+1. JANGAN MENYENTUH, MENGUBAH, ATAU MENGGANTI IKON-ikon yang sudah ada (Dzikir, Al-Qur'an, Murattal, Doa, Hukum Tajwid, Asbabun Nuzul, Hadis) beserta label teks dan tombol panah < > di bawahnya. Biarkan layer ikon tetap utuh di posisinya.
+2. HANYA buat/ubah layer latar belakang (z-index di belakang ikon) yang terdiri dari:
+   - Latar belakang halaman bermotif geometris Islami (lattice/star pattern).
+   - Lengkungan mihrab 3D berukir (carved arabesque arch) di tengah dengan ujung runcing di atas dan sayap melebar di kiri-kanan.
+   - Ornamen mandala geometris bintang 8 sudut (octagram / Rub el Hizb) berlapis di pusat lingkaran di belakang ikon.
+   - Lingkaran orbit tipis yang melingkari area ikon.
+
+DETAIL DESAIN YANG HARUS DIBUAT:
+
+A. STRUKTUR UMUM (SAMA UNTUK LIGHT & DARK MODE):
+- Lengkungan mihrab besar di tengah layar dengan beberapa lapis bingkai:
+  1) Bingkai luar ukiran arabesque/sulur daun relief 3D yang tebal dan detail.
+  2) List tepi dalam halus berwarna emas champagne metalik.
+  3) Recess/cekungan garis bercahaya (glowing inner trim) berwarna hijau/mint di sepanjang lengkungan.
+  4) Panel dinding dalam lengkungan yang polos dan halus sebagai tempat ikon-ikon berada.
+- Di latar belakang luar lengkungan (kiri, kanan, atas, bawah): pola anyaman geometris Islami (girih / 8-pointed star lattice) yang menutupi seluruh viewport secara simetris.
+- Di pusat (di belakang/tepat di tengah lingkaran ikon): mandala bintang 8 sudut berlapis (multi-layer octagram) dengan detail filigree geometris rumit dan pusat medali melingkar bermotif bunga/bintang.
+
+B. MODE TERANG (LIGHT MODE) — Sesuai Gambar Referensi 2:
+- Warna dasar latar & ukiran: putih gading / cream hangat (#F2EFE9, #E8E2D5, #FAF8F3).
+- Pola lattice di luar lengkungan: cream terang dengan bayangan lembut (embossed look).
+- Ukiran arabesque mihrab: cream/ivory dengan shading halus.
+- List lengkungan: emas champagne lembut (#C8B588) dan inner glow mint/teal pucat (#8FD4C4 / #A8E6D8).
+- Panel dalam mihrab: gradasi cream lembut dengan radial glow hijau mint sangat tipis di area tengah.
+- Mandala bintang 8 sudut: garis-garis emas champagne & hijau mint pastel (#8CC7B5) yang elegan dan lembut.
+- Bayangan lembut (drop shadow/bevel) agar terasa timbul 3D.
+
+C. MODE GELAP (DARK MODE) — Sesuai Gambar Referensi 1:
+- Warna dasar latar & ukiran: obsidian / dark emerald-charcoal (#071012, #0C1A1C, #122628).
+- Pola lattice di luar lengkungan: dark slate/teal gelap dengan kontras samar (#162B2E).
+- Ukiran arabesque mihrab: hitam kehijauan gelap dengan highlight tepi (rim light) tipis.
+- List lengkungan: emas champagne metalik (#C9B276) dan inner glow hijau zamrud/neon teal menyala (#10F5A8 / #00E5A0 dengan efek blur/glow).
+- Panel dalam mihrab: gradasi dark emerald gelap (#061211) dengan glow zamrud lembut di tengah.
+- Mandala bintang 8 sudut: filigree emas (#D6BE7C) dipadukan dengan garis & pusat bercahaya hijau zamrud/teal (#1BE6A6).
+- Tambahkan efek pendaran (glow) halus di sekitar garis lengkungan dan mandala.
+
+IMPLEMENTASI TEKNIS:
+- Gunakan SVG detail / CSS layers / Canvas untuk menggambar lengkungan mihrab, pola lattice, dan mandala sehingga tajam di semua resolusi dan identik dengan referensi.
+- Pastikan layer backdrop memiliki `pointer-events: none` dan `z-index` di bawah container ikon sehingga tidak mengganggu klik ikon.
+- Pastikan pergantian Light Mode dan Dark Mode mengubah seluruh palet backdrop (lattice, ukiran mihrab, list emas, glow, dan mandala) secara otomatis dan mulus.
