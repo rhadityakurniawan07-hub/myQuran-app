@@ -2,100 +2,69 @@
 import { useState, useEffect } from "react"
 
 const ITEMS = [
-  { label: "Dzikir", href: "/zikir" },
-  { label: "Al-Qur'an", href: "/quran" },
-  { label: "Hadis", href: "/hadith" },
-  { label: "Asbabun Nuzul", href: "/asbabun-nuzul" },
-  { label: "Murattal", href: "/murottal" },
-  { label: "Doa", href: "/doa" },
-  { label: "Hukum Tajwid", href: "/tajwid" },
+  { label: "Dzikir", Icon: TasbihIcon },
+  { label: "Murattal", Icon: MuratalIcon },
+  { label: "Doa", Icon: DoaIcon },
+  { label: "Hukum Tajwid", Icon: TajwidIcon },
+  { label: "Asbabun Nuzul", Icon: AsbabunNuzulIcon },
+  { label: "Hadis", Icon: HadithIcon },
+  { label: "Al-Qur'an", Icon: QuranIcon },
 ]
 
 const CX = 720
-const CY = 440
-const ORBIT_R = 118
-const NODE = 44
+const CY = 450
+const ORBIT_R = 125
+const ANGLES = [0, 51.4, 102.8, 154.3, 205.7, 257.2, 308.6]
 
-const NODE_POS = [
-  { label: "Dzikir", x: 0, y: -118, active: true },    // -90°
-  { label: "Al-Qur'an", x: -92, y: -74 },              // -141°
-  { label: "Hadis", x: -118, y: 0 },                   // -180°
-  { label: "Asbabun Nuzul", x: -92, y: 74 },           // -219°
-  { label: "Murattal", x: 92, y: -74 },                // -39°
-  { label: "Doa", x: 118, y: 0 },                      // 0°
-  { label: "Hukum Tajwid", x: 92, y: 74 },             // 39°
-]
-
-const ICONS = [
-  TasbihIcon,
-  QuranIcon,
-  HadithIcon,
-  AsbabunNuzulIcon,
-  MuratalIcon,
-  DoaIcon,
-  TajwidIcon,
-] as const
+const MIHRAB_PATH =
+  "M 430 900 L 430 540 C 430 350 560 270 640 165 C 680 112 705 80 720 60 C 735 80 760 112 800 165 C 880 270 1010 350 1010 540 L 1010 900 Z"
 
 type Theme = "dark" | "light"
 
 const COLORS = {
   dark: {
-    wrapper: "#060c12",
-    text: "#cbd5e1",
-    latticeBg: "#070e14",
-    latticeLine: "#132431",
-    mihrabFrom: "#08151e",
-    mihrabTo: "#0d222e",
-    outerFrame: "#162633",
-    gold: "#d4b475",
-    emerald: "#10e5a0",
+    wrapper: "#060d13",
+    pola: "#132430",
+    mihrabFrom: "#07141d",
+    mihrabTo: "#0d2730",
     title: "#e6c88a",
-    activeBg: "#10b981",
-    activeShadow: "0 0 22px #10b981",
-    iconActive: "#ffffff",
-    inactiveBg: "#12212c",
-    inactiveBorder: "#2c4254",
-    iconInactive: "#cbd5e1",
-    ctrlLabel: "#cbd5e1",
-    ctrlBtnBg: "#15222d",
-    ctrlBtnBorder: "#2c4354",
-    ctrlBtnText: "#9fb3c8",
+    outerFrame: "#1b2f3c",
+    innerFrame: "#0b1820",
+    emerald: "#18f0b0",
+    activeBg: "#12d69a",
+    activeStroke: "#7dfad4",
+    activeLabel: "#051018",
+    inactiveBg: "#12222e",
+    inactiveStroke: "#2e4759",
+    inactiveIcon: "#cbd5e1",
+    inactiveLabel: "#94a3b8",
+    ctrlBg: "#12222e",
+    ctrlStroke: "#2e4759",
+    ctrlText: "#cbd5e1",
+    bottomText: "#e6c88a",
   },
   light: {
-    wrapper: "#efe8db",
-    text: "#1f3a34",
-    latticeBg: "#efe8db",
-    latticeLine: "#e2d8c5",
-    mihrabFrom: "#f5efe4",
-    mihrabTo: "#e6dccb",
-    outerFrame: "#e5dbc8",
-    gold: "#d4b475",
-    emerald: "#10e5a0",
+    wrapper: "#efe9dc",
+    pola: "#e2d8c5",
+    mihrabFrom: "#f6f1e6",
+    mihrabTo: "#dfe9e2",
     title: "#1b2b27",
+    outerFrame: "#e2d7c3",
+    innerFrame: "#f3ede0",
+    emerald: "#6ee7c8",
     activeBg: "#0f5c4a",
-    activeShadow: "0 0 20px #8fe3c8",
-    iconActive: "#ffffff",
-    inactiveBg: "#faf6ed",
-    inactiveBorder: "#d8ceb8",
-    iconInactive: "#1f3a34",
-    ctrlLabel: "#1f3a34",
-    ctrlBtnBg: "#f3efe0",
-    ctrlBtnBorder: "#d9cfb8",
-    ctrlBtnText: "#1f3a34",
+    activeStroke: "#7dfad4",
+    activeLabel: "#f5f2e8",
+    inactiveBg: "#faf6ee",
+    inactiveStroke: "#d5cab4",
+    inactiveIcon: "#1e3832",
+    inactiveLabel: "#6b5b3e",
+    ctrlBg: "#faf6ee",
+    ctrlStroke: "#d5cab4",
+    ctrlText: "#1e3832",
+    bottomText: "#1b2b27",
   },
 } as const
-
-function archPath() {
-  return "M 360 900 L 360 520 C 360 420 500 380 720 48 L 720 48 C 940 380 1080 420 1080 520 L 1080 900 Z"
-}
-
-function archLine() {
-  return "M 500 520 C 500 420 600 380 720 48 C 840 380 940 420 940 520"
-}
-
-function archLineInner() {
-  return "M 510 510 C 510 430 620 390 720 68 C 820 390 930 430 930 510"
-}
 
 function QuranIcon({ className }: { className?: string }) {
   return (
@@ -187,187 +156,170 @@ function MihrabCanvas({ t }: { t: (typeof COLORS)[keyof typeof COLORS] }) {
     <svg
       viewBox="0 0 1440 900"
       preserveAspectRatio="xMidYMid slice"
-      className="absolute inset-0 w-full h-full z-0"
-      style={{ display: "block" }}
+      style={{ width: "100%", height: "calc(100vh - 52px)", display: "block" }}
     >
       <defs>
         <pattern
-          id="lattice"
-          x="0"
-          y="0"
-          width="80"
-          height="80"
+          id="girih"
+          width="90"
+          height="90"
           patternUnits="userSpaceOnUse"
         >
           <path
-            d="M0 40 L80 40 M40 0 L40 80 M10 10 L70 70 M70 10 L10 70"
-            stroke={t.latticeLine}
-            strokeWidth="1.5"
+            d="M0 45 L90 45 M45 0 L45 90 M15 15 L75 75 M75 15 L15 75 M15 45 Q 45 15 75 45 M 45 15 Q 45 75 75 45"
+            stroke={t.pola}
+            strokeWidth="1"
             fill="none"
-            opacity={0.55}
+            opacity={0.6}
           />
         </pattern>
-        <filter id="glowGreen" x="-40%" y="-40%" width="180%" height="180%">
-          <feGaussianBlur stdDeviation="10" result="blur" />
+        <pattern
+          id="arabesque"
+          width="70"
+          height="70"
+          patternUnits="userSpaceOnUse"
+        >
+          <path
+            d="M10 35 Q 30 10 50 35 T 10 35 M 35 10 Q 60 30 35 50 T 10 30 T 35 10"
+            stroke={t.pola}
+            strokeWidth="1"
+            fill="none"
+            opacity={0.5}
+          />
+          <circle cx="35" cy="35" r="2" fill={t.pola} opacity="0.6"/>
+        </pattern>
+        <filter id="glow" x="-50%" y="-50%" width="200%" height="200%">
+          <feGaussianBlur stdDeviation="6" result="b" />
           <feMerge>
-            <feMergeNode in="blur" />
+            <feMergeNode in="b" />
             <feMergeNode in="SourceGraphic" />
           </feMerge>
         </filter>
         <linearGradient id="goldGrad" x1="0%" y1="0%" x2="100%" y2="0%">
           <stop offset="0%" stopColor="#8a6d3b" />
-          <stop offset="50%" stopColor={t.gold} />
+          <stop offset="50%" stopColor="#c8a96e" />
           <stop offset="100%" stopColor="#8a6d3b" />
         </linearGradient>
-        <linearGradient id="cerukGrad" x1="0%" y1="0%" x2="0%" y2="100%">
+        <linearGradient id="sanctuaryGrad" x1="0%" y1="0%" x2="0%" y2="100%">
           <stop offset="0%" stopColor={t.mihrabFrom} />
           <stop offset="100%" stopColor={t.mihrabTo} />
         </linearGradient>
-        <linearGradient id="innerGlow" x1="0%" x2="100%">
-          <stop offset="0%" stopColor={t.emerald} stopOpacity="0.25" />
-          <stop offset="22%" stopOpacity="0" />
-          <stop offset="78%" stopOpacity="0" />
-          <stop offset="100%" stopColor={t.emerald} stopOpacity="0.25" />
-        </linearGradient>
       </defs>
 
-      {/* Lattice full-screen */}
-      <rect x="0" y="0" width="1440" height="900" fill={t.latticeBg} />
-      <rect x="0" y="0" width="1440" height="900" fill="url(#lattice)" opacity={0.8} />
+      {/* Latar + pola girih */}
+      <rect width="1440" height="900" fill={t.wrapper} />
+      <rect width="1440" height="900" fill="url(#girih)" opacity={0.9} />
+
+      {/* Bingkai luar sayap mihrab (spandrel) dengan lubang ceruk */}
+      <path
+        d={`M 240 900 L 240 460 L 430 540 ${MIHRAB_PATH.slice(1)} L 1200 460 L 1200 900 Z`}
+        fill="url(#arabesque)"
+        fillRule="evenodd"
+      />
 
       {/* Isi ceruk mihrab */}
-      <path
-        d="M 500 520 L 940 520 L 940 900 L 500 900 Z"
-        fill="url(#cerukGrad)"
-      />
-      <rect x="500" y="520" width="440" height="380" fill="url(#innerGlow)" />
+      <path d={MIHRAB_PATH} fill="url(#sanctuaryGrad)" />
 
-      {/* Bingkai luar ukiran arabesque (~80px, sayap melebar ke 360/1080) */}
-      <path d={archPath()} fill="none" stroke={t.outerFrame} strokeWidth="80" strokeLinejoin="round" />
+      {/* Lapisan garis lengkung di SATU path tengah, menumpuk */}
+      <path id="mihrabLine" d={MIHRAB_PATH.slice(0, -1)} fill="none" />
 
-      {/* Pita emas/champagne (~18px) */}
-      <path d={archLine()} fill="none" stroke="url(#goldGrad)" strokeWidth="18" strokeLinecap="round" strokeLinejoin="round" />
-
-      {/* Pita dalam glow emerald (~6px) */}
-      <path
-        d={archLineInner()}
-        fill="none"
+      <use href="#mihrabLine" stroke={t.outerFrame} strokeWidth="46" strokeLinecap="round" strokeLinejoin="round" />
+      <use href="#mihrabLine" stroke="url(#goldGrad)" strokeWidth="26" strokeLinecap="round" strokeLinejoin="round" />
+      <use href="#mihrabLine" stroke={t.innerFrame} strokeWidth="14" strokeLinecap="round" strokeLinejoin="round" />
+      <use
+        href="#mihrabLine"
         stroke={t.emerald}
-        strokeWidth="6"
+        strokeWidth="5"
         strokeLinecap="round"
         strokeLinejoin="round"
-        filter="url(#glowGreen)"
+        filter="url(#glow)"
       />
     </svg>
   )
 }
 
-function octagonPath(r: number) {
-  let d = ""
-  for (let i = 0; i <= 8; i++) {
-    const a = (i * 45) * (Math.PI / 180)
-    d += (i === 0 ? "M" : "L") + (r * Math.cos(a)).toFixed(2) + " " + (r * Math.sin(a)).toFixed(2) + " "
-  }
-  d += "Z"
-  return d
-}
-
-function octagramPath(side: number) {
-  const r = side / Math.sqrt(2)
-  const pts = [
-    [r, 0],
-    [side / 2, side / 2],
-    [0, r],
-    [-side / 2, side / 2],
-    [-r, 0],
-    [-side / 2, -side / 2],
-    [0, -r],
-    [side / 2, -side / 2],
-  ]
-  let d = ""
-  const sq1 = [0, 2, 4, 6]
-  const sq2 = [1, 3, 5, 7]
-  ;[sq1, sq2].forEach((sq) => {
-    sq.forEach((idx, i) => {
-      const [x, y] = pts[idx] as [number, number]
-      d += (i === 0 ? "M" : "L") + x.toFixed(2) + " " + y.toFixed(2) + " "
-    })
-    d += "Z "
-  })
-  return d
-}
-
-function Mandala({ t, isDark }: { t: (typeof COLORS)[keyof typeof COLORS]; isDark: Theme }) {
+function Mandala({ t }: { t: (typeof COLORS)[keyof typeof COLORS] }) {
   return (
-    <svg
-      viewBox="-220 -220 440 440"
-      className="w-[195px] h-[195px] drop-shadow-[0_0_28px_rgba(216,183,116,0.35)]"
-      style={isDark === "light" ? { filter: "drop-shadow(0 0 24px rgba(143,227,200,0.35))" } : {}}
-    >
-      <defs>
-        <filter id="rosetteGlow" x="-50%" y="-50%" width="200%" height="200%">
-          <feGaussianBlur stdDeviation="4" result="blur" />
-          <feMerge>
-            <feMergeNode in="blur" />
-            <feMergeNode in="SourceGraphic" />
-          </feMerge>
-        </filter>
-      </defs>
+    <g transform="translate(720, 450)">
+      <circle r={125} fill="none" stroke="#c8a96e" strokeOpacity="0.45" strokeWidth="1.5" />
 
-      <circle r={155} fill="none" stroke={t.gold} strokeWidth="1" opacity={0.3} />
-      <circle r={122} fill="none" stroke={t.gold} strokeWidth="1" opacity={0.35} />
+      <g>
+        <rect x="-42" y="-42" width="84" height="84" fill="rgba(16,185,129,0.12)" stroke="url(#goldGrad)" strokeWidth="3.5" />
+        <rect x="-42" y="-42" width="84" height="84" fill="rgba(16,185,129,0.12)" stroke="url(#goldGrad)" strokeWidth="3.5" transform="rotate(45)" />
+      </g>
 
-      <path d={octagramPath(110)} fill="#10b981" fillOpacity="0.12" stroke={t.gold} strokeWidth="2.5" strokeLinejoin="round" />
-      <path d={octagramPath(110)} fill="none" stroke={t.gold} strokeWidth="1" opacity="0.5" />
-      <path d={octagonPath(55)} fill="none" stroke={t.gold} strokeWidth="1.5" opacity="0.6" />
+      <g transform="scale(0.68)">
+        <rect x="-42" y="-42" width="84" height="84" fill="none" stroke="#c8a96e" strokeWidth="2" strokeOpacity="0.9" />
+        <rect x="-42" y="-42" width="84" height="84" fill="none" stroke="#c8a96e" strokeWidth="2" strokeOpacity="0.9" transform="rotate(45)" />
+        <path d="M -52 -52 L 52 52 M 52 -52 L -52 52" stroke="#c8a96e" strokeWidth="1" opacity="0.5" fill="none" />
+      </g>
 
-      <circle r={12} fill="#10b981" filter="url(#rosetteGlow)" />
-      <circle r={4} fill={t.gold} />
-      {[0, 45, 90, 135, 180, 225, 270, 315].map((deg) => {
-        const a = (deg * Math.PI) / 180
-        const x = 8 * Math.cos(a)
-        const y = 8 * Math.sin(a)
-        return (
-          <path
-            key={deg}
-            d="M 0 -3 Q 2 -1 0 2 Q -2 -1 0 -3"
-            stroke={t.gold}
-            strokeWidth="1.2"
-            fill="none"
-            transform={`translate(${x.toFixed(2)},${y.toFixed(2)}) rotate(${deg})`}
+      <circle r={20} fill="#10b981" filter="url(#glow)" />
+      <circle r={10} fill="#c8a96e" />
+      <circle r={3.5} fill="#fef08a" />
+    </g>
+  )
+}
+
+function NodeItem({ t, item, angle, isActive, onClick }: { t: (typeof COLORS)[keyof typeof COLORS]; item: (typeof ITEMS)[number]; angle: number; isActive: boolean; onClick: () => void }) {
+  const Icon = item.Icon
+  return (
+    <g className="node" data-id={item.label} transform={`translate(${CX},${CY}) rotate(${angle}) translate(0,${-ORBIT_R})`}>
+      <g transform={`rotate(${-angle})`}>
+          <circle
+            r="24"
+            fill={isActive ? t.activeBg : t.inactiveBg}
+            stroke={isActive ? t.activeStroke : t.inactiveStroke}
+            strokeWidth={isActive ? 3 : 1.5}
+            filter={isActive ? "url(#glow)" : undefined}
+            style={{ cursor: "pointer" }}
+            onClick={onClick}
           />
-        )
-      })}
-    </svg>
+        <svg viewBox="0 0 24 24" width="16" height="16" x="-8" y="-8" stroke={isActive ? "#ffffff" : t.inactiveIcon} strokeWidth="1.5" fill="none" strokeLinecap="round" strokeLinejoin="round">
+          <Icon />
+        </svg>
+        <text
+          x="0"
+          y="42"
+          textAnchor="middle"
+          fontSize="13"
+          fontWeight={isActive ? "700" : "400"}
+          fill={isActive ? t.activeLabel : t.inactiveLabel}
+          pointerEvents="none"
+        >
+          {item.label}
+        </text>
+      </g>
+    </g>
   )
 }
 
 export default function Page() {
-  const [isDark, setIsDark] = useState<Theme>(() => {
-    if (typeof window === "undefined") return "dark"
-    const saved = localStorage.getItem("myquran-theme")
-    if (saved !== null) return (saved === "dark" ? "dark" : "light")
-    return window.matchMedia("(prefers-color-scheme: dark)").matches ? "dark" : "light"
+  const [theme, setTheme] = useState<Theme>(() => {
+    if (typeof document === "undefined") return "dark"
+    return document.documentElement.classList.contains("theme-light") ? "light" : "dark"
   })
   const [activeIndex, setActiveIndex] = useState(0)
 
   useEffect(() => {
-    document.documentElement.classList.toggle("dark", isDark === "dark")
-    const sync = () => {
-      const next: Theme = isDark === "dark" ? "light" : "dark"
-      localStorage.setItem("myquran-theme", next)
-      setIsDark(next)
+    const root = document.documentElement
+    root.classList.remove("theme-dark", "theme-light")
+    root.classList.add(`theme-${theme}`)
+    localStorage.setItem("myquran-theme", theme)
+    const onChange = () => {
+      setTheme(root.classList.contains("theme-light") ? "light" : "dark")
     }
-    window.addEventListener("themechange", sync)
-    return () => window.removeEventListener("themechange", sync)
-  }, [isDark])
+    window.addEventListener("themechange", onChange)
+    return () => window.removeEventListener("themechange", onChange)
+  }, [theme])
 
-  const t = COLORS[isDark]
+  const t = COLORS[theme]
   const active = ITEMS[activeIndex]!
   const rotate = (dir: number) => setActiveIndex((i) => (i + dir + ITEMS.length) % ITEMS.length)
 
   return (
-    <main
+    <div
+      className={theme === "dark" ? "theme-dark" : "theme-light"}
       style={{
         position: "fixed",
         inset: 0,
@@ -375,115 +327,58 @@ export default function Page() {
         height: "100vh",
         overflow: "hidden",
         background: t.wrapper,
-        color: t.text,
-        zIndex: 0,
+        color: t.inactiveLabel,
       }}
+      suppressHydrationWarning
     >
-      {/* Kanvas SVG 1440x900 penuh layar */}
       <MihrabCanvas t={t} />
+      <Mandala t={t} />
 
-      {/* Mandala di pusat (720, 440) */}
-      <div style={{ position: "absolute", left: "50%", top: "48.8%", transform: "translate(-50%, -50%)", width: 0, height: 0, zIndex: 5 }}>
-        <Mandala t={t} isDark={isDark} />
-      </div>
-
-      {/* Judul utama di (720, 210) */}
-      <h1
-        className="font-serif font-bold"
-        style={{
-          position: "absolute",
-          left: "50%",
-          top: "23.3%",
-          transform: "translate(-50%, -50%)",
-          fontSize: "28px",
-          lineHeight: "1.2",
-          textAlign: "center",
-          color: t.title,
-          zIndex: 10,
-          userSelect: "none",
-        }}
+      {/* Judul */}
+      <text
+        x="720"
+        y="225"
+        textAnchor="middle"
+        fontFamily="Georgia, serif"
+        fontWeight="700"
+        fontSize="32"
+        fill={t.title}
+        pointerEvents="none"
       >
         Pendamping Ibadah
-      </h1>
+      </text>
 
-      {/* Container menu berpusat di (720, 440) */}
-      <div style={{ position: "absolute", left: "50%", top: "48.8%", transform: "translate(-50%, -50%)", width: 0, height: 0, zIndex: 10 }}>
-        {ITEMS.map((it, i) => {
-          const Icon = ICONS[i] as (props: { className?: string }) => JSX.Element
-          const isActive = i === activeIndex
-          const pos = NODE_POS[i]!
-          return (
-            <button
-              key={it.label}
-              onClick={() => setActiveIndex(i)}
-              style={{
-                position: "absolute",
-                left: `${pos.x - NODE / 2}px`,
-                top: `${pos.y - NODE / 2}px`,
-                width: `${NODE}px`,
-                height: `${NODE}px`,
-              }}
-            >
-              <span
-                style={{
-                  width: `${NODE}px`,
-                  height: `${NODE}px`,
-                  display: "flex",
-                  alignItems: "center",
-                  justifyContent: "center",
-                  borderRadius: "50%",
-                  background: isActive ? t.activeBg : t.inactiveBg,
-                  border: isActive
-                    ? `2px solid ${isDark === "dark" ? "#5eead4" : "#8fe3c8"}`
-                    : `1.5px solid ${t.inactiveBorder}`,
-                  color: isActive ? t.iconActive : t.iconInactive,
-                  boxShadow: isActive ? t.activeShadow : "0 2px 8px rgba(0,0,0,0.35)",
-                }}
-              >
-                <Icon className="w-6 h-6" />
-              </span>
-              <span
-                style={{
-                  marginTop: 4,
-                  fontSize: "10px",
-                  fontWeight: 600,
-                  lineHeight: 1,
-                  textAlign: "center",
-                  whiteSpace: "nowrap",
-                  color: isActive ? (isDark === "dark" ? "#e2d1a8" : "#1b2b27") : t.text,
-                }}
-              >
-                {it.label}
-              </span>
-            </button>
-          )
-        })}
-      </div>
+      {/* 7 node menu orbital */}
+      {ITEMS.map((item, i) => (
+        <NodeItem key={item.label} t={t} item={item} angle={ANGLES[i]!} isActive={i === activeIndex} onClick={() => setActiveIndex(i)} />
+      ))}
 
-      {/* Kontrol bawah: label aktif di (720, 650), tombol di (720, 685) */}
-      <div style={{ position: "absolute", left: "50%", top: "72.2%", transform: "translate(-50%, -50%)", display: "flex", flexDirection: "column", alignItems: "center", zIndex: 10 }}>
-        <span style={{ fontSize: "16px", fontWeight: 600, color: t.ctrlLabel, marginBottom: "8px" }}>{active.label}</span>
-        <div style={{ display: "flex", gap: 8 }}>
-          <button
-            onClick={() => rotate(-1)}
-            style={{
-              width: 36, height: 36, borderRadius: 6, display: "flex", alignItems: "center", justifyContent: "center",
-              background: t.ctrlBtnBg, border: `1px solid ${t.ctrlBtnBorder}`, color: t.ctrlBtnText, cursor: "pointer",
-            }}
-          >
-            &lt;
-          </button>
-          <button
-            onClick={() => rotate(1)}
-            style={{
-              width: 36, height: 36, borderRadius: 6, display: "flex", alignItems: "center", justifyContent: "center",
-              background: t.ctrlBtnBg, border: `1px solid ${t.ctrlBtnBorder}`, color: t.ctrlBtnText, cursor: "pointer",
-            }}
-          >
-            &gt;
-          </button>
-        </div>
-      </div>
-    </main>
+      {/* Kontrol bawah */}
+      <text
+        x="720"
+        y="645"
+        textAnchor="middle"
+        fontSize="18"
+        fontWeight="600"
+        fill={t.bottomText}
+        pointerEvents="none"
+      >
+        {active.label}
+      </text>
+      <g
+        style={{ cursor: "pointer" }}
+        onClick={() => rotate(-1)}
+      >
+        <rect x="680" y="668" width="30" height="34" rx="6" fill={t.ctrlBg} stroke={t.ctrlStroke} strokeWidth="1.5" />
+        <text x="695" y="691" textAnchor="middle" fontSize="20" fontWeight="700" fill={t.ctrlText} pointerEvents="none">&lt;</text>
+      </g>
+      <g
+        style={{ cursor: "pointer" }}
+        onClick={() => rotate(1)}
+      >
+        <rect x="730" y="668" width="30" height="34" rx="6" fill={t.ctrlBg} stroke={t.ctrlStroke} strokeWidth="1.5" />
+        <text x="745" y="691" textAnchor="middle" fontSize="20" fontWeight="700" fill={t.ctrlText} pointerEvents="none">&gt;</text>
+      </g>
+    </div>
   )
 }

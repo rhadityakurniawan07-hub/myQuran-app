@@ -15,9 +15,11 @@ export default function GlobalHeader() {
     const dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches
     setIsDark(dark)
     if (dark) {
-      document.documentElement.classList.add("dark")
+      document.documentElement.classList.add("theme-dark")
+      document.documentElement.classList.remove("theme-light")
     } else {
-      document.documentElement.classList.remove("dark")
+      document.documentElement.classList.add("theme-light")
+      document.documentElement.classList.remove("theme-dark")
     }
   }, [])
 
@@ -26,9 +28,11 @@ export default function GlobalHeader() {
     setIsDark(next)
     localStorage.setItem("myquran-theme", next ? "dark" : "light")
     if (next) {
-      document.documentElement.classList.add("dark")
+      document.documentElement.classList.add("theme-dark")
+      document.documentElement.classList.remove("theme-light")
     } else {
-      document.documentElement.classList.remove("dark")
+      document.documentElement.classList.add("theme-light")
+      document.documentElement.classList.remove("theme-dark")
     }
     window.dispatchEvent(new CustomEvent("themechange"))
   }
