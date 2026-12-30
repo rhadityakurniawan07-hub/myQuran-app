@@ -34,13 +34,13 @@ export default function GlobalHeader() {
   }
 
   return (
-    <header className="bg-[#f7f6f1] dark:bg-gray-900 border-b border-[#e5e3dc] dark:border-gray-800 px-4 sm:px-6 py-3 sticky top-0 z-10">
+    <header className="z-40 bg-[#efe8db] dark:bg-[#060c12] border-b border-[#d9cfb8] dark:border-[#1f3a4a] px-4 sm:px-6 py-3 sticky top-0">
       <div className="flex items-center justify-between gap-4">
         <div className="flex items-center gap-3">
-          <div className="w-9 h-9 rounded-lg bg-[#1b3d28] flex items-center justify-center">
+          <div className="w-9 h-9 rounded-lg flex items-center justify-center" style={{ background: isDark ? "#162633" : "#1b3d28" }}>
             <BookOpen className="w-5 h-5 text-white" strokeWidth={1.5} />
           </div>
-          <span className="text-base font-bold tracking-tight text-[#1b3d28] dark:text-white">myQuran</span>
+          <span className="font-bold text-base tracking-tight" style={{ color: isDark ? "#ffffff" : "#1b2b27" }}>myQuran</span>
         </div>
 
         {centerLabel && (
@@ -51,7 +51,12 @@ export default function GlobalHeader() {
 
         <button
           onClick={toggleTheme}
-          className="w-9 h-9 rounded-full border border-[#d5d3ca] dark:border-gray-700 flex items-center justify-center hover:bg-[#e8e7e1] dark:hover:bg-gray-800 transition-colors"
+          className="w-9 h-9 rounded-full flex items-center justify-center"
+          style={{
+            background: isDark ? "#15222d" : "#f3efe0",
+            border: `1px solid ${isDark ? "#1f3a4a" : "#d9cfb8"}`,
+            color: isDark ? "#fde68a" : "#1b3d28",
+          }}
           aria-label="Toggle tema"
         >
           {isDark ? <Sun className="w-4 h-4 text-yellow-400" /> : <Moon className="w-4 h-4 text-[#1b3d28]" />}
