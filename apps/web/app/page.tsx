@@ -63,6 +63,7 @@ function DoaIcon() {
       <path d="M5.0812 7.9256V3.9281A1.6654 1.6654 0 0 0 1.75 3.9281V11.4875C1.75 14.05 3.0569 15.3825 4.4919 16.8175C5.9269 18.2525 7.1313 19.175 7.1313 21.7375" />
       <path d="M7.7626 13.4186L4.4314 10.0874A1.2813 1.2813 0 0 1 6.2436 8.2752L9.95 11.9815C11.0775 13.1091 12 13.9475 12 15.5875V21.7375" />
       <path d="M18.9188 7.9256V3.9281A1.6654 1.6654 0 0 1 22.25 3.9281V11.4875C22.25 14.05 20.9431 15.3825 19.5081 16.8175C18.0731 18.2525 16.8688 19.175 16.8688 21.7375" />
+      <path d="M16.2374 13.4186L19.5686 10.0874A1.2813 1.2813 0 0 0 17.7564 8.2752L14.05 11.9815C12.9225 13.1091 12 13.9475 12 15.5875V21.7375" />
     </svg>
   )
 }
@@ -72,10 +73,11 @@ function TajwidIcon() {
     <svg viewBox="0 0 24 24" className="w-8 h-8" {...ICON_COMMON} aria-hidden="true">
       <path d="M7.3875 5.7475L9.13 2.8775C10.8725 4.1075 13.845 5.03 16.6125 2.0062" />
       <path d="M2.8775 9.1812v0.9225a1.076 1.076 0 0 0 2.1525 0v-0.9225v0.9225a1.076 1.076 0 0 0 2.1525 0v-0.9225" />
-      <path d="M10.155 7.9V7.1313L14.9725 7.5413C12.3075 8.4125 9.54 9.95 9.54 12.1025C9.54 13.7425 10.975 14.255 12.615 14.2038" />
+      <path d="M10.155 7.9V7.1313L14.9725 7.5413C12.3075 8.4125 9.54 9.95 9.54 12.1025C9.54 13.7425 10.975 14.255 12.615 14.2038C13.7425 14.1525 14.7675 13.845 15.5875 13.2813" />
       <path d="M12.615 11.59h0.0103" />
       <path d="M21.5325 9.2325c-1.1787 -0.5638 -2.6137 -0.615 -3.895 -0.205c1.23 0.41 2.3575 1.2813 2.9213 2.665" />
       <path d="M1.75 17.0225C6.055 17.33 9.4375 19.175 12 22.25c2.5625 -3.075 5.945 -4.92 10.25 -5.2275" />
+      <path d="M3.595 17.1763L3.8512 14.5625C7.49 14.9725 10.0525 16.715 12 19.0725c1.9475 -2.3575 4.51 -4.1 8.1488 -4.51l0.2563 2.6138" />
     </svg>
   )
 }
@@ -86,6 +88,7 @@ function AsbabIcon() {
       <path d="M14.7675 4.7225A2.87 2.87 0 1 0 10.8725 7.49C11.59 7.9 12 8.515 12 9.335V13.025" />
       <path d="M9.4375 10.4625L12 13.025l2.5625 -2.5625" />
       <path d="M1.75 17.0225C6.055 17.33 9.4375 19.175 12 22.25c2.5625 -3.075 5.945 -4.92 10.25 -5.2275" />
+      <path d="M3.595 17.1763L3.8512 14.5625C7.49 14.9725 10.0525 16.715 12 19.0725c1.9475 -2.3575 4.51 -4.1 8.1488 -4.51l0.2563 2.6138" />
     </svg>
   )
 }
@@ -108,6 +111,8 @@ function QuranIcon() {
       <path d="M12 6.1062C10.565 3.8512 8.0025 2.775 4.3125 2.775V15.2031L12 18.6625L19.6875 15.2031V2.775C15.9975 2.775 13.435 3.8512 12 6.1062Z" />
       <path d="M12 6.1062V18.6625" />
       <path d="M1.75 6.1062V17.125L12 21.7375L22.25 17.125V6.1062" />
+      <path d="M6.1062 7.2993C7.3403 7.57 8.4504 7.9605 9.4375 8.476" />
+      <path d="M14.5625 8.476C15.5496 7.9605 16.6597 7.57 17.8938 7.2993" />
       <path d="M6.1062 11.6341C7.2829 12.0246 8.394 12.4807 9.4375 13.0045" />
       <path d="M14.5625 13.0045C15.606 12.4807 16.7171 12.0246 17.8938 11.6341" />
     </svg>
@@ -235,9 +240,10 @@ export default function Page() {
         <circle cx="100" cy="130" r="18" />
         <path d="M100 40 L100 10 M60 80 L30 80 M140 80 L170 80" />
       </svg>
+
       <div className="relative w-full max-w-[760px] mx-auto">
-        <div className="relative mx-auto w-full max-w-[620px] min-h-[660px] sm:min-h-[740px] pt-10 sm:pt-12 pb-10 px-6">
-          <svg className="absolute inset-0 w-full h-full z-0" viewBox="0 0 620 760" preserveAspectRatio="none" aria-hidden="true">
+        <div className="relative overflow-hidden mx-auto w-full max-w-[620px] min-h-[660px] sm:min-h-[740px] pt-10 sm:pt-12 pb-10 px-6">
+          <svg className="absolute inset-0 w-full h-full z-0" viewBox="0 0 620 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
             <defs>
               <linearGradient id="archFill" x1="0" y1="0" x2="0" y2="1">
                 <stop offset="0%" stopColor="var(--home-arch-fill-top)" />
@@ -283,11 +289,12 @@ export default function Page() {
               <path d="M135 290 L135 262 L160 240" /><path d="M485 290 L485 262 L460 240" />
             </g>
           </svg>
+
           <div className="relative z-10 flex flex-col items-center">
             <h1 className="font-serif text-[22px] sm:text-[28px] font-bold tracking-wide mt-6 sm:mt-10 mb-2 text-center font-display-serif transition-colors duration-300" style={{ color: "var(--home-title)" }}>
               Pendamping Ibadah
             </h1>
-            
+
             <div className="relative w-[300px] h-[300px] sm:w-[400px] sm:h-[400px] mt-4 sm:mt-6">
               <Mandala />
               {ITEMS.map((item, i) => {
@@ -305,7 +312,7 @@ export default function Page() {
                     aria-label={item.label}
                     aria-current={isActive ? "true" : undefined}
                   >
-                    <span
+<span
                       className="flex items-center justify-center rounded-full border w-14 h-14 transition-all duration-300"
                       style={isActive ? {
                         borderColor: "emerald-400/70", background: "emerald-950/70",
@@ -325,7 +332,7 @@ export default function Page() {
               })}
               <div className="absolute left-1/2 top-1/2 -translate-x-1/2 -translate-y-1/2 w-24 h-24 rounded-full blur-2xl pointer-events-none transition-colors duration-300" style={{ background: "var(--home-center-glow)" }} />
             </div>
-            
+
             <div className="mt-6 sm:mt-8 flex flex-col items-center gap-4">
               <p className="text-[15px] sm:text-base font-semibold tracking-wide transition-colors duration-300" style={{ color: "var(--home-title)" }}>{ITEMS[active]?.label}</p>
               <div className="flex items-center gap-2">
