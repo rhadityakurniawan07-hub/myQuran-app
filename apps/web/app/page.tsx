@@ -203,7 +203,7 @@ export default function Page() {
 
   const radius = 42
   return (
-    <main className="relative min-h-[calc(100vh-56px)] overflow-hidden flex items-center justify-center px-4 py-6 transition-colors duration-300" style={{ background: "var(--home-bg-to)", color: "var(--home-fg)" }}>
+    <main className="relative h-screen overflow-hidden flex items-center justify-center px-4 py-6 transition-colors duration-300" style={{ background: "var(--home-bg-to)", color: "var(--home-fg)" }}>
       <div className="pointer-events-none absolute inset-0 transition-all duration-300" style={{ background: "radial-gradient(ellipse 70% 55% at 50% 35%, var(--home-bg-from) 0%, var(--home-bg-mid) 35%, var(--home-bg-to) 75%)" }} />
       <svg className="pointer-events-none absolute inset-0 z-0 w-full h-full transition-opacity duration-300" style={{ opacity: "var(--home-pattern-opacity)" }} aria-hidden="true">
         <defs>
@@ -242,7 +242,7 @@ export default function Page() {
       </svg>
 
       <div className="relative w-full max-w-[760px] mx-auto">
-        <div className="relative overflow-hidden mx-auto w-full max-w-[620px] min-h-[660px] sm:min-h-[740px] pt-10 sm:pt-12 pb-10 px-6">
+        <div className="relative overflow-hidden mx-auto w-full max-w-[620px] min-h-screen sm:min-h-[740px] pt-10 sm:pt-12 pb-10 px-6">
           <svg className="absolute inset-0 w-full h-full z-0" viewBox="0 0 620 760" preserveAspectRatio="xMidYMid slice" aria-hidden="true">
             <defs>
               <linearGradient id="archFill" x1="0" y1="0" x2="0" y2="1">
@@ -313,7 +313,7 @@ export default function Page() {
                     aria-current={isActive ? "true" : undefined}
                   >
 <span
-                      className="flex items-center justify-center rounded-full border w-12 h-12 transition-all duration-300"
+                      className="flex items-center justify-center rounded-full border w-10 h-10 transition-all duration-300"
                       style={isActive ? {
                         borderColor: "emerald-400/70", background: "emerald-950/70",
                         color: "emerald-400", boxShadow: "0 0 16px rgba(52,211,153,0.3)"
@@ -324,7 +324,7 @@ export default function Page() {
                     >
                       <NodeIcon name={item.icon} active={isActive} />
                     </span>
-                    <span className="text-[10px] sm:text-[12px] whitespace-nowrap tracking-wide transition-colors duration-300" style={{ color: isActive ? "var(--home-node-active-label)" : "var(--home-node-label)", fontWeight: isActive ? 600 : 500 }}>
+                    <span className="text-[9px] sm:text-[11px] whitespace-nowrap tracking-wide transition-colors duration-300" style={{ color: isActive ? "var(--home-node-active-label)" : "var(--home-node-label)", fontWeight: isActive ? 600 : 500 }}>
                       {item.label}
                     </span>
                   </button>
