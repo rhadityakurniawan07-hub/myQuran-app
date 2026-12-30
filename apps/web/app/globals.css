@@ -34,9 +34,7 @@
   body {
     margin: 0;
     padding: 0;
-    width: 100vw;
-    height: 100vh;
-    overflow: hidden;
+    min-height: 100%;
   }
   * {
     @apply border-border;
@@ -47,6 +45,53 @@
 }
 
 @layer utilities {
+  .mihrab-orbit {
+    width: min(80vw, 360px);
+    --orbit-size: min(80vw, 360px);
+    --orbit-radius: calc(var(--orbit-size) * 0.4);
+  }
+
+  @media (max-width: 480px) {
+    .mihrab-orbit {
+      width: min(82vw, 320px);
+      --orbit-size: min(82vw, 320px);
+    }
+  }
+
+  @media (max-height: 640px) {
+    .mihrab-orbit {
+      width: min(72vw, 300px);
+      --orbit-size: min(72vw, 300px);
+    }
+  }
+
+  @media (max-height: 680px) {
+    .mihrab-content {
+      padding-top: 1rem;
+      padding-bottom: 1rem;
+    }
+
+    .mihrab-orbit-wrap {
+      margin-top: 0.5rem;
+      padding-bottom: 1rem;
+    }
+
+    .mihrab-details {
+      margin-top: 0;
+    }
+
+    .mihrab-details > div {
+      margin-top: 0.5rem;
+    }
+  }
+
+  @media (max-height: 560px) {
+    .mihrab-orbit {
+      width: min(60vw, 230px);
+      --orbit-size: min(60vw, 230px);
+    }
+  }
+
   .arabic-font {
     font-family: "Amiri", "Traditional Arabic", serif;
     direction: rtl;

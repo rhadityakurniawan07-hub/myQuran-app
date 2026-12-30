@@ -24,13 +24,14 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{
             __html: `
               (function() {
-                const saved = localStorage.getItem("myquran-theme")
-                const dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches
-                if (dark) {
-                  document.documentElement.classList.add("dark")
-                } else {
-                  document.documentElement.classList.remove("dark")
-                }
+                const root = document.documentElement;
+                const saved = localStorage.getItem("myquran-theme");
+                const dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+                root.dataset.theme = dark ? "dark" : "light";
+                root.classList.toggle("dark", dark);
+                root.classList.toggle("light", !dark);
+                root.classList.toggle("theme-dark", dark);
+                root.classList.toggle("theme-light", !dark);
               })();
             `,
           }}
