@@ -46,8 +46,8 @@ export function StarOrnament() {
         />
         <circle r="52" fill="none" stroke="#B89A62" strokeWidth="0.9" opacity="0.8" />
         <circle r="38" fill="none" stroke="#16C79A" strokeWidth="0.9" opacity="0.75" />
-        <circle r="22" fill="rgba(22, 199, 154, 0.12)" stroke="#16C79A" strokeWidth="0.8" />
-        <circle r="9" fill="#16C79A" opacity="0.85" />
+        <circle className="star-core" r="22" fill="rgba(22, 199, 154, 0.12)" stroke="#16C79A" strokeWidth="0.8" />
+        <circle className="star-core" r="9" fill="#16C79A" opacity="0.85" />
         <circle r="4" fill="#B89A62" />
         {[0, 45, 90, 135].map((deg) => (
           <line
@@ -160,12 +160,22 @@ export function MihrabBackdrop() {
             <feMergeNode in="SourceGraphic" />
           </feMerge>
         </filter>
+        <radialGradient id="vignette" cx="50%" cy="45%" r="72%">
+          <stop offset="55%" stopColor="#050b13" stopOpacity="0" />
+          <stop offset="100%" stopColor="#050b13" stopOpacity="0.65" />
+        </radialGradient>
+        <linearGradient id="inner-shadow" x1="0" y1="0" x2="0" y2="1">
+          <stop offset="0%" stopColor="#07111D" stopOpacity="0.85" />
+          <stop offset="30%" stopColor="#07111D" stopOpacity="0.15" />
+          <stop offset="100%" stopColor="#07111D" stopOpacity="0.4" />
+        </linearGradient>
       </defs>
 
       <rect width="1440" height="900" fill="url(#mihrab-base)" />
 
       <g mask="url(#mask-left)">
         <rect x="0" y="0" width="1440" height="900" fill="url(#girih)" />
+        <rect x="0" y="0" width="1440" height="900" fill="url(#arabesque)" opacity="0.35" />
         <path
           d="M 230 900 V 480 C 230 320 340 200 500 130 C 600 85 680 50 720 18 C 760 50 840 85 940 130 C 1100 200 1210 320 1210 480 V 900 Z"
           fill="#07111D"
@@ -173,11 +183,20 @@ export function MihrabBackdrop() {
       </g>
       <g mask="url(#mask-right)">
         <rect x="0" y="0" width="1440" height="900" fill="url(#girih)" />
+        <rect x="0" y="0" width="1440" height="900" fill="url(#arabesque)" opacity="0.35" />
         <path
           d="M 230 900 V 480 C 230 320 340 200 500 130 C 600 85 680 50 720 18 C 760 50 840 85 940 130 C 1100 200 1210 320 1210 480 V 900 Z"
           fill="#07111D"
         />
       </g>
+
+      <path
+        d="M 206 900 V 480 C 206 302 326 172 492 100 C 596 54 676 20 720 -14 C 764 20 844 54 948 100 C 1114 172 1234 302 1234 480 V 900 Z"
+        fill="#07111D"
+        opacity="0.7"
+        stroke="#806747"
+        strokeWidth="2"
+      />
 
       <path
         d="M 230 900 V 480 C 230 320 340 200 500 130 C 600 85 680 50 720 18 C 760 50 840 85 940 130 C 1100 200 1210 320 1210 480 V 900 Z"
@@ -209,6 +228,11 @@ export function MihrabBackdrop() {
         strokeWidth="6"
       />
       <path
+        d="M 288 900 V 480 C 288 356 380 248 528 176 C 618 132 694 98 720 68 C 746 98 822 132 912 176 C 1060 248 1152 356 1152 480 V 900 Z"
+        fill="url(#inner-shadow)"
+        opacity="0.7"
+      />
+      <path
         d="M 308 900 V 480 C 308 368 394 264 540 192 C 626 148 700 114 720 88 C 740 114 814 148 900 192 C 1046 264 1132 368 1132 480 V 900 Z"
         fill="none"
         stroke="url(#gold-metal)"
@@ -216,6 +240,7 @@ export function MihrabBackdrop() {
         opacity="0.85"
       />
       <path
+        className="emerald-pulse"
         d="M 308 900 V 480 C 308 368 394 264 540 192 C 626 148 700 114 720 88 C 740 114 814 148 900 192 C 1046 264 1132 368 1132 480 V 900 Z"
         fill="none"
         stroke="#16C79A"
@@ -224,6 +249,7 @@ export function MihrabBackdrop() {
         filter="url(#emerald-glow)"
       />
       <path
+        className="emerald-pulse"
         d="M 342 900 V 490 C 342 388 420 292 560 220 C 640 178 704 146 720 118 C 736 146 800 178 880 220 C 1020 292 1098 388 1098 490 V 900 Z"
         fill="none"
         stroke="#16C79A"
@@ -231,6 +257,7 @@ export function MihrabBackdrop() {
         opacity="0.6"
         filter="url(#soft-glow)"
       />
+      <rect width="1440" height="900" fill="url(#vignette)" />
     </svg>
   )
 }

@@ -73,7 +73,7 @@
         ". dzikir ."
         "quran star murattal"
         "hadis star doa"
-        "asbab . tajwid";
+        "asbab star tajwid";
       align-items: center;
       row-gap: 1.5rem;
       column-gap: 1.5rem;
@@ -106,6 +106,42 @@
     }
     .nav-item-tajwid {
       grid-area: tajwid;
+    }
+  }
+
+  .emerald-pulse {
+    animation: emerald-pulse 5s ease-in-out infinite;
+  }
+
+  .star-core {
+    animation: star-core 6s ease-in-out infinite;
+    transform-origin: center;
+  }
+
+  @keyframes emerald-pulse {
+    0%,
+    100% {
+      opacity: 0.45;
+    }
+    50% {
+      opacity: 0.75;
+    }
+  }
+
+  @keyframes star-core {
+    0%,
+    100% {
+      opacity: 0.8;
+    }
+    50% {
+      opacity: 1;
+    }
+  }
+
+  @media (prefers-reduced-motion: reduce) {
+    .emerald-pulse,
+    .star-core {
+      animation: none;
     }
   }
 }

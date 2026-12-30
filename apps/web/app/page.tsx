@@ -78,6 +78,7 @@ export default function HomePage() {
                 key={item.id}
                 href={item.href}
                 onClick={() => setActiveIndex(index)}
+                aria-current={isActive ? "page" : undefined}
                 className={`nav-item-${item.id} group flex w-full flex-col items-center gap-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current`}
               >
                 <span
@@ -92,7 +93,7 @@ export default function HomePage() {
                   <Icon className="h-5 w-5" strokeWidth={1.8} />
                 </span>
                 <span
-                  className="text-center text-xs font-medium leading-tight"
+                  className="text-center text-xs font-medium leading-tight transition-colors duration-200"
                   style={{ color: isActive ? P.activeLabel : P.label }}
                 >
                   {item.label}
