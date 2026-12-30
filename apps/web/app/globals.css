@@ -63,21 +63,9 @@
     --home-mandala-glow-1: rgba(232, 196, 124, 0.25);
     --home-mandala-glow-2: rgba(45, 212, 191, 0.18);
     --home-mandala-center: #2dd4bf;
-    --home-node-bg: rgba(5, 24, 20, 0.82);
-    --home-node-border: rgba(94, 234, 212, 0.22);
-    --home-node-icon: #d8f3ec;
-    --home-node-label: #9fb3aa;
-    --home-node-hover-border: rgba(232, 196, 124, 0.55);
-    --home-node-hover-text: #f8fafc;
-    --home-node-shadow: 0 8px 22px rgba(0, 0, 0, 0.35), inset 0 1px 0 rgba(255, 255, 255, 0.08);
-    --home-node-halo: radial-gradient(circle, rgba(52, 211, 153, 0.2) 0%, rgba(52, 211, 153, 0.07) 45%, transparent 70%);
-    --home-node-active-bg: #0b3a30;
-    --home-node-active-border: #34d399;
-    --home-node-active-icon: #6ee7b7;
-    --home-node-active-label: #6ee7b7;
-    --home-node-active-shadow: 0 0 0 1px rgba(52, 211, 153, 0.45), 0 0 24px rgba(52, 211, 153, 0.5), 0 0 55px rgba(16, 185, 129, 0.25);
-    --home-node-active-halo: radial-gradient(circle, rgba(52, 211, 153, 0.65) 0%, rgba(16, 185, 129, 0.3) 45%, transparent 72%);
     --home-center-glow: rgba(45, 212, 191, 0.16);
+    --home-node-label: #9fb3aa;
+    --home-node-active-label: #6ee7b7;
     --home-nav-bg: #071c17;
     --home-nav-border: #1d443a;
     --home-nav-icon: #cbd5e1;
@@ -87,8 +75,7 @@
     --home-glow-left: #34d399;
     --home-glow-right: #e8c47c;
     --home-glow-right-soft: #f3d9a0;
-    --home-sparkle-opacity: 1;
-    --home-sparkle: #f7e7bd;
+
   }
   .light-mode,
   [data-theme="light"] {
@@ -124,21 +111,9 @@
     --home-mandala-glow-1: rgba(210, 172, 98, 0.2);
     --home-mandala-glow-2: rgba(94, 176, 153, 0.16);
     --home-mandala-center: #5fb7a0;
-    --home-node-bg: rgba(255, 255, 252, 0.92);
-    --home-node-border: rgba(145, 176, 164, 0.35);
-    --home-node-icon: #3f5a52;
-    --home-node-label: #52675f;
-    --home-node-hover-border: rgba(197, 155, 74, 0.55);
-    --home-node-hover-text: #1f2e29;
-    --home-node-shadow: 0 8px 24px rgba(84, 98, 84, 0.1), inset 0 1px 0 rgba(255, 255, 255, 0.9);
-    --home-node-halo: radial-gradient(circle, rgba(102, 194, 166, 0.26) 0%, rgba(102, 194, 166, 0.08) 48%, transparent 70%);
-    --home-node-active-bg: #0b5e4d;
-    --home-node-active-border: #10b981;
-    --home-node-active-icon: #d1fae5;
-    --home-node-active-label: #0f766e;
-    --home-node-active-shadow: 0 0 0 2px rgba(16, 185, 129, 0.18), 0 0 26px rgba(16, 185, 129, 0.38), 0 0 55px rgba(16, 185, 129, 0.16);
-    --home-node-active-halo: radial-gradient(circle, rgba(52, 211, 153, 0.52) 0%, rgba(16, 185, 129, 0.22) 48%, transparent 72%);
     --home-center-glow: rgba(45, 212, 191, 0.12);
+    --home-node-label: #52675f;
+    --home-node-active-label: #0f766e;
     --home-nav-bg: #fffefb;
     --home-nav-border: #d8d2c3;
     --home-nav-icon: #24352f;
@@ -148,8 +123,6 @@
     --home-glow-left: #2f9d80;
     --home-glow-right: #c8a65e;
     --home-glow-right-soft: #e2c88f;
-    --home-sparkle-opacity: 0;
-    --home-sparkle: #d9b872;
   }
   * {
     @apply border-border;
@@ -162,17 +135,6 @@
   .light-mode body {
     background-color: #f4f7f6;
   }
-}
-
-@keyframes home-sparkle {
-  0%, 100% { opacity: 0.25; }
-  50% { opacity: 1; }
-}
-.home-sparkle {
-  animation: home-sparkle 3.6s ease-in-out infinite;
-}
-@media (prefers-reduced-motion: reduce) {
-  .home-sparkle { animation: none; opacity: 0.75; }
 }
 
 @layer utilities {
