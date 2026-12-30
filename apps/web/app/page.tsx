@@ -3,14 +3,15 @@ import { useState, useRef } from "react"
 import Link from "next/link"
 
 const ITEMS = [
-  { label: "Al-Qur'an", href: "/quran" },
   { label: "Dzikir", href: "/zikir" },
-  { label: "Muratal", href: "/murottal" },
+  { label: "Al-Qur'an", href: "/quran" },
+  { label: "Hadis", href: "/hadith" },
+  { label: "Asbabun Nuzul", href: "/asbabun-nuzul" },
+  { label: "Murattal", href: "/murottal" },
   { label: "Doa", href: "/doa" },
   { label: "Hukum Tajwid", href: "/tajwid" },
-  { label: "Asbabun Nuzul", href: "/asbabun-nuzul" },
-  { label: "Hadis", href: "/hadith" },
 ]
+const ICONS = [TasbihIcon, QuranIcon, HadithIcon, AsbabunNuzulIcon, MuratalIcon, DoaIcon, TajwidIcon] as const
 
 const STEP = 360 / ITEMS.length
 
@@ -107,58 +108,55 @@ function HadithIcon({ className }: { className?: string }) {
 }
 
 
-const ICONS = [QuranIcon, TasbihIcon, MuratalIcon, DoaIcon, TajwidIcon, AsbabunNuzulIcon, HadithIcon] as const
+
 
 export default function Page() {
   const [activeIndex, setActiveIndex] = useState(0)
-  const wheelRef = useRef<HTMLDivElement>(null)
-
   const rotate = (dir: number) => setActiveIndex(i => (i + dir + ITEMS.length) % ITEMS.length)
-
-  const handleKey = (e: React.KeyboardEvent) => {
-    if (e.key === "ArrowLeft") rotate(-1)
-    if (e.key === "ArrowRight") rotate(1)
-  }
-
+  const active = ITEMS[activeIndex]
+  const positions = [
+    { top: "6%", left: "50%" },
+    { top: "20%", left: "16%" },
+    { top: "50%", left: "4%" },
+    { top: "80%", left: "16%" },
+    { top: "20%", left: "84%" },
+    { top: "50%", left: "96%" },
+    { top: "80%", left: "84%" },
+  ]
   return (
-    <main className="min-h-screen bg-[#fdfbf7] text-gray-900 dark:bg-slate-950 dark:text-slate-100 flex flex-col items-center justify-center px-6">
-      <h1 className="mb-10 font-serif text-xl font-bold">Pendamping Ibadah</h1>
-      <div ref={wheelRef} tabIndex={0} onKeyDown={handleKey} className="relative w-72 h-72 sm:w-96 sm:h-96 outline-none mx-auto">
-        <div
-          className="absolute inset-0 transition-transform duration-300 ease-out"
-          style={{ transform: `rotate(${-activeIndex * STEP}deg)` }}
-        >
-          {ITEMS.map((item, i) => {
+    <main className="relative h-screen w-screen overflow-hidden flex flex-col bg-[#070d13] text-slate-100 dark:bg-[#070d13]">
+      <div className="mihrab-backdrop absolute inset-0 z-0 pointer-events-none overflow-hidden" />
+      <div className="relative z-10 flex-1 flex flex-col items-center justify-center px-4">
+        <h1 className="mb-6 font-serif text-2xl sm:text-3xl font-bold text-[#e5c88d]">Pendamping Ibadah</h1>
+        <div className="relative w-[min(420px,80vw)] aspect-square">
+          <div className="absolute inset-0 rounded-full border border-[#d4b475]/30" />
+          <div className="absolute inset-[18%] rounded-full border border-[#d4b475]/20" />
+          {ITEMS.map((it, i) => {
             const Icon = ICONS[i] as any
-            const angle = i * STEP
             const isActive = i === activeIndex
+            const pos = positions[i]
             return (
-              <div
-                key={item.href}
-                className="absolute left-1/2 top-1/2"
-                style={{ transform: `translate(-50%, -50%) rotate(${angle}deg) translateY(-140px) rotate(${-angle + activeIndex * STEP}deg)` }}
+              <button
+                key={it.label}
+                onClick={() => setActiveIndex(i)}
+                className="absolute -translate-x-1/2 -translate-y-1/2 flex flex-col items-center gap-1"
+                style={{ top: pos!.top, left: pos!.left }}
               >
-                <Link
-                  href={isActive ? item.href : "#"}
-                  onClick={e => { if (!isActive) { e.preventDefault(); setActiveIndex(i) } }}
-                  className={`flex flex-col items-center gap-1 transition-all ${isActive ? "scale-125 text-emerald-600 dark:text-emerald-300" : "scale-90 opacity-60"}`}
-                >
-                  <span className={`w-14 h-14 sm:w-16 sm:h-16 rounded-full border flex items-center justify-center ${isActive ? "border-emerald-400 bg-emerald-50 dark:bg-emerald-900/30 shadow-[0_0_20px_rgba(16,185,129,0.5)]" : "border-emerald-300/40 bg-white/60 dark:bg-slate-900/40"}`}>
-                    <Icon className="w-7 h-7 sm:w-8 sm:h-8" />
-                  </span>
-                  <span className={`text-xs sm:text-sm mt-1 whitespace-nowrap ${isActive ? "font-semibold opacity-100" : "opacity-70"}`}>
-                    {item.label}
-                  </span>
-                </Link>
-              </div>
+                <span className={`flex items-center justify-center rounded-full w-12 h-12 border transition-all ${isActive ? "bg-[#10b981] border-[#34d399] shadow-[0_0_18px_#10b981]" : "bg-white/10 border-white/20"}`}>
+                  <Icon className="w-6 h-6" />
+                </span>
+                <span className={`text-[10px] sm:text-xs ${isActive ? "text-[#e2d1a8] font-semibold" : "text-slate-400"}`}>{it.label}</span>
+              </button>
             )
           })}
         </div>
-      </div>
-      <p className="mt-6 font-semibold text-lg">{ITEMS[activeIndex]!.label}</p>
-      <div className="flex gap-4 mt-4">
-        <button onClick={() => rotate(-1)} className="px-4 py-2 rounded-lg border">‹</button>
-        <button onClick={() => rotate(1)} className="px-4 py-2 rounded-lg border">›</button>
+        <div className="mt-6 flex flex-col items-center gap-3">
+          <span className="text-base text-[#cbd5e1]">{active!.label}</span>
+          <div className="flex gap-2">
+            <button onClick={() => rotate(-1)} className="w-9 h-9 rounded-lg bg-[#15222d] border border-[#2c4354] text-[#9fb3c8]">&lt;</button>
+            <button onClick={() => rotate(1)} className="w-9 h-9 rounded-lg bg-[#15222d] border border-[#2c4354] text-[#9fb3c8]">&gt;</button>
+          </div>
+        </div>
       </div>
     </main>
   )
