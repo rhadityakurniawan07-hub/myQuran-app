@@ -7,14 +7,7 @@ import ThemeToggle from "@/components/layout/theme-toggle"
 import { MENU_ITEMS } from "@/lib/menu-items"
 
 const P = {
-  page: "#0a1220",
-  pattern: "#1a2a3a",
-  archOuterFrom: "#1b2a3b",
-  archOuterTo: "#0f1a27",
-  archInnerFrom: "#1f3d45",
-  archInnerTo: "#0f232a",
-  archGold: "#c9a86a",
-  archStroke: "#1f4d41",
+  page: "#07111D",
   title: "#d8b56a",
   label: "#cfd8d3",
   activeLabel: "#ffffff",
@@ -25,85 +18,12 @@ const P = {
   activeBorder: "#8cfce0",
   activeColor: "#ffffff",
   glow: "rgba(45, 212, 191, 0.45)",
-  starGold: "#d8b56a",
-  starTeal: "#2dd4bf",
   controlBg: "#0f2b2b",
   controlBorder: "#2a5a4b",
   controlColor: "#d9c7a3",
   headerBg: "rgba(10, 18, 32, 0.85)",
   headerBorder: "#1a2a3a",
   logoBg: "#1b5c4a",
-}
-
-function StarOfEight({ gold, teal }: { gold: string; teal: string }) {
-  return (
-    <svg viewBox="0 0 300 300" className="h-full w-full" aria-hidden="true">
-      <defs>
-        <filter id="star-glow" x="-50%" y="-50%" width="200%" height="200%">
-          <feGaussianBlur stdDeviation="4" result="blur" />
-          <feMerge>
-            <feMergeNode in="blur" />
-            <feMergeNode in="SourceGraphic" />
-          </feMerge>
-        </filter>
-      </defs>
-      <g transform="translate(150 150)" filter="url(#star-glow)">
-        <rect x="-92" y="-92" width="184" height="184" fill="none" stroke={gold} strokeWidth="1.6" />
-        <rect
-          x="-92"
-          y="-92"
-          width="184"
-          height="184"
-          fill="none"
-          stroke={gold}
-          strokeWidth="1.6"
-          transform="rotate(45)"
-        />
-        <rect
-          x="-66"
-          y="-66"
-          width="132"
-          height="132"
-          fill="none"
-          stroke={gold}
-          strokeWidth="1"
-          opacity="0.75"
-          transform="rotate(22.5)"
-        />
-        <circle r="74" fill="none" stroke={gold} strokeWidth="1" opacity="0.85" />
-        <circle r="54" fill="none" stroke={teal} strokeWidth="1" opacity="0.8" />
-        <circle r="34" fill={teal} opacity="0.14" />
-        <circle r="16" fill={teal} />
-        <circle r="7" fill={gold} />
-        {[0, 45, 90, 135].map((deg) => (
-          <line
-            key={deg}
-            x1="0"
-            y1="-92"
-            x2="0"
-            y2="92"
-            stroke={gold}
-            strokeWidth="0.7"
-            opacity="0.5"
-            transform={`rotate(${deg})`}
-          />
-        ))}
-        {[0, 45, 90, 135].map((deg) => (
-          <line
-            key={`inner-${deg}`}
-            x1="0"
-            y1="-16"
-            x2="0"
-            y2="-54"
-            stroke={teal}
-            strokeWidth="0.8"
-            opacity="0.55"
-            transform={`rotate(${deg})`}
-          />
-        ))}
-      </g>
-    </svg>
-  )
 }
 
 export default function HomePage() {
@@ -115,75 +35,11 @@ export default function HomePage() {
 
   return (
     <div className="relative min-h-screen w-full overflow-hidden" style={{ background: P.page }}>
-      <svg
-        className="pointer-events-none absolute inset-0 h-full w-full"
-        viewBox="0 0 1000 1000"
-        preserveAspectRatio="xMidYMid slice"
+      <div
+        className="pointer-events-none absolute inset-0 bg-cover bg-center bg-no-repeat"
+        style={{ backgroundImage: "url('/images/mihrab-bg.png')" }}
         aria-hidden="true"
-      >
-        <defs>
-          <pattern id="islamic-tile" width="120" height="120" patternUnits="userSpaceOnUse">
-            <g stroke={P.pattern} fill="none" strokeWidth="0.8" opacity="0.55">
-              <rect x="30" y="30" width="60" height="60" />
-              <rect x="30" y="30" width="60" height="60" transform="rotate(45 60 60)" />
-              <circle cx="60" cy="60" r="16" />
-              <path d="M60 0 L120 60 L60 120 L0 60 Z" />
-              <path d="M0 0 L120 120 M120 0 L0 120" />
-            </g>
-          </pattern>
-
-          <linearGradient id="arch-outer" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor={P.archOuterFrom} />
-            <stop offset="100%" stopColor={P.archOuterTo} />
-          </linearGradient>
-          <linearGradient id="arch-inner" x1="0" y1="0" x2="0" y2="1">
-            <stop offset="0%" stopColor={P.archInnerFrom} />
-            <stop offset="100%" stopColor={P.archInnerTo} />
-          </linearGradient>
-
-          <filter id="arch-glow" x="-30%" y="-30%" width="160%" height="160%">
-            <feGaussianBlur stdDeviation="10" result="blur" />
-            <feMerge>
-              <feMergeNode in="blur" />
-              <feMergeNode in="SourceGraphic" />
-            </feMerge>
-          </filter>
-        </defs>
-
-        <rect width="1000" height="1000" fill="url(#islamic-tile)" />
-
-        <path
-          d="M 70 1000 L 70 440 C 70 240 230 90 500 0 C 770 90 930 240 930 440 L 930 1000 Z"
-          fill="rgba(0, 0, 0, 0.35)"
-        />
-        <path
-          d="M 100 1000 L 100 430 C 100 260 260 110 500 30 C 740 110 900 260 900 430 L 900 1000 Z"
-          fill="url(#arch-outer)"
-          stroke={P.archGold}
-          strokeWidth="3"
-        />
-        <path
-          d="M 150 1000 L 150 450 C 150 300 280 170 500 100 C 720 170 850 300 850 450 L 850 1000 Z"
-          fill="none"
-          stroke={P.archGold}
-          strokeWidth="1.5"
-          opacity="0.8"
-        />
-        <path
-          d="M 180 1000 L 180 460 C 180 320 300 200 500 120 C 700 200 820 320 820 460 L 820 1000 Z"
-          fill="url(#arch-inner)"
-          stroke={P.archStroke}
-          strokeWidth="2"
-        />
-        <path
-          d="M 180 1000 L 180 460 C 180 320 300 200 500 120 C 700 200 820 320 820 460 L 820 1000 Z"
-          fill="none"
-          stroke={P.starTeal}
-          strokeWidth="4"
-          opacity="0.75"
-          filter="url(#arch-glow)"
-        />
-      </svg>
+      />
 
       <header
         className="absolute left-0 right-0 top-0 z-20 flex h-16 items-center justify-between px-4 backdrop-blur-sm sm:px-6"
@@ -212,15 +68,6 @@ export default function HomePage() {
         </h1>
 
         <div className="relative mt-6 aspect-square w-[min(86vw,460px)]">
-          <div className="absolute inset-0 flex items-center justify-center">
-            <div
-              className="h-[68%] w-[68%] rounded-full"
-              style={{ boxShadow: `0 0 80px ${P.glow}` }}
-            >
-              <StarOfEight gold={P.starGold} teal={P.starTeal} />
-            </div>
-          </div>
-
           {MENU_ITEMS.map((item, index) => {
             const rad = (item.angle * Math.PI) / 180
             const x = 50 + Math.sin(rad) * 37
