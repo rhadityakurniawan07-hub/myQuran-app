@@ -64,14 +64,17 @@ export default function HomePage() {
           Pendamping Ibadah
         </h1>
 
-        <div className="nav-grid mt-8 w-full max-w-2xl">
-          <div className="nav-star">
+        <div className="nav-area">
+          <div className="nav-star-center">
             <StarOrnament />
           </div>
 
           {MENU_ITEMS.map((item, index) => {
             const isActive = index === activeIndex
             const Icon = item.icon
+            const rad = (item.angle * Math.PI) / 180
+            const x = 50 + Math.sin(rad) * 42
+            const y = 50 - Math.cos(rad) * 42
 
             return (
               <Link
@@ -79,7 +82,8 @@ export default function HomePage() {
                 href={item.href}
                 onClick={() => setActiveIndex(index)}
                 aria-current={isActive ? "page" : undefined}
-                className={`nav-item-${item.id} group flex w-full flex-col items-center gap-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current`}
+                className="nav-item group flex flex-col items-center gap-2 focus-visible:outline focus-visible:outline-2 focus-visible:outline-offset-4 focus-visible:outline-current"
+                style={{ left: `${x}%`, top: `${y}%`, transform: "translate(-50%, -50%)" }}
               >
                 <span
                   className="flex h-12 w-12 items-center justify-center rounded-full border transition-all duration-200 group-hover:scale-105"
