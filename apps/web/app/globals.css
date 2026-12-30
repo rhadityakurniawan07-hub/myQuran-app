@@ -1,184 +1,47 @@
-:root {
-     --home-bg-from: #071014;
-     --home-bg-mid: #08261f;
-     --home-bg-to: #03120f;
-     --home-fg: #f8fafc;
-     --home-muted: #9db5aa;
-     --home-title: #f7f1e3;
-     --home-pattern: #5eead4;
-     --home-pattern-opacity: 0.06;
-     --home-ornament: #3a6b5e;
-     --home-arch-outer: #061c17;
-     --home-arch-outer-stroke: #1d4a3e;
-     --home-arch-mid-stroke: #2c6a5a;
-     --home-arch-inner-stroke: #3f8d75;
-     --home-arch-edge: #7fe7c4;
-     --home-arch-glow: #0f766e;
-     --home-arch-top: #efc47a;
-     --home-arch-fill-top: #0c2d25;
-     --home-arch-fill-mid: #071e18;
-     --home-arch-fill-bot: #041410;
-     --home-arch-fill2-top: #103a2f;
-     --home-arch-fill2-bot: #08231c;
-     --home-arch-rim-teal: #5eead4;
-     --home-arch-rim-gold: #e8c47c;
-     --home-arch-shadow: rgba(0, 0, 0, 0.5);
-     --home-arch-ambient-opacity: 0.16;
-     --home-mandala-ring: #24564a;
-     --home-mandala-shape: #3b8c74;
-     --home-mandala-spoke: #1f4a3f;
-     --home-mandala-accent: #e8c47c;
-     --home-mandala-glow-1: rgba(232, 196, 124, 0.25);
-     --home-mandala-glow-2: rgba(45, 212, 191, 0.18);
-     --home-mandala-center: #2dd4bf;
-     --home-center-glow: rgba(45, 212, 191, 0.16);
-     --home-node-label: #9fb3aa;
-     --home-node-active-label: #6ee7b7;
-     --home-nav-bg: #071c17;
-     --home-nav-border: #1d443a;
-     --home-nav-icon: #cbd5e1;
-     --home-nav-hover: #0d2d25;
-     --home-nav-hover-border: #3a7a68;
-     --home-arch-ambient: #2dd4bf;
-     --home-glow-left: #34d399;
-     --home-glow-right: #e8c47c;
-     --home-glow-right-soft: #f3d9a0;
-     --home-list-gold-0: #7A6842;
-     --home-list-gold-1: #E6D39C;
-     --home-list-gold-2: #A8915E;
-     --home-list-gold-3: #F3E5B8;
-     --home-list-gold-4: #806C44;
-     --home-glow-trim-core: #00F0A8;
-     --home-glow-trim-edge: #00E5A0;
-     --home-panel-gradient-start: #0E2F2B;
-     --home-panel-gradient-mid: #071A18;
-     --home-panel-gradient-end: #04100F;
-     --home-mandala-glow-1: rgba(232, 196, 124, 0.25);
-     --home-mandala-glow-2: rgba(45, 212, 191, 0.18);
-     --home-mandala-center: #2dd4bf;
-     --home-center-glow: rgba(45, 212, 191, 0.16);
-     --home-node-label: #9fb3aa;
-     --home-node-active-label: #6ee7b7;
-     --home-nav-bg: #071c17;
-     --home-nav-border: #1d443a;
-     --home-nav-icon: #cbd5e1;
-     --home-nav-hover: #0d2d25;
-     --home-nav-hover-border: #3a7a68;
-     --home-arch-ambient: #2dd4bf;
-     --home-glow-left: #34d399;
-     --home-glow-right: #e8c47c;
-     --home-glow-right-soft: #f3d9a0;
-   }
-   .light-mode,
-   [data-theme="light"] {
-     --home-bg-from: #fffdf7;
-     --home-bg-mid: #f8f5ec;
-     --home-bg-to: #f1eee4;
-     --home-fg: #1f2e29;
-     --home-muted: #61766e;
-     --home-title: #23342e;
-     --home-pattern: #7aa99c;
-     --home-pattern-opacity: 0.1;
-     --home-ornament: #b7c9be;
-     --home-arch-outer: #e9e3d4;
-     --home-arch-outer-stroke: #c9bfa8;
-     --home-arch-mid-stroke: #b8d4c9;
-     --home-arch-inner-stroke: #8ec3b1;
-     --home-arch-edge: #5da993;
-     --home-arch-glow: rgba(16, 185, 129, 0.22);
-     --home-arch-top: #c39a4d;
-     --home-arch-fill-top: #fffef9;
-     --home-arch-fill-mid: #f8f4e9;
-     --home-arch-fill-bot: #ece6d7;
-     --home-arch-fill2-top: #f4f0e4;
-     --home-arch-fill2-bot: #e6e0d1;
-     --home-arch-rim-teal: #5da993;
-     --home-arch-rim-gold: #d2ac62;
-     --home-arch-shadow: rgba(100, 88, 58, 0.12);
-     --home-arch-ambient-opacity: 0.1;
-     --home-mandala-ring: #bcd8ce;
-     --home-mandala-shape: #98cbbb;
-     --home-mandala-spoke: #c9dcd4;
-     --home-mandala-accent: #c8a65e;
-     --home-mandala-glow-1: rgba(210, 172, 98, 0.2);
-     --home-mandala-glow-2: rgba(94, 176, 153, 0.16);
-     --home-mandala-center: #5fb7a0;
-     --home-center-glow: rgba(45, 212, 191, 0.12);
-     --home-node-label: #52675f;
-     --home-node-active-label: #0f766e;
-     --home-nav-bg: #fffefb;
-     --home-nav-border: #d8d2c3;
-     --home-nav-icon: #24352f;
-     --home-nav-hover: #f1ece0;
-     --home-nav-hover-border: #c5b89a;
-     --home-arch-ambient: #34d399;
-     --home-glow-left: #2f9d80;
-     --home-glow-right: #c8a65e;
-     --home-glow-right-soft: #e2c88f;
-     --home-list-gold-0: #B5A47A;
-     --home-list-gold-1: #EFE4C6;
-     --home-list-gold-2: #C8B78E;
-     --home-list-gold-3: #FBF3DC;
-     --home-list-gold-4: #A6956D;
-     --home-glow-trim-core: #85D6C3;
-     --home-glow-trim-edge: rgba(133, 214, 195, 0.75);
-     --home-panel-gradient-start: #F8F4EA;
-     --home-panel-gradient-mid: #EFE8D8;
-     --home-panel-gradient-end: #E3DBC7;
-     --home-mandala-glow-1: rgba(210, 172, 98, 0.2);
-     --home-mandala-glow-2: rgba(94, 176, 153, 0.16);
-     --home-mandala-center: #5fb7a0;
-     --home-center-glow: rgba(45, 212, 191, 0.12);
-     --home-node-label: #52675f;
-     --home-node-active-label: #0f766e;
-     --home-nav-bg: #fffefb;
-     --home-nav-border: #d8d2c3;
-     --home-nav-icon: #24352f;
-     --home-nav-hover: #f1ece0;
-     --home-nav-hover-border: #c5b89a;
-     --home-arch-ambient: #34d399;
-     --home-glow-left: #7BBFA9;
-     --home-glow-right: #9CD4C1;
-   }
-   [data-theme="dark"] {
-     --home-bg-from: #071012;
-     --home-bg-mid: #0c1a1c;
-     --home-bg-to: #122628;
-     --home-fg: #f4f4f5;
-     --home-muted: #6b7f86;
-     --home-title: #d4d4d8;
-     --home-pattern: #162b2e;
-     --home-pattern-opacity: 0.12;
-     --home-ornament: #0f4437;
-     --home-arch-outer: #0f2530;
-     --home-arch-outer-stroke: #1a3a4a;
-     --home-arch-mid-stroke: #1e4d5c;
-     --home-arch-inner-stroke: #2a6471;
-     --home-arch-edge: #2a7a6e;
-     --home-arch-glow: #0d5a3a;
-     --home-arch-top: #1f4a3d;
-     --home-arch-fill-top: #081416;
-     --home-arch-fill-mid: #0c1e27;
-     --home-arch-fill-bot: #102832;
-     --home-arch-fill2-top: #14323e;
-     --home-arch-fill2-bot: #18414f;
-     --home-arch-rim-teal: #162b2e;
-     --home-arch-rim-gold: #c9b276;
-     --home-arch-shadow: rgba(0, 0, 0, 0.4);
-     --home-arch-ambient-opacity: 0.14;
-     --home-mandala-ring: #1f343a;
-     --home-mandala-shape: #2a4d55;
-     --home-mandala-spoke: #1b383e;
-     --home-mandala-accent: #d6be7c;
-     --home-mandala-glow-1: rgba(14, 245, 168, 0.18);
-     --home-mandala-glow-2: rgba(16, 229, 160, 0.14);
-     --home-mandala-center: #0d1f25;
-     --home-center-glow: rgba(16, 229, 160, 0.1);
-     --home-node-label: #a0aec0;
-     --home-node-active-label: #1be6a6;
-     --home-nav-bg: #0d252e;
-     --home-nav-border: #1e3a42;
-     --home-nav-icon: #c8d6e2;
-     --home-nav-hover: #1a323b;
-     --home-nav-hover-border: #346a5c;
-   }
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap');
+
+@tailwind base;
+@tailwind components;
+@tailwind utilities;
+
+@layer base {
+  :root {
+    --background: 222.2 84% 4.9%;
+    --foreground: 210 40% 98%;
+    --card: 222.2 84% 4.9%;
+    --card-foreground: 210 40% 98%;
+    --popover: 222.2 84% 4.9%;
+    --popover-foreground: 210 40% 98%;
+    --primary: 152 76% 41%;
+    --primary-foreground: 0 0% 100%;
+    --secondary: 217.2 32.6% 17.5%;
+    --secondary-foreground: 210 40% 98%;
+    --muted: 217.2 32.6% 17.5%;
+    --muted-foreground: 215 20.2% 65.1%;
+    --accent: 217.2 32.6% 17.5%;
+    --accent-foreground: 210 40% 98%;
+    --destructive: 0 62.8% 30.6%;
+    --destructive-foreground: 210 40% 98%;
+    --border: 217.2 32.6% 17.5%;
+    --input: 217.2 32.6% 17.5%;
+    --ring: 152 76% 41%;
+    --radius: 0.75rem;
+  }
+}
+
+@layer base {
+  * {
+    @apply border-border;
+  }
+  body {
+    @apply bg-background text-foreground;
+  }
+}
+
+@layer utilities {
+  .arabic-font {
+    font-family: "Amiri", "Traditional Arabic", serif;
+    direction: rtl;
+    text-align: right;
+  }
+}

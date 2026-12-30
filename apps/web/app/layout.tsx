@@ -1,11 +1,10 @@
 import type { Metadata } from "next"
-import { Playfair_Display, Plus_Jakarta_Sans } from "next/font/google"
+import { Inter } from "next/font/google"
 import GlobalHeader from "@/components/layout/global-header"
 import FloatingAudioPlayer from "@/components/audio/floating-player"
 import "./globals.css"
 
-const sans = Plus_Jakarta_Sans({ subsets: ["latin"], variable: "--font-sans-ui" })
-const serif = Playfair_Display({ subsets: ["latin"], variable: "--font-serif-display" })
+const inter = Inter({ subsets: ["latin"] })
 
 export const metadata: Metadata = {
   title: "myQuran - Platform Membaca Al-Qur'an",
@@ -25,18 +24,19 @@ export default function RootLayout({
           dangerouslySetInnerHTML={{
             __html: `
               (function() {
-                var saved = localStorage.getItem("myquran-theme");
-                var theme = saved === "light" ? "light" : "dark";
-                var dark = theme === "dark";
-                document.documentElement.classList.toggle("dark", dark);
-                document.documentElement.classList.toggle("light-mode", !dark);
-                document.documentElement.setAttribute("data-theme", theme);
+                const saved = localStorage.getItem("myquran-theme")
+                const dark = saved ? saved === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches
+                if (dark) {
+                  document.documentElement.classList.add("dark")
+                } else {
+                  document.documentElement.classList.remove("dark")
+                }
               })();
             `,
           }}
         />
       </head>
-      <body className={`${sans.variable} ${serif.variable} font-sans antialiased`}>
+      <body className={`${inter.className} antialiased`}>
         <GlobalHeader />
         {children}
         <FloatingAudioPlayer />
