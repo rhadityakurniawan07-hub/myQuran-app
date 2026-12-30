@@ -176,7 +176,11 @@ export default function HomePage() {
     return () => window.removeEventListener("resize", handleResize)
   }, [])
 
-  const [isSmallScreen, setIsSmallScreen] = useState(window.innerWidth < 768)
+  const [isSmallScreen, setIsSmallScreen] = useState(false)
+
+  useEffect(() => {
+    setIsSmallScreen(window.innerWidth < 768)
+  }, [])
 
   const rotate = (direction: -1 | 1) => {
     setActiveIndex((index) => (index + direction + MENU_ITEMS.length) % MENU_ITEMS.length)
