@@ -30,6 +30,7 @@ export default function GlobalHeader() {
     } else {
       document.documentElement.classList.remove("dark")
     }
+    window.dispatchEvent(new CustomEvent("themechange"))
   }
 
   return (
