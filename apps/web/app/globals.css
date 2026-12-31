@@ -1,4 +1,4 @@
-@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&display=swap');
+@import url('https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Playfair+Display:wght@500;600;700&display=swap');
 
 @tailwind base;
 @tailwind components;
@@ -51,89 +51,7 @@
     text-align: right;
   }
 
-  .nav-area {
-    position: relative;
-    margin-top: 2.5rem;
-    width: min(88vw, 520px);
-    aspect-ratio: 1 / 1;
-  }
-
-  .nav-star-center {
-    position: absolute;
-    left: 50%;
-    top: 50%;
-    width: 44%;
-    height: 44%;
-    transform: translate(-50%, -50%);
-    pointer-events: none;
-  }
-
-  .nav-item {
-    position: absolute;
-    width: 6.5rem;
-  }
-
-  @media (max-width: 767px) {
-    .nav-area {
-      display: grid;
-      grid-template-columns: repeat(2, minmax(0, 1fr));
-      gap: 1.5rem 0.75rem;
-      justify-items: center;
-      width: 100%;
-      max-width: 24rem;
-      aspect-ratio: auto;
-    }
-
-    .nav-star-center {
-      position: static;
-      grid-column: 1 / -1;
-      order: -1;
-      width: 8.5rem;
-      height: 8.5rem;
-      transform: none;
-      justify-self: center;
-    }
-
-    .nav-item {
-      position: static;
-      width: auto;
-      transform: none !important;
-    }
-  }
-
-  .emerald-pulse {
-    animation: emerald-pulse 5s ease-in-out infinite;
-  }
-
-  .star-core {
-    animation: star-core 6s ease-in-out infinite;
-    transform-origin: center;
-  }
-
-  @keyframes emerald-pulse {
-    0%,
-    100% {
-      opacity: 0.45;
-    }
-    50% {
-      opacity: 0.75;
-    }
-  }
-
-  @keyframes star-core {
-    0%,
-    100% {
-      opacity: 0.8;
-    }
-    50% {
-      opacity: 1;
-    }
-  }
-
-  @media (prefers-reduced-motion: reduce) {
-    .emerald-pulse,
-    .star-core {
-      animation: none;
-    }
+  .font-title {
+    font-family: "Playfair Display", Georgia, serif;
   }
 }
